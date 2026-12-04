@@ -147,12 +147,51 @@
   .tg-head{display:flex;align-items:center;gap:8px;padding:9px 15px;background:#fbfcfc;font-size:12px;font-weight:600;color:var(--ink-2);}
   .tg-head .dot{width:6px;height:6px;border-radius:50%;}
   .tg-head .cnt{margin-left:auto;color:var(--ink-3);font-weight:500;font-size:11.5px;}
-  .task{display:flex;align-items:center;gap:11px;padding:10px 15px;border-top:1px solid var(--line-2);font-size:13px;}
+  /* 八列：客户 / 年龄 / 电话 / 回访形式 / 镜片明细 / 任务 / 应付日期 / 操作 */
+  .task-cols,.task{
+    display:grid;
+    grid-template-columns:106px 46px 104px 82px minmax(148px,1.25fr) minmax(136px,1fr) 94px 56px;
+    gap:11px;align-items:center;
+  }
+  .task-cols{padding:6px 15px;background:#fbfcfc;border-top:1px solid var(--line-2);
+    font-size:10.5px;font-weight:600;color:#9aa8ae;letter-spacing:.3px;}
+  .task-cols span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .task-cols .r{text-align:right;}
+  .task{padding:10px 15px;border-top:1px solid var(--line-2);font-size:13px;}
   .task:hover{background:#f9fcfc;}
-  .task .who{min-width:120px;}
-  .task .what{flex:1;min-width:0;color:var(--ink-2);}
-  .task .when{font-size:12px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums;}
-  .task .go{flex:none;}
+  .task .who{min-width:0;}
+  .task .who .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .task .who .sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .task .age{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .task .age.none{color:#b3bfc4;}
+  .task .what{min-width:0;color:var(--ink-2);}
+  .task .what .t1{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
+  .task .when{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;line-height:1.45;}
+  .task .go{justify-self:end;}
+  .task .tel{font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums;
+    letter-spacing:.2px;white-space:nowrap;cursor:copy;user-select:text;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;}
+  .task .tel:hover{color:var(--brand);text-decoration:underline;}
+  .task .tel.none{color:#b3bfc4;cursor:default;text-decoration:none;}
+  .task .tf{min-width:0;overflow:hidden;}
+  .task .tlens{min-width:0;font-size:12.5px;color:var(--ink-2);line-height:1.45;word-break:break-word;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .task .tlens.none{color:#b3bfc4;}
+  .task .what .t2{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);margin-top:1px;}
+  .task .what .t2 .k{color:#9aa8ae;}
+
+  /* ---------- 镜架信息 / 镜片类型 ---------- */
+  .fsub{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);}
+  .fsub .fsection-head{margin-bottom:8px;}
+  .field label .mini-add{margin-left:6px;border:1px solid #cbe7e3;background:var(--brand-soft);color:var(--brand);
+    font-size:10.5px;line-height:1;padding:3px 6px;border-radius:6px;cursor:pointer;font-weight:600;vertical-align:1px;}
+  .field label .mini-add:hover{background:#e3f5f1;}
+  .lens-add{display:flex;gap:5px;margin-top:5px;}
+  .lens-add[hidden]{display:none;}
+  .lens-add input{flex:1;min-width:0;}
+  .lens-add .btn{flex:none;}
+  .fr-line{font-size:13px;color:var(--ink);}
 
   /* ---------- 表单 ---------- */
   .fsection{margin-bottom:18px;}
@@ -287,6 +326,9 @@
 
   #printSheet{display:none;}
 
+  @media (max-width:1200px){
+    .task-cols,.task{grid-template-columns:94px 42px 94px 72px minmax(0,.8fr) minmax(0,1.25fr) 78px 50px;gap:8px;}
+  }
   @media (max-width:980px){
     .stats{grid-template-columns:repeat(2,1fr);}
     .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -298,6 +340,17 @@
     .topbar .inner{padding:9px 11px;gap:9px;}
     .brand h1{font-size:13.5px;}
     .brand p{display:none;}
+    .task-cols{display:none;}
+    .task{display:flex;flex-wrap:wrap;gap:3px 10px;}
+    .task .who{flex:1 1 100%;}
+    .task .age{flex:none;}
+    .task .age::before{content:'年龄';font-size:10.5px;font-weight:600;color:#9aa8ae;margin-right:4px;}
+    .task .tel{overflow:visible;}
+    .task .tf{flex:none;}
+    .task .tlens{flex:1 1 100%;}
+    .task .tlens::before{content:'镜片明细';font-size:10.5px;font-weight:600;color:#9aa8ae;margin-right:6px;}
+    .task .what{flex:1 1 100%;}
+    .task .go{margin-left:auto;}
     .fgrid{grid-template-columns:1fr;}
     .dgrid{grid-template-columns:1fr;}
     .fu-row{grid-template-columns:30px 1fr auto;}
@@ -366,6 +419,13 @@
     #printSheet th,#printSheet td{border:1px solid #999;padding:5px 7px;text-align:left;}
     #printSheet h1{font-size:15pt;margin-bottom:4px;}
     #printSheet .meta{font-size:9.5pt;color:#444;margin-bottom:8px;}
+    /* 个案单两栏：标签 / 值 / 标签 / 值 */
+    #printSheet table.two{table-layout:fixed;font-size:10.5pt;}
+    #printSheet table.two th,#printSheet table.two td{padding:4px 5px;vertical-align:top;word-break:break-word;}
+    #printSheet table.two th{width:17%;background:#f5f7f7;font-weight:600;}
+    #printSheet table.two td{width:33%;}
+    #printSheet table.two td.fw{width:83%;}
+    #printSheet table.two tr{page-break-inside:avoid;}
   }
 </style>
 </head>
@@ -473,6 +533,7 @@
           <input id="q" type="search" placeholder="搜索姓名 / 电话 / 档案号 / 诊断 / 医院 / 备注">
         </div>
         <select id="fSvc"><option value="all">全部类型</option></select>
+        <select id="fLens"><option value="all">全部镜片类型</option></select>
         <select id="fStatus"><option value="all">全部状态</option></select>
         <select id="fSort">
           <option value="updated">最近更新</option>
@@ -589,6 +650,13 @@
         <div style="margin-top:8px;"><button class="btn sm primary" id="btnSaveStaff">保存名单</button></div>
       </div>
 
+      <div class="card admin-only">
+        <h3>镜片类型</h3>
+        <p class="desc">用于客户档案「镜片类型」下拉。一行一个名称；也可在录入客户时点字段旁的「＋ 新增类型」即时添加。</p>
+        <textarea id="stLens" rows="6" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fbfcfc;font-size:12.5px;outline:none;"></textarea>
+        <div style="margin-top:8px;"><button class="btn sm primary" id="btnSaveLens">保存类型</button></div>
+      </div>
+
       <div class="card">
         <h3>随访规则</h3>
         <p class="desc">配镜客户按取镜时间自动生成 90/180/270/365 四个回访节点；配镜以外的服务类型不再自动推算，跟踪时间由工作人员在客户资料中手动录入。</p>
@@ -633,7 +701,7 @@
 
       <div class="card admin-only">
         <h3>数据备份与导入</h3>
-        <p class="desc">导出完整备份（客户档案 + 节假日 + 规则），或从备份文件恢复。导入前会校验文件格式、版本与数据完整性，并处理重复记录。</p>
+        <p class="desc">导出完整备份（客户档案 + 镜片类型 + 节假日 + 规则），或从备份文件恢复。导入前会校验文件格式、版本与数据完整性，并处理重复记录。</p>
         <div class="row">
           <button class="btn sm" id="btnExportJson">导出完整备份</button>
           <button class="btn sm" id="bkImport">导入备份文件</button>
@@ -758,9 +826,10 @@
 (function(){
 'use strict';
 
-const VERSION = '2.2.0';
+const VERSION = '2.4.3';
 const K = {
   clients:'ayc2_clients',
+  lensTypes:'ayc2_lensTypes',
   templates:'ayc2_templates',
   holidays:'ayc2_holidays',
   settings:'ayc2_settings',
@@ -861,12 +930,19 @@ const DEFAULT_TEMPLATES = [
   {id:'tpl_chronic', name:'慢病随访',                   svc:'慢病随访',   nodes:[90,180,365]}
 ];
 
+/* 镜片类型：预置值可在表单中即时新增，也可在设置里维护 */
+const DEFAULT_LENS_TYPES = ['单光','双光','渐进多焦点','离焦（近视防控）','散光定制','角膜接触镜'];
+
+/* 镜架信息：仅保留品牌与型号（旧数据里的其他键原样留存，不再展示与编辑） */
+const FRAME_KEYS = ['brand','model'];
+
 /* ==================== 状态 ==================== */
-let DB = { clients:[], templates:[], holidays:{}, settings:{}, logs:[] };
+let DB = { clients:[], lensTypes:[], templates:[], holidays:{}, settings:{}, logs:[] };
 let holidaySet = {};
 const state = {
   view:'desk', q:'', svc:'all', status:'all', sort:'updated',
-  privacy:false, deskOwner:'all', rfStatus:'all', hyYear:''
+  privacy:false, deskOwner:'all', rfStatus:'all', hyYear:'',
+  lens:'all'
 };
 let editingId = null, detailId = null, nodeCtx = null;
 
@@ -964,6 +1040,7 @@ function writeJSON(key, val, silent){
   }
 }
 function saveClients(){ return writeJSON(K.clients, DB.clients); }
+function saveLensTypes(){ return writeJSON(K.lensTypes, DB.lensTypes); }
 function saveTemplates(){ return writeJSON(K.templates, DB.templates); }
 function saveHolidays(){ writeJSON(K.holidays, DB.holidays); rebuildHolidaySet(); }
 function saveSettings(){ writeJSON(K.settings, DB.settings); }
@@ -983,6 +1060,13 @@ function loadAll(){
   loadHolidays();
   state.privacy = !!DB.settings.privacy;
 
+  // 镜片类型：首次运行写入预置值，之后由用户自行维护
+  DB.lensTypes = readJSON(K.lensTypes, null);
+  if(!Array.isArray(DB.lensTypes) || !DB.lensTypes.length){
+    DB.lensTypes = clone(DEFAULT_LENS_TYPES);
+    writeJSON(K.lensTypes, DB.lensTypes);
+  }
+
   // 兼容旧数据：非配镜节点补唯一 id（改为手动管理），配镜补回访情况容器
   let changed = false;
   DB.clients.forEach(function(c){
@@ -995,7 +1079,83 @@ function loadAll(){
     }
     if(c.svc === '配镜' && (!c.ret || typeof c.ret !== 'object')){ c.ret = {}; changed = true; }
   });
+  // 旧「镜架库」下线：把仍在本机的镜架记录并入对应客户的验配信息（一次性）
+  if(migrateLegacyFrames()) changed = true;
   if(changed) writeJSON(K.clients, DB.clients);
+}
+
+/* ==================== 镜片类型 ==================== */
+function lensTypeList(){
+  const out = [], seen = {};
+  const push = function(v){
+    const s = String(v == null ? '' : v).trim();
+    if(!s || seen[s]) return;
+    seen[s] = 1; out.push(s);
+  };
+  DB.lensTypes.forEach(push);
+  // 兼容旧数据：历史记录里手工填过的类型也保持可选
+  DB.clients.forEach(function(c){ if(c && c['镜片类型']) push(c['镜片类型']); });
+  return out;
+}
+function lensOptionsHtml(){
+  return lensTypeList().map(function(t){ return '<option value="' + esc(t) + '">'; }).join('');
+}
+function addLensType(name){
+  const s = String(name == null ? '' : name).trim().slice(0, 40);
+  if(!s) return false;
+  if(lensTypeList().indexOf(s) === -1){
+    DB.lensTypes.push(s);
+    saveLensTypes();
+    addLog('新增镜片类型', s, '共 ' + DB.lensTypes.length + ' 种');
+  }
+  return s;
+}
+
+/* ==================== 镜架信息（仅品牌 / 型号） ==================== */
+function frameOf(c){
+  const f = c && c.frame;
+  if(!f || typeof f !== 'object' || Array.isArray(f)) return {};
+  const out = {};
+  FRAME_KEYS.forEach(function(k){ out[k] = String(f[k] == null ? '' : f[k]).trim(); });
+  return out;
+}
+function frameFilled(f){ return !!(f && (f.brand || f.model)); }
+function frameTitle(f){
+  const t = [f.brand, f.model].filter(Boolean).join(' ');
+  return t || '';
+}
+
+/* 旧镜架库数据迁移：仅按关联客户唯一匹配，且该客户尚无镜架品牌型号时写入（只迁品牌与型号） */
+function migrateLegacyFrames(){
+  if(DB.settings.frameMigrated) return false;
+  DB.settings.frameMigrated = 1;
+  saveSettings();
+  let old = null;
+  try{ old = JSON.parse(localStorage.getItem('ayc2_frames') || 'null'); }catch(e){ old = null; }
+  if(!Array.isArray(old) || !old.length) return false;
+
+  const pick = function(f, k){ return String(f[k] == null ? '' : f[k]).trim(); };
+  const usable = old.filter(function(f){
+    return f && typeof f === 'object' && !f.deleted && (f['品牌'] || f['型号']) && pick(f,'关联客户');
+  });
+  if(!usable.length) return false;
+  usable.sort(function(a,b){ return (Number(a.updatedAt)||0) - (Number(b.updatedAt)||0); });
+
+  let n = 0;
+  usable.forEach(function(f){
+    const name = pick(f,'关联客户');
+    const hits = DB.clients.filter(function(c){ return !c.deleted && String(c['姓名']||'').trim() === name; });
+    if(hits.length !== 1) return;          // 重名客户无法判定归属，保持原样不动
+    const c = hits[0];
+    if(frameFilled(frameOf(c))) return;    // 已有镜架品牌型号，不覆盖
+    c.frame = {
+      brand: pick(f,'品牌'), model: pick(f,'型号')
+    };
+    c.updatedAt = Date.now();
+    n++;
+  });
+  if(n) addLog('迁移', '旧镜架记录', n + ' 条已并入客户验配信息');
+  return n > 0;
 }
 
 /* ==================== 日志 ==================== */
@@ -1029,6 +1189,30 @@ function phoneText(c){
   const p = (c && c['电话']) || '';
   if(!p) return '';
   return maskPhone(p);
+}
+/* 点击复制（工作台电话用） */
+function fallbackCopy(v){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = v; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  }catch(e){ return false; }
+}
+function copyText(t){
+  const v = String(t || '');
+  if(!v){ toast('没有可复制的号码'); return; }
+  function done(ok){ toast(ok ? ('已复制电话 ' + v) : '复制失败，请手动选中号码'); }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(v).then(function(){ done(true); }, function(){ done(fallbackCopy(v)); });
+      return;
+    }
+  }catch(e){}
+  done(fallbackCopy(v));
 }
 function keyDateOf(c){
   if(isGlasses(c)) return c['取镜时间'] || '';
@@ -1204,7 +1388,9 @@ function renderDesk(){
     {level:'soon', title:'未来 7 天', color:'#8b9aa0', list:keep(soon)}
   ];
 
-  let html = '';
+  let html = '<div class="task-cols">' +
+    '<span>客户</span><span>年龄</span><span>电话</span><span>回访形式</span><span>镜片明细</span><span>任务项目</span><span>应付日期</span><span class="r">操作</span>' +
+    '</div>';
   let total = 0;
   groups.forEach(function(g){
     total += g.list.length;
@@ -1212,18 +1398,50 @@ function renderDesk(){
       '<div class="tg-head"><span class="dot" style="background:'+g.color+'"></span>' + g.title +
       '<span class="cnt">' + g.list.length + ' 项</span></div>';
     if(!g.list.length){
-      html += '<div class="task" style="color:var(--ink-3);font-size:12.5px;">暂无</div>';
+      html += '<div class="task-empty" style="color:var(--ink-3);font-size:12.5px;padding:10px 15px;border-top:1px solid var(--line-2);">暂无</div>';
     }
     g.list.forEach(function(t){
       const c = findClient(t.cid);
       if(!c) return;
       const late = t.level === 'overdue' ? ('逾期 ' + daysBetween(t.due, todayStr()) + ' 天') : weekdayOf(t.due);
+      // 电话号码在工作台完整显示，方便直接联系客户（隐私模式下仍打码）
+      const phoneRaw = String(c['电话'] || '').trim();
+      const phoneKey = phoneRaw.replace(/[\s\-()（）]/g, '');
+      const showFull = !state.privacy && !!phoneKey;
+      const belong = c['电话所属'] ? '（' + c['电话所属'] + '）' : '';
+      let telHtml;
+      if(!phoneRaw){
+        telHtml = '<div class="tel none">未留电话</div>';
+      }else if(showFull){
+        telHtml = '<div class="tel" data-tel="' + esc(phoneKey) + '" title="' + esc('点击复制电话' + belong) + '">' + esc(phoneRaw) + '</div>';
+      }else{
+        telHtml = '<div class="tel none" title="隐私模式已开启，电话打码显示">' + esc(maskPhone(phoneRaw)) + '</div>';
+      }
+      // 年龄：独立列
+      const age = String(c['年龄'] || '').trim();
+      const ageHtml = age
+        ? '<div class="age" title="年龄 ' + esc(age) + ' 岁">' + esc(age) + '</div>'
+        : '<div class="age none">—</div>';
+      // 回访形式：独立列
+      const form = String(c['回访形式'] || '').trim();
+      const formHtml = '<div class="tf">' +
+        (form ? '<span class="tag line">' + esc(form) + '</span>' : '<span class="tag n">未填</span>') + '</div>';
+      // 镜片明细：独立列，较长时两行截断，悬停可看全文
+      const lens = String(c['镜片明细'] || '').trim();
+      const lensHtml = lens
+        ? '<div class="tlens" title="' + esc(lens) + '">' + esc(lens) + '</div>'
+        : '<div class="tlens none">—</div>';
       html += '<div class="task" data-cid="' + t.cid + '">' +
         '<div class="who"><div class="nm">' + esc(dispName(c)) + '</div><div class="sub">' + esc(t.fileNo || '无档案号') + '</div></div>' +
-        '<div class="what">' + esc(t.title) + ' · ' + esc(svcShort(t.svc)) +
-          (t.owner ? ' · <span class="muted">' + esc(t.owner) + '</span>' : '') +
-          (t.retResult && t.retResult !== '待回访' ? ' · <span class="muted">上次' + esc(t.retResult) + '</span>' : '') + '</div>' +
-        '<div class="when">' + esc(t.due) + ' <span class="muted">' + esc(late) + '</span></div>' +
+        ageHtml +
+        telHtml +
+        formHtml +
+        lensHtml +
+        '<div class="what"><div class="t1">' + esc(t.title) + ' · ' + esc(svcShort(t.svc)) +
+          (t.owner ? ' · <span class="muted">' + esc(t.owner) + '</span>' : '') + '</div>' +
+          (t.retResult && t.retResult !== '待回访' ? '<div class="t2"><span class="k">上次</span><span>' + esc(t.retResult) + '</span></div>' : '') +
+        '</div>' +
+        '<div class="when">' + esc(t.due) + '<div class="sub">' + esc(late) + '</div></div>' +
         '<div class="go"><button class="btn sm primary" data-act="node" data-cid="' + t.cid + '" data-no="' + t.no + '">登记</button></div>' +
       '</div>';
     });
@@ -1241,10 +1459,13 @@ function filterClients(){
   let list = allClients().filter(function(c){
     if(state.svc !== 'all' && c.svc !== state.svc) return false;
     if(state.status !== 'all' && statusOf(c) !== state.status) return false;
+    if(state.lens !== 'all' && (c['镜片类型'] || '') !== state.lens) return false;
     if(q){
+      const fd = frameOf(c);
       const hay = [
         c['姓名'], c['电话'], c['档案号'], c['镜片类型'], c['镜片明细'], c['备注'],
         c['首诊验配师'], c.owner, c.helper,
+        fd.brand, fd.model,
         (c.cs && c.cs.impression), (c.cs && c.cs.referHospital), (c.cs && c.cs.resultSummary),
         (c.cs && c.cs.chief), (c.cs && c.cs.treatProject)
       ].join(' ').toLowerCase();
@@ -1279,7 +1500,7 @@ function renderClients(){
   tbody.innerHTML = '';
   if(!list.length){
     wrap.style.display = 'none';
-    const hasFilter = state.q || state.svc !== 'all' || state.status !== 'all';
+    const hasFilter = state.q || state.svc !== 'all' || state.status !== 'all' || state.lens !== 'all';
     empty.innerHTML = '<div class="empty"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h4l2 5 4-11 2 6h6"/></svg></div>' +
       '<h3>' + (hasFilter ? '没有符合条件的客户' : '还没有客户档案') + '</h3><p>' +
       (hasFilter ? '换个关键词或条件试试。' : '点击右上角「新建客户」，选择服务类型后开始建档。') + '</p></div>';
@@ -1315,7 +1536,10 @@ function renderClients(){
     return '<tr data-cid="' + c.id + '">' +
       '<td><div class="cell-user"><div class="avatar' + (isGlasses(c)?'':' gray') + '">' + esc((c['姓名']||'?').slice(0,1)) + '</div>' +
         '<div><div class="nm">' + esc(dispName(c)) + '</div><div class="sub">' + (c['档案号'] ? esc(c['档案号']) : '无档案号') + '</div></div></div></td>' +
-      '<td>' + tag(svcShort(c.svc), isGlasses(c)?'line':'p') + '</td>' +
+      '<td>' + tag(svcShort(c.svc), isGlasses(c)?'line':'p') +
+        (isGlasses(c) && c['镜片类型'] ? '<div class="sub">镜片 ' + esc(c['镜片类型']) + '</div>' : '') +
+        (isGlasses(c) && frameTitle(frameOf(c)) ? '<div class="sub">镜架 ' + esc(frameTitle(frameOf(c))) + '</div>' : '') +
+      '</td>' +
       '<td class="mono">' + (phoneText(c) || '<span class="muted">—</span>') +
         (c['电话所属'] ? '<div class="sub">' + esc(c['电话所属']) + '</div>' : '') + '</td>' +
       '<td class="mono nowrap">' + (kd ? esc(kd) : '<span class="muted">—</span>') +
@@ -1455,6 +1679,7 @@ function renderSettings(){
   el('stStore').value = DB.settings.store || '';
   el('stAddress').value = DB.settings.address || '';
   el('stStaff').value = DB.settings.staff || '';
+  el('stLens').value = lensTypeList().join('\n');
   if(DB.settings.store) setText('storeLine', '单店版 · ' + DB.settings.store + ' · 数据仅存本机');
 
   // 账号
@@ -1607,6 +1832,61 @@ function fSel(k, label, val, opts, full){
     opts.map(function(o){ return '<option value="' + esc(o) + '"' + (o===val?' selected':'') + '>' + esc(o) + '</option>'; }).join('') +
     '</select></div>';
 }
+/* 镜片类型：可下拉选择，也可现场新增并写入类型表 */
+function lensField(val){
+  return '<div class="field"><label>镜片类型' +
+      '<button type="button" class="mini-add" data-lens-add="1">＋ 新增类型</button></label>' +
+    '<input data-k="镜片类型" type="text" value="' + esc(val||'') + '" list="dlLens" placeholder="如 单光 / 离焦">' +
+    '<div class="lens-add" id="lensAddRow" hidden>' +
+      '<input type="text" id="lensNewName" maxlength="40" placeholder="输入新的类型名称">' +
+      '<button type="button" class="btn sm primary" data-lens-save="1">添加</button>' +
+      '<button type="button" class="btn sm" data-lens-cancel="1">取消</button>' +
+    '</div></div>';
+}
+function frameBrandOptions(){
+  const seen = {}, out = [];
+  DB.clients.forEach(function(c){
+    const b = (c && c.frame && c.frame.brand) ? String(c.frame.brand).trim() : '';
+    if(b && !seen[b] && out.length < 80){ seen[b] = 1; out.push(b); }
+  });
+  return out.map(function(b){ return '<option value="' + esc(b) + '">'; }).join('');
+}
+/* 表单内即时新增镜片类型 */
+function revealLensAdd(){
+  const row = el('lensAddRow');
+  if(!row) return;
+  row.hidden = false;
+  const inp = el('lensNewName');
+  if(inp){ inp.value = ''; inp.focus(); }
+}
+function commitLensType(){
+  const inp = el('lensNewName');
+  const name = addLensType(inp ? inp.value : '');
+  if(!name){
+    toast('请输入镜片类型名称');
+    if(inp) inp.focus();
+    return;
+  }
+  const dl = el('dlLens');
+  if(dl) dl.innerHTML = lensOptionsHtml();
+  const fld = document.querySelector('#formBody [data-k="镜片类型"]');
+  if(fld) fld.value = name;
+  const row = el('lensAddRow');
+  if(row) row.hidden = true;
+  refreshLensFilter();
+  toast('已新增镜片类型：' + name);
+}
+/* 档案筛选里的镜片类型下拉 */
+function refreshLensFilter(){
+  const sel = el('fLens');
+  if(!sel) return;
+  const cur = state.lens || 'all';
+  const list = lensTypeList();
+  sel.innerHTML = '<option value="all">全部镜片类型</option>' +
+    list.map(function(t){ return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join('');
+  if(cur !== 'all' && list.indexOf(cur) === -1){ sel.value = 'all'; state.lens = 'all'; }
+  else sel.value = cur;
+}
 
 /* 非配镜：手动录入跟踪时间 */
 function trackRowHtml(f){
@@ -1697,19 +1977,26 @@ function openForm(c, defaultSvc){
     fText('helper','协作人', c&&c.helper, {ph:'可空', list:'dlStaff'}) +
     '</div>' +
     '<datalist id="dlStaff">' + staffOptions() + '</datalist>' +
-    '<datalist id="dlLens"><option value="单光"><option value="双光"><option value="渐进多焦点"><option value="离焦（近视防控）"><option value="散光定制"><option value="角膜接触镜"></datalist>' +
+    '<datalist id="dlLens">' + lensOptionsHtml() + '</datalist>' +
+    '<datalist id="dlFrameBrand">' + frameBrandOptions() + '</datalist>' +
     '<datalist id="dlVisit"><option value="电话回访"><option value="微信回访"><option value="到店复查"><option value="短信回访"><option value="上门回访"></datalist>' +
     '</section>';
 
   // 配镜
+  const fd = frameOf(c);
   html += '<section class="fsection" id="secGlasses"><div class="fsection-head"><span class="bar"></span><h3>配镜与验配信息</h3>' +
     '<span class="hint">27 项表头保持不变</span></div><div class="fgrid">' +
     fText('取镜时间','取镜时间', c&&c['取镜时间'], {t:'date', tip:'未填则不生成回访任务'}) +
     fText('回访形式','回访形式', c&&c['回访形式'], {list:'dlVisit', ph:'如 电话回访'}) +
     fText('首诊验配师','首诊验配师', c&&c['首诊验配师'], {list:'dlStaff'}) +
-    fText('镜片类型','镜片类型', c&&c['镜片类型'], {list:'dlLens'}) +
+    lensField(c&&c['镜片类型']) +
     fArea('镜片明细','镜片明细', c&&c['镜片明细'], true) +
-    '</div></section>';
+    '</div>' +
+    '<div class="fsub"><div class="fsection-head"><span class="bar"></span><h3>镜架信息</h3>' +
+      '<span class="hint">仅记录镜架品牌与型号，随客户档案一并保存</span></div><div class="fgrid">' +
+      fText('frame.brand','镜架品牌', fd.brand, {list:'dlFrameBrand', ph:'如 暴龙'}) +
+      fText('frame.model','镜架型号', fd.model, {ph:'如 BJ7028'}) +
+    '</div></div></section>';
 
   // 个案
   const trackFu = (c && Array.isArray(c.fu)) ? sortFu(c.fu) : [];
@@ -1780,11 +2067,12 @@ function toggleSvcSections(svc){
 }
 
 function collectForm(){
-  const out = { cs:{} };
+  const out = { cs:{}, frame:{} };
   document.querySelectorAll('#formBody [data-k]').forEach(function(input){
     const k = input.getAttribute('data-k');
     const v = (input.value || '').trim();
     if(k.indexOf('cs.') === 0) out.cs[k.slice(3)] = v;
+    else if(k.indexOf('frame.') === 0) out.frame[k.slice(6)] = v;
     else out[k] = v;
   });
   return out;
@@ -1824,6 +2112,11 @@ function applyForm(d){
   c.sex = d.sex || '';
   c.owner = d.owner || '';
   c.helper = d.helper || '';
+  // 镜架信息：仅品牌 / 型号可编辑；旧版遗留字段原样保留，不参与展示与判定
+  const fdIn = d.frame || {};
+  const fdOut = Object.assign({}, (c.frame && typeof c.frame === 'object' && !Array.isArray(c.frame)) ? c.frame : {});
+  FRAME_KEYS.forEach(function(k){ fdOut[k] = String(fdIn[k] == null ? '' : fdIn[k]).trim(); });
+  c.frame = frameFilled(fdOut) ? fdOut : {};
   c.updatedAt = now;
 
   if(c.svc === '配镜'){
@@ -1999,6 +2292,7 @@ function openDetail(id){
     '</dl></section>';
 
   if(isGlasses(c)){
+    const fd = frameOf(c);
     html += '<section class="dsec"><div class="dsec-head"><span class="bar"></span><h3>验配信息</h3></div><dl class="dgrid">' +
       '<div><dt>取镜时间</dt><dd>' + (c['取镜时间']?esc(c['取镜时间']):'<span class="muted">未填</span>') + '</dd></div>' +
       '<div><dt>回访形式</dt><dd>' + (c['回访形式']?esc(c['回访形式']):'<span class="muted">—</span>') + '</dd></div>' +
@@ -2006,6 +2300,15 @@ function openDetail(id){
       '<div><dt>镜片类型</dt><dd>' + (c['镜片类型']?esc(c['镜片类型']):'<span class="muted">—</span>') + '</dd></div>' +
       '<div class="full"><dt>镜片明细</dt><dd>' + (c['镜片明细']?esc(c['镜片明细']):'<span class="muted">—</span>') + '</dd></div>' +
       '</dl></section>';
+
+    html += '<section class="dsec"><div class="dsec-head"><span class="bar"></span><h3>镜架信息</h3></div>' +
+      (frameFilled(fd)
+        ? '<dl class="dgrid">' +
+            '<div><dt>镜架品牌</dt><dd class="fr-line">' + (fd.brand ? esc(fd.brand) : '<span class="muted">—</span>') + '</dd></div>' +
+            '<div><dt>镜架型号</dt><dd class="fr-line">' + (fd.model ? esc(fd.model) : '<span class="muted">—</span>') + '</dd></div>' +
+          '</dl>'
+        : '<p class="mini">暂未录入镜架信息，可在「编辑」中补充品牌与型号。</p>') +
+      '</section>';
   }else{
     const cs = c.cs || {};
     html += '<section class="dsec"><div class="dsec-head"><span class="bar"></span><h3>来源与结论</h3></div><dl class="dgrid">' +
@@ -2196,11 +2499,13 @@ function openReminder(auto, silent){
     const c = findClient(t.cid);
     if(!c) return '';
     const cur = t.retResult || '';
+    const showTel = !state.privacy ? String(c['电话'] || '').trim() : phoneText(c);
+    const formTxt = String(c['回访形式'] || '').trim();
     return '<tr data-cid="' + t.cid + '" data-no="' + t.no + '">' +
       '<td><div class="nm">' + esc(dispName(c)) + '</div><div class="sub">' + esc(t.fileNo||'无档案号') + '</div></td>' +
-      '<td>' + esc(t.title) + '<div class="sub">' + esc(svcShort(t.svc)) + '</div></td>' +
+      '<td>' + esc(t.title) + '<div class="sub">' + esc(svcShort(t.svc)) + (formTxt ? ' · ' + esc(formTxt) : '') + '</div></td>' +
       '<td class="mono nowrap">' + esc(t.due) + '<div class="sub">' + (t.level==='overdue' ? ('逾期 '+daysBetween(t.due,todayStr())+' 天') : '今日') + '</div></td>' +
-      '<td class="mono nowrap">' + (phoneText(c)||'—') + '</td>' +
+      '<td class="mono nowrap">' + (showTel ? esc(showTel) : '—') + '</td>' +
       '<td><input class="mini-in" data-by="1" list="dlStaffR" value="' + esc(t.retBy || t.owner || '') + '"></td>' +
       '<td><select class="mini-sel" data-res="1">' + CALL_RESULTS.map(function(x){
         return '<option value="' + esc(x) + '"' + (x===(cur||'待回访')?' selected':'') + '>' + esc(x) + '</option>';
@@ -2271,7 +2576,8 @@ function printDay(){
   tasks.forEach(function(t){
     const c = findClient(t.cid); if(!c) return;
     html += '<tr><td>' + esc(dispName(c)) + '</td><td>' + esc(t.fileNo||'') + '</td><td>' + esc(state.privacy ? '****' : (c['电话']||'')) + '</td>' +
-      '<td>' + esc(t.title) + (t.level==='overdue'?'（逾期）':'') + '</td><td>' + esc(t.due) + '</td>' +
+      '<td>' + esc(t.title) + (t.level==='overdue'?'（逾期）':'') +
+        (c['回访形式'] ? '·' + esc(c['回访形式']) : '') + '</td><td>' + esc(t.due) + '</td>' +
       '<td>' + esc(t.retBy || t.owner || '') + '</td><td>' + esc(t.retResult || '') + '</td><td></td></tr>';
   });
   html += '</tbody></table><div class="meta" style="margin-top:6px;">登记人：__________　复核：__________</div>';
@@ -2281,30 +2587,59 @@ function printDay(){
 
 function printCustomer(id){
   const c = findClient(id); if(!c) return;
-  let rows = '';
+  // 先收集「标签 - 值」，再按两栏配对排版；长文本字段独占整行
+  const items = [];
+  const add = function(l, v, full){ items.push({ l:l, v:(v == null ? '' : String(v)), full:!!full }); };
   if(isGlasses(c)){
-    KEYS27.forEach(function(k){ rows += '<tr><th style="width:24%">' + esc(k) + '</th><td>' + esc(c[k]||'') + '</td></tr>'; });
+    KEYS27.forEach(function(k){ add(k, c[k], (k === '镜片明细' || k === '备注')); });
+    const fd = frameOf(c);
+    if(frameFilled(fd)){
+      add('镜架品牌', fd.brand);
+      add('镜架型号', fd.model);
+    }
   }else{
     const cs = c.cs || {};
-    const add = function(l,v){ rows += '<tr><th style="width:24%">' + esc(l) + '</th><td>' + esc(v||'') + '</td></tr>'; };
     add('姓名', c['姓名']); add('性别/年龄', (c.sex||'')+' / '+(c['年龄']||''));
     add('电话', state.privacy? '****' : c['电话']); add('档案号', c['档案号']);
     add('服务类型', c.svc); add('跟踪状态', statusOf(c));
     add('主责人', c.owner); add('建档基准日', c.baseDate);
-    add('主诉', cs.chief); add('初步印象', cs.impression);
-    add('转诊医院', (cs.referHospital||'')+' '+(cs.referDept||'')+' '+(cs.referDoctor||''));
+    add('主诉', cs.chief, true); add('初步印象', cs.impression, true);
+    add('转诊医院', (cs.referHospital||'')+' '+(cs.referDept||'')+' '+(cs.referDoctor||''), true);
     add('转诊日期', cs.referDate); add('转诊目的', cs.referPurpose);
     add('上级预约复查', cs.apptDate);
     add('检查项目', cs.resultProject); add('结果回收日', cs.resultDate);
-    add('结论摘要', cs.resultSummary); add('关键数值', cs.resultValues);
+    add('结论摘要', cs.resultSummary, true); add('关键数值', cs.resultValues);
     add('约定回院', cs.backPlanDate); add('实际到院', cs.arriveDate);
     add('治疗项目', cs.treatProject); add('是否转化', cs.converted); add('金额', cs.amount);
-    add('备注', c['备注']);
+    add('备注', c['备注'], true);
   }
+
+  let rows = '';
+  let pair = null;
+  function flush(){
+    if(!pair) return;
+    rows += '<tr><th>' + esc(pair[0].l) + '</th><td>' + esc(pair[0].v) + '</td>' +
+      (pair[1]
+        ? '<th>' + esc(pair[1].l) + '</th><td>' + esc(pair[1].v) + '</td>'
+        : '<th class="pad"></th><td></td>') + '</tr>';
+    pair = null;
+  }
+  items.forEach(function(it){
+    if(it.full){
+      flush();
+      rows += '<tr><th>' + esc(it.l) + '</th><td colspan="3" class="fw">' + esc(it.v) + '</td></tr>';
+      return;
+    }
+    if(!pair){ pair = [it]; return; }
+    pair.push(it);
+    flush();
+  });
+  flush();
+
   const store = DB.settings.store || '爱眼城眼科门诊';
   el('printSheet').innerHTML = '<h1>' + esc(store) + ' · 客户个案单</h1>' +
     '<div class="meta">' + esc(c['姓名']) + ' · 打印时间 ' + nowStamp() + '</div>' +
-    '<table><tbody>' + rows + '</tbody></table>';
+    '<table class="two"><tbody>' + rows + '</tbody></table>';
   window.print();
 }
 
@@ -2367,6 +2702,7 @@ function backupPayload(){
     exportedBy:(AUTH.session && AUTH.session.name) || '',
     counts:{ clients: DB.clients.length, active: allClients().length, templates: DB.templates.length },
     clients: DB.clients,
+    lensTypes: DB.lensTypes,
     templates: DB.templates,
     holidays: DB.holidays,
     settings: DB.settings
@@ -2598,6 +2934,14 @@ function analyzeBackup(text, name){
     out.templates = raw.templates;
     out.holidays = raw.holidays;
     out.settings = raw.settings;
+    // 镜架库已下线：旧备份里的镜架数组不再导入，仅提示一次
+    if(Array.isArray(raw.frames) && raw.frames.length){
+      out.warnings.push('文件中含 ' + raw.frames.length + ' 条旧版「镜架库」记录，该模块已下线，本次不会导入（客户档案中的镜架品牌型号不受影响）。');
+    }
+    if(Array.isArray(raw.lensTypes) && raw.lensTypes.length){
+      out.lensTypes = raw.lensTypes.filter(function(x){ return typeof x === 'string' && x.trim(); })
+        .map(function(x){ return x.trim().slice(0, 40); }).slice(0, 200);
+    }
 
     if(raw.app && String(raw.app).indexOf('爱眼城') === -1){
       out.warnings.push('文件标记为「' + String(raw.app).slice(0, 24) + '」，不是本应用生成，已按通用结构尝试解析。');
@@ -2730,6 +3074,7 @@ function renderImportPreview(res){
     impRow('与现有客户重复', res.dupCount + ' 条' +
       (res.dupSamples.length ? '<div class="mini" style="font-weight:400;color:var(--ink-3);">' +
         esc(res.dupSamples.join('、')) + (res.dupCount > res.dupSamples.length ? ' 等' : '') + '</div>' : '')) +
+    (res.lensTypes && res.lensTypes.length ? impRow('镜片类型', res.lensTypes.length + ' 种（本机没有的会补充）') : '') +
     (res.invalidCount ? impRow('无法识别 / 将跳过', res.invalidCount + ' 条', 'red') : '') +
     (res.repairs ? impRow('自动修复字段', res.repairs + ' 处（不规范日期或类型已置空/取默认值）') : '') +
     impRow('完整性校验', res.checksum === 'ok' ? '通过' : res.checksum === 'bad' ? '不一致' : '文件未提供',
@@ -2774,7 +3119,7 @@ function executeImport(){
   const strategy = sel ? sel.value : 'skip';
   const restoreCfg = !!(el('impRestoreCfg') && el('impRestoreCfg').checked);
 
-  const snap = { clients: clone(DB.clients), at: Date.now() };
+  const snap = { clients: clone(DB.clients), lensTypes: clone(DB.lensTypes), at: Date.now() };
   if(restoreCfg){
     snap.templates = clone(DB.templates);
     snap.holidays = clone(DB.holidays);
@@ -2810,6 +3155,18 @@ function executeImport(){
 
   saveClients();
 
+  // 镜片类型：把文件里有、本机没有的类型补进来，已有类型不动
+  let ltAdded = 0;
+  if(res.lensTypes && res.lensTypes.length){
+    const have = {};
+    DB.lensTypes.forEach(function(t){ have[t] = 1; });
+    res.lensTypes.forEach(function(t){
+      if(have[t]) return;
+      DB.lensTypes.push(t); have[t] = 1; ltAdded++;
+    });
+    if(ltAdded) saveLensTypes();
+  }
+
   if(restoreCfg){
     if(Array.isArray(res.templates) && res.templates.length){
       DB.templates = clone(res.templates); saveTemplates();
@@ -2835,11 +3192,12 @@ function executeImport(){
     invalid:res.invalidCount, by:(AUTH.session && AUTH.session.name) || ''
   };
   saveSettings();
-  addLog('导入', res.file, '新增 ' + added + ' / 更新 ' + updated + ' / 跳过 ' + skipped);
+  addLog('导入', res.file, '新增 ' + added + ' / 更新 ' + updated + ' / 跳过 ' + skipped + (ltAdded ? ' / 新增镜片类型 ' + ltAdded : ''));
   renderAll();
   renderSettings();
+  refreshLensFilter();
   renderImportResult({ file:res.file, added:added, updated:updated, skipped:skipped,
-    invalid:res.invalidCount, strategy:strategy });
+    lensTypes:ltAdded, invalid:res.invalidCount, strategy:strategy });
 }
 
 function renderImportResult(r){
@@ -2851,6 +3209,7 @@ function renderImportResult(r){
     impRow('新增客户', r.added + ' 条', r.added ? 'green' : '') +
     impRow('更新客户', r.updated + ' 条') +
     impRow('跳过重复', r.skipped + ' 条') +
+    (r.lensTypes ? impRow('补充镜片类型', r.lensTypes + ' 种', 'green') : '') +
     (r.invalid ? impRow('未识别 / 已跳过', r.invalid + ' 条', 'red') : '') +
     impRow('当前在册客户', allClients().length + ' 位（含回收站共 ' + DB.clients.length + ' 条）') +
     '</tbody></table>';
@@ -2873,6 +3232,7 @@ function undoImport(){
   if(!importUndo){ toast('已超过撤销时限，无法自动撤销'); return; }
   const snap = importUndo;
   DB.clients = snap.clients;
+  if(snap.lensTypes){ DB.lensTypes = snap.lensTypes; saveLensTypes(); }
   if(snap.templates){ DB.templates = snap.templates; saveTemplates(); }
   if(snap.holidays){ DB.holidays = snap.holidays; saveHolidays(); }
   if(snap.settings){ DB.settings = snap.settings; saveSettings(); }
@@ -2939,6 +3299,8 @@ function bind(){
     renderDesk();
   });
   el('taskList').addEventListener('click', function(e){
+    const tel = e.target.closest('.tel[data-tel]');
+    if(tel){ e.stopPropagation(); copyText(tel.dataset.tel); return; }
     const b = e.target.closest('button[data-act="node"]');
     if(b){ openNode(b.dataset.cid, Number(b.dataset.no)); return; }
     const row = e.target.closest('.task[data-cid]');
@@ -2957,12 +3319,14 @@ function bind(){
     SERVICES.map(function(s){ return '<option value="' + esc(s.key) + '">' + esc(s.key) + '</option>'; }).join('');
   el('fStatus').innerHTML = '<option value="all">全部状态</option>' +
     ['随访中','已完成'].concat(STATUSES).map(function(s){ return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('');
+  refreshLensFilter();
   el('fSvc').addEventListener('change', function(e){ state.svc = e.target.value; renderClients(); });
+  el('fLens').addEventListener('change', function(e){ state.lens = e.target.value; renderClients(); });
   el('fStatus').addEventListener('change', function(e){ state.status = e.target.value; renderClients(); });
   el('fSort').addEventListener('change', function(e){ state.sort = e.target.value; renderClients(); });
   el('btnReset').addEventListener('click', function(){
-    state.q = ''; state.svc = 'all'; state.status = 'all'; state.sort = 'updated';
-    q.value = ''; el('fSvc').value = 'all'; el('fStatus').value = 'all'; el('fSort').value = 'updated';
+    state.q = ''; state.svc = 'all'; state.status = 'all'; state.sort = 'updated'; state.lens = 'all';
+    q.value = ''; el('fSvc').value = 'all'; el('fStatus').value = 'all'; el('fSort').value = 'updated'; el('fLens').value = 'all';
     renderClients();
   });
 
@@ -3000,6 +3364,11 @@ function bind(){
     if(e.target.getAttribute('data-k') === 'svc') toggleSvcSections(e.target.value);
   });
   el('formBody').addEventListener('click', function(e){
+    if(e.target.closest('[data-lens-add]')){ revealLensAdd(); return; }
+    if(e.target.closest('[data-lens-save]')){ commitLensType(); return; }
+    if(e.target.closest('[data-lens-cancel]')){
+      const row = el('lensAddRow'); if(row) row.hidden = true; return;
+    }
     if(e.target.closest('#btnAddTrack')){ addTrackRow(); return; }
     const del = e.target.closest('[data-tk-del]');
     if(del && !del.disabled){
@@ -3007,6 +3376,11 @@ function bind(){
       if(row) row.remove();
       refreshTrackWarn();
     }
+  });
+  // 新增镜片类型：回车即提交
+  el('formBody').addEventListener('keydown', function(e){
+    if(e.key !== 'Enter') return;
+    if(e.target && e.target.id === 'lensNewName'){ e.preventDefault(); commitLensType(); }
   });
   // 跟踪日期输入即时反馈红字提醒
   el('formBody').addEventListener('input', function(e){
@@ -3119,6 +3493,22 @@ function bind(){
     DB.settings.staff = el('stStaff').value;
     saveSettings();
     toast('已保存人员名单');
+  });
+  // 镜片类型维护（与人员名单同样的一行一个）
+  el('btnSaveLens').addEventListener('click', function(){
+    if(!requireAdmin()) return;
+    const seen = {}, list = [];
+    (el('stLens').value || '').split(/\r?\n/).forEach(function(x){
+      const s = String(x).trim().slice(0, 40);
+      if(s && !seen[s]){ seen[s] = 1; list.push(s); }
+    });
+    if(!list.length){ toast('至少要保留一种镜片类型'); return; }
+    DB.lensTypes = list;
+    saveLensTypes();
+    addLog('维护镜片类型', list.length + ' 种', list.slice(0, 6).join('、'));
+    refreshLensFilter();
+    renderSettings();
+    toast('镜片类型已保存（' + list.length + ' 种）');
   });
 
   // 随访规则（只读展示，配镜固定自动，其余手动录入）
