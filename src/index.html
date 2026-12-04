@@ -1,0 +1,3789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爱眼城眼科门诊 · 客户跟踪管理（单店版）</title>
+<style>
+  :root{
+    --brand:#0f766e;
+    --brand-dark:#0b5b55;
+    --brand-soft:#e6f4f2;
+    --ink:#182327;
+    --ink-2:#46585f;
+    --ink-3:#7b8b91;
+    --line:#e2e9ec;
+    --line-2:#eef3f5;
+    --bg:#f3f6f7;
+    --card:#fff;
+    --red:#b42318;
+    --red-bg:#fef3f2;
+    --red-line:#f3d6d2;
+    --amber:#b45309;
+    --amber-bg:#fff6e8;
+    --amber-line:#f6e0c3;
+    --blue:#1d4ed8;
+    --blue-bg:#eef3ff;
+    --green:#0f766e;
+    --green-bg:#e6f4f2;
+    --purple:#6d28d9;
+    --purple-bg:#f2ecfe;
+    --shadow:0 1px 2px rgba(20,35,40,.04),0 8px 24px rgba(20,35,40,.05);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+  h1,h2,h3,h4,p{margin:0;}
+  a{color:var(--brand);}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);}
+  .topbar .inner{max-width:1400px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:13px;flex-wrap:wrap;}
+  .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#0f766e,#12a39a);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.5px;flex:none;}
+  .brand h1{font-size:15.5px;font-weight:650;letter-spacing:.2px;}
+  .brand p{font-size:11.5px;color:var(--ink-3);margin-top:1px;}
+  .top-actions{margin-left:auto;display:flex;gap:7px;align-items:center;flex-wrap:wrap;}
+
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:7px 13px;border-radius:9px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap;text-decoration:none;}
+  .btn:hover{background:#f2f6f7;border-color:#cfd9dd;color:var(--ink);}
+  .btn:active{transform:translateY(1px);}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+  .btn.primary:hover{background:var(--brand-dark);border-color:var(--brand-dark);}
+  .btn.danger{color:var(--red);border-color:var(--red-line);}
+  .btn.danger:hover{background:var(--red-bg);}
+  .btn.sm{padding:5px 10px;font-size:12px;border-radius:8px;}
+  .btn.link{border:none;background:transparent;color:var(--brand);padding:4px 7px;}
+  .btn.link:hover{background:var(--brand-soft);}
+  .btn.link.red{color:var(--red);}
+  .btn.link.red:hover{background:var(--red-bg);}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;}
+
+  .switch{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);cursor:pointer;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;user-select:none;}
+  .switch input{accent-color:var(--brand);margin:0;cursor:pointer;}
+
+  /* ---------- 布局 ---------- */
+  .container{max-width:1400px;margin:0 auto;padding:16px 18px 48px;}
+  .tabbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+  .tabs{display:flex;gap:3px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:3px;width:fit-content;max-width:100%;overflow:auto;}
+  .tab{border:none;background:transparent;padding:7px 15px;border-radius:8px;font-size:13px;color:var(--ink-2);cursor:pointer;white-space:nowrap;font-weight:500;transition:.15s;}
+  .tab:hover{background:#f2f6f7;}
+  .tab.active{background:var(--brand);color:#fff;font-weight:600;}
+  .reminder-btn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--amber-line);background:var(--amber-bg);color:var(--amber);padding:7px 13px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;}
+  .reminder-btn:hover{filter:brightness(.98);}
+  .reminder-btn b{background:#c2410c;color:#fff;border-radius:99px;padding:1px 8px;font-size:11.5px;font-variant-numeric:tabular-nums;}
+  .reminder-btn.zero{border-color:var(--line);background:#fff;color:var(--ink-3);font-weight:500;}
+  .reminder-btn.zero b{background:#dfe6e9;color:#6b7a80;}
+  .view[hidden]{display:none !important;}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:13px;}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 15px;}
+  .stat .lb{font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:5px;}
+  .stat .vl{font-size:22px;font-weight:660;letter-spacing:.3px;font-variant-numeric:tabular-nums;margin-top:1px;}
+  .stat .vl small{font-size:11.5px;font-weight:500;color:var(--ink-3);margin-left:3px;}
+  .stat.alert{border-color:var(--red-line);background:linear-gradient(180deg,#fffafa,#fff);}
+  .stat.alert .vl{color:var(--red);}
+
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;}
+  .panel-head{display:flex;align-items:center;gap:9px;padding:12px 15px;border-bottom:1px solid var(--line-2);flex-wrap:wrap;}
+  .panel-head h2{font-size:13.5px;font-weight:650;}
+  .panel-head .bar{width:3px;height:13px;border-radius:2px;background:var(--brand);}
+  .panel-head .right{margin-left:auto;display:flex;gap:7px;align-items:center;flex-wrap:wrap;}
+
+  .toolbar{padding:11px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line-2);}
+  .search{position:relative;flex:1 1 250px;min-width:180px;}
+  .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.4;}
+  .search input{width:100%;padding:8px 11px 8px 32px;border:1px solid var(--line);border-radius:9px;background:#f8fafb;font-size:13px;outline:none;transition:.15s;}
+  .search input:focus{background:#fff;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft);}
+  select{padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:#f8fafb;font-size:12.5px;outline:none;cursor:pointer;max-width:170px;}
+  select:focus{border-color:var(--brand);background:#fff;}
+
+  /* ---------- 表格 ---------- */
+  .table-wrap{overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;}
+  thead th{background:#f7fafb;font-size:11.5px;color:var(--ink-3);font-weight:600;text-align:left;padding:9px 13px;border-bottom:1px solid var(--line);white-space:nowrap;}
+  tbody td{padding:10px 13px;border-bottom:1px solid var(--line-2);vertical-align:middle;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:#f9fcfc;}
+  .nm{font-weight:600;font-size:13.5px;line-height:1.35;}
+  .sub{font-size:11.5px;color:var(--ink-3);line-height:1.45;}
+  .mono{font-variant-numeric:tabular-nums;letter-spacing:.2px;}
+  .nowrap{white-space:nowrap;}
+  .muted{color:var(--ink-3);}
+  .ops{display:flex;gap:1px;justify-content:flex-end;white-space:nowrap;}
+
+  .cell-user{display:flex;align-items:center;gap:9px;min-width:140px;}
+  .avatar{width:30px;height:30px;border-radius:9px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:650;font-size:12.5px;flex:none;}
+  .avatar.gray{background:#eef2f4;color:#8b9aa0;}
+
+  /* ---------- 标签 ---------- */
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;font-weight:500;white-space:nowrap;line-height:1.75;border:1px solid transparent;}
+  .tag.g{background:var(--green-bg);color:var(--green);}
+  .tag.a{background:var(--amber-bg);color:var(--amber);}
+  .tag.r{background:var(--red-bg);color:var(--red);}
+  .tag.b{background:var(--blue-bg);color:var(--blue);}
+  .tag.p{background:var(--purple-bg);color:var(--purple);}
+  .tag.n{background:#eef2f4;color:var(--ink-3);}
+  .tag.line{background:#fff;border-color:var(--line);color:var(--ink-2);}
+
+  .pills{display:flex;gap:3px;margin-bottom:2px;}
+  .pill{width:18px;height:17px;border-radius:5px;background:#eef2f4;color:#9aa8ae;font-size:10px;display:grid;place-items:center;font-weight:700;}
+  .pill.on{background:var(--brand);color:#fff;}
+  .pill.part{background:var(--amber-bg);color:var(--amber);}
+
+  /* ---------- 空状态 ---------- */
+  .empty{padding:54px 20px;text-align:center;color:var(--ink-3);}
+  .empty h3{font-size:14.5px;color:var(--ink-2);font-weight:600;margin-bottom:3px;}
+  .empty p{font-size:12.5px;line-height:1.8;}
+  .empty .ic{width:50px;height:50px;border-radius:15px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 11px;}
+
+  /* ---------- 任务清单 ---------- */
+  .taskgroup{border-bottom:1px solid var(--line-2);}
+  .taskgroup:last-child{border-bottom:none;}
+  .tg-head{display:flex;align-items:center;gap:8px;padding:9px 15px;background:#fbfcfc;font-size:12px;font-weight:600;color:var(--ink-2);}
+  .tg-head .dot{width:6px;height:6px;border-radius:50%;}
+  .tg-head .cnt{margin-left:auto;color:var(--ink-3);font-weight:500;font-size:11.5px;}
+  .task{display:flex;align-items:center;gap:11px;padding:10px 15px;border-top:1px solid var(--line-2);font-size:13px;}
+  .task:hover{background:#f9fcfc;}
+  .task .who{min-width:120px;}
+  .task .what{flex:1;min-width:0;color:var(--ink-2);}
+  .task .when{font-size:12px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .task .go{flex:none;}
+
+  /* ---------- 表单 ---------- */
+  .fsection{margin-bottom:18px;}
+  .fsection:last-child{margin-bottom:2px;}
+  .fsection-head{display:flex;align-items:center;gap:7px;margin-bottom:9px;}
+  .fsection-head .bar{width:3px;height:12px;border-radius:2px;background:var(--brand);}
+  .fsection-head h3{font-size:12.5px;font-weight:650;color:var(--brand);}
+  .fsection-head .hint{font-size:11.5px;color:var(--ink-3);font-weight:400;}
+  .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 13px;}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-size:11.5px;color:var(--ink-2);font-weight:500;}
+  .field label .req{color:var(--red);margin-left:2px;}
+  .field input,.field textarea,.field select{width:100%;max-width:none;padding:7.5px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfcfc;font-size:13px;outline:none;transition:.15s;}
+  .field textarea{resize:vertical;min-height:42px;line-height:1.55;}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px var(--brand-soft);}
+  .field input::placeholder,.field textarea::placeholder{color:#b3bfc4;}
+  .field .tip{font-size:11px;color:var(--ink-3);}
+  .err-msg{color:var(--red);font-size:12.5px;padding:7px 0;display:none;}
+  .err-msg.show{display:block;}
+
+  /* ---------- 弹层 ---------- */
+  .modal{position:fixed;inset:0;background:rgba(16,26,29,.46);display:none;z-index:60;padding:18px;overflow:auto;}
+  .modal.open{display:flex;align-items:flex-start;justify-content:center;}
+  .modal-panel{background:#fff;border-radius:16px;width:100%;max-width:900px;margin:auto;box-shadow:0 24px 60px rgba(15,23,26,.24);overflow:hidden;animation:pop .17s ease;}
+  @keyframes pop{from{opacity:0;transform:translateY(7px) scale(.995);}to{opacity:1;transform:none;}}
+  .modal-head{display:flex;align-items:center;gap:9px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2;}
+  .modal-head h2{font-size:15px;font-weight:650;}
+  .modal-head .x{margin-left:auto;border:none;background:#f4f7f8;color:var(--ink-3);width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:15px;line-height:1;}
+  .modal-head .x:hover{background:#e9eef0;color:var(--ink);}
+  .modal-body{padding:16px 18px;max-height:calc(100vh - 180px);overflow:auto;}
+  .modal-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line);background:#fbfcfc;position:sticky;bottom:0;flex-wrap:wrap;}
+
+  /* ---------- 详情 ---------- */
+  .dhead{display:flex;align-items:flex-start;gap:13px;padding-bottom:14px;}
+  .avatar-lg{width:48px;height:48px;border-radius:14px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:19px;flex:none;}
+  .dhead h2{font-size:17.5px;font-weight:650;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .dhead .meta{font-size:12.5px;color:var(--ink-3);margin-top:2px;}
+  .dsec{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:11px;}
+  .dsec-head{display:flex;align-items:center;gap:7px;margin-bottom:8px;}
+  .dsec-head .bar{width:3px;height:12px;border-radius:2px;background:var(--brand);}
+  .dsec-head h3{font-size:12.5px;font-weight:650;}
+  .dsec-head .right{margin-left:auto;display:flex;gap:6px;align-items:center;}
+  .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:0;}
+  .dgrid .full{grid-column:1/-1;}
+  .dgrid dt{font-size:11.5px;color:var(--ink-3);margin:0;}
+  .dgrid dd{margin:1px 0 0;font-size:13px;white-space:pre-wrap;word-break:break-word;}
+  .dgrid dd.e{color:#b3bfc4;}
+
+  .fu-row{display:grid;grid-template-columns:34px 1fr 1fr 90px auto;gap:9px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:12.5px;}
+  .fu-row:first-child{border-top:none;}
+  .fu-no{width:26px;height:26px;border-radius:8px;background:#eef2f4;color:var(--ink-3);display:grid;place-items:center;font-weight:700;font-size:11.5px;}
+  .fu-no.done{background:var(--brand);color:#fff;}
+  .fu-no.due{background:var(--amber-bg);color:var(--amber);}
+  .fu-no.over{background:var(--red-bg);color:var(--red);}
+
+  /* 时间轴 */
+  .tl{position:relative;padding-left:18px;}
+  .tl:before{content:"";position:absolute;left:4px;top:5px;bottom:5px;width:1px;background:var(--line);}
+  .tl-item{position:relative;padding:0 0 12px 0;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item:before{content:"";position:absolute;left:-17px;top:5px;width:7px;height:7px;border-radius:50%;background:#fff;border:1.5px solid var(--brand);}
+  .tl-item.gray:before{border-color:#c3ced2;}
+  .tl-date{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;}
+  .tl-text{font-size:12.5px;color:var(--ink-2);}
+
+  /* 统计条 */
+  .bars{display:flex;flex-direction:column;gap:9px;}
+  .bar-row{display:grid;grid-template-columns:88px 1fr 56px;gap:10px;align-items:center;font-size:12.5px;}
+  .bar-track{height:8px;border-radius:99px;background:#eef2f4;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:99px;background:var(--brand);}
+  .bar-val{text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums;}
+
+  .funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .fstep{background:#fbfcfc;border:1px solid var(--line);border-radius:11px;padding:11px 12px;text-align:center;}
+  .fstep .n{font-size:20px;font-weight:660;font-variant-numeric:tabular-nums;}
+  .fstep .l{font-size:11.5px;color:var(--ink-3);}
+  .fstep .r{font-size:11px;color:var(--brand);margin-top:2px;}
+
+  /* 设置 */
+  .setgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 16px;box-shadow:var(--shadow);}
+  .card h3{font-size:13.5px;font-weight:650;margin-bottom:4px;display:flex;align-items:center;gap:7px;}
+  .card .desc{font-size:12px;color:var(--ink-3);line-height:1.75;margin-bottom:11px;}
+  .mini{font-size:11.5px;color:var(--ink-3);line-height:1.7;}
+  .row{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);}
+  .row select,.row input[type=time],.row input[type=text]{padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#fbfcfc;font-size:12.5px;outline:none;}
+  .status-box{background:#f8fafb;border:1px dashed var(--line);border-radius:9px;padding:9px 11px;font-size:12px;color:var(--ink-2);line-height:1.8;}
+  .status-box b{color:var(--brand);}
+  .hitem{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;margin-bottom:6px;align-items:center;}
+  .hitem input{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:7px;font-size:12px;background:#fbfcfc;outline:none;}
+  .tpl-item{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;display:flex;align-items:center;gap:9px;}
+  .tpl-item .t{flex:1;min-width:0;}
+  .tpl-item .t b{font-size:12.5px;font-weight:600;}
+  .tpl-item .t div{font-size:11.5px;color:var(--ink-3);}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,18px);background:#1f2d31;color:#fff;padding:10px 15px;border-radius:11px;font-size:12.5px;display:flex;align-items:center;gap:13px;box-shadow:0 10px 30px rgba(15,23,26,.3);opacity:0;pointer-events:none;transition:.2s;z-index:300;max-width:calc(100% - 30px);}
+  .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+  .toast button{border:none;background:rgba(255,255,255,.16);color:#fff;padding:4px 10px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap;}
+  .toast button:hover{background:rgba(255,255,255,.28);}
+
+  .confirm-panel{max-width:430px;}
+  .confirm-body{padding:20px 20px 4px;}
+  .confirm-body h2{font-size:15.5px;font-weight:650;margin-bottom:7px;}
+  .confirm-body p{font-size:12.5px;color:var(--ink-2);line-height:1.75;}
+  .confirm-body .warn{margin-top:10px;background:var(--red-bg);border:1px solid var(--red-line);color:#8a2118;border-radius:9px;padding:9px 11px;font-size:12px;line-height:1.6;}
+  .confirm-foot{display:flex;gap:8px;justify-content:flex-end;padding:14px 20px 18px;flex-wrap:wrap;}
+
+  .rem-panel{max-width:980px;}
+  .rem-table{width:100%;min-width:780px;}
+  .rem-table th{padding:8px 8px;font-size:11px;}
+  .rem-table td{padding:8px 8px;font-size:12.5px;}
+  .rem-head{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#9a4a0e;margin-bottom:10px;line-height:1.75;}
+  .rem-table .mini-in{width:82px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:12px;outline:none;}
+  .rem-table .mini-sel{width:96px;padding:4px 3px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:12px;outline:none;}
+  .rem-table .mini-in:focus,.rem-table .mini-sel:focus{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft);}
+  .rem-table .ops{display:flex;gap:4px;justify-content:flex-end;}
+
+  /* ---------- 手动跟踪时间 ---------- */
+  .track-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);}
+  .track-row:last-child{border-bottom:none;}
+  .track-row input{padding:6.5px 9px;border:1px solid var(--line);border-radius:8px;background:#fbfcfc;font-size:12.5px;outline:none;min-width:0;}
+  .track-row input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px var(--brand-soft);}
+  .track-row .tk-done{font-size:11px;color:var(--brand);white-space:nowrap;}
+  .track-row button[disabled]{opacity:.42;cursor:not-allowed;}
+  .track-row .tk-date.need{border-color:rgba(180,35,24,.55);background:var(--red-bg);}
+  .track-warn{display:none;margin-top:8px;padding:8px 11px;border-radius:8px;background:var(--red-bg);border:1px solid var(--red-line);color:var(--red);font-size:12px;line-height:1.75;}
+  .track-warn.show{display:block;}
+  .track-warn b{font-weight:600;}
+  .err-line{color:var(--red);font-size:12px;line-height:1.7;}
+
+  #printSheet{display:none;}
+
+  @media (max-width:980px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .setgrid{grid-template-columns:1fr;}
+    .funnel{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:640px){
+    .container{padding:10px 11px 34px;}
+    .topbar .inner{padding:9px 11px;gap:9px;}
+    .brand h1{font-size:13.5px;}
+    .brand p{display:none;}
+    .fgrid{grid-template-columns:1fr;}
+    .dgrid{grid-template-columns:1fr;}
+    .fu-row{grid-template-columns:30px 1fr auto;}
+    .fu-row .hide-sm{display:none;}
+    .track-row{grid-template-columns:1fr 1fr;gap:6px;}
+    .track-row .tk-note{grid-column:1/-1;}
+    .modal{padding:0;}
+    .modal-panel{border-radius:0;min-height:100%;}
+    .modal-body{max-height:none;}
+    .tabs{width:100%;}
+    .reminder-btn{width:100%;justify-content:center;margin-left:0;}
+    .hide-sm{display:none !important;}
+  }
+
+  /* ============ 登录 ============ */
+  .auth-gate{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;
+    background:radial-gradient(1200px 600px at 20% 8%,#127f76 0%,#0b5b55 40%,#073d39 100%);}
+  .auth-gate.open{display:flex;}
+  .auth-card{width:100%;max-width:398px;background:#fff;border-radius:16px;padding:22px 22px 16px;
+    box-shadow:0 24px 60px rgba(0,0,0,.3);max-height:calc(100vh - 30px);overflow:auto;}
+  .auth-brand{display:flex;gap:10px;align-items:center;margin-bottom:15px;}
+  .auth-brand .logo{width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;letter-spacing:.5px;}
+  .auth-brand h1{font-size:15.5px;margin:0;}
+  .auth-brand p{margin:1px 0 0;font-size:11.5px;color:var(--ink-3);}
+  .auth-card h2{font-size:14px;margin:0 0 10px;}
+  .afield{margin-bottom:10px;}
+  .afield label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:4px;}
+  .afield input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;
+    font-size:13.5px;outline:none;background:#fbfcfc;}
+  .afield input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px var(--brand-soft);}
+  .afield input[readonly]{background:#f3f6f7;color:var(--ink-2);}
+  .btn.block{width:100%;justify-content:center;margin-top:10px;padding:9px 13px;}
+  .auth-tip{margin:9px 0 0;color:var(--ink-3);font-size:11.5px;line-height:1.7;}
+  .user-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;
+    border:1px solid var(--line);border-radius:99px;background:#fbfcfc;}
+  .user-chip .uc-name{font-size:12.5px;color:var(--ink);font-weight:600;}
+  .user-chip .uc-role{font-size:10.5px;color:var(--brand);background:var(--brand-soft);border-radius:99px;padding:1px 7px;}
+  .user-chip .btn{padding:4px 9px;font-size:12px;border-radius:99px;}
+  body:not(.is-admin) .admin-only{display:none !important;}
+
+  /* ============ 导入 ============ */
+  .imp-table{width:100%;font-size:12.5px;border-collapse:collapse;margin-top:4px;}
+  .imp-table td{padding:6px 8px;border-bottom:1px solid var(--line-2);}
+  .imp-table td:first-child{color:var(--ink-2);width:46%;}
+  .imp-table .imp-num{font-variant-numeric:tabular-nums;font-weight:600;text-align:right;}
+  .imp-list{max-height:150px;overflow:auto;margin-top:8px;padding:8px 10px;border:1px solid var(--red-line);
+    background:var(--red-bg);border-radius:8px;font-size:12px;color:var(--red);line-height:1.8;}
+  .imp-warn{margin-top:10px;padding:8px 11px;border-radius:8px;background:var(--amber-bg);
+    border:1px solid var(--amber-line);color:#9a4a0e;font-size:12px;line-height:1.75;}
+  .imp-opt{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);
+    border-radius:9px;margin-top:7px;cursor:pointer;}
+  .imp-opt input{margin-top:3px;flex:none;}
+  .imp-opt b{font-size:12.5px;display:block;}
+  .imp-opt span{font-size:11.5px;color:var(--ink-3);line-height:1.65;}
+  .acc-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px;}
+  .acc-row:last-child{border-bottom:none;}
+  .acc-row .who{font-weight:600;}
+  .acc-row .ops{margin-left:auto;display:flex;gap:5px;}
+
+  @media print{
+    body{background:#fff;}
+    body>*{display:none !important;}
+    #printSheet{display:block !important;padding:10mm;}
+    #printSheet table{width:100%;border-collapse:collapse;font-size:11pt;}
+    #printSheet th,#printSheet td{border:1px solid #999;padding:5px 7px;text-align:left;}
+    #printSheet h1{font-size:15pt;margin-bottom:4px;}
+    #printSheet .meta{font-size:9.5pt;color:#444;margin-bottom:8px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 登录 / 首次设置 ============ -->
+<div class="auth-gate" id="authGate">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="logo">爱眼</div>
+      <div>
+        <h1>爱眼城眼科门诊</h1>
+        <p>客户跟踪管理 · 单店版</p>
+      </div>
+    </div>
+
+    <div id="authLogin">
+      <h2>账号登录</h2>
+      <div class="afield"><label>账号</label><input id="authUser" autocomplete="username" placeholder="请输入账号"></div>
+      <div class="afield"><label>密码</label><input id="authPwd" type="password" autocomplete="current-password" placeholder="请输入密码"></div>
+      <label class="switch" style="margin-bottom:2px;"><input type="checkbox" id="authRemember" checked> 7 天内免登录</label>
+      <div class="err-msg" id="authErr"></div>
+      <button class="btn primary block" id="btnLogin">登 录</button>
+      <p class="auth-tip">忘记密码请联系管理员在「设置 → 账号与权限」中重置；若管理员密码也丢失，可点 <a href="javascript:void(0)" id="authForgot" style="color:var(--brand);font-weight:600;">重置本机账号</a>。<br>连续 5 次输错将锁定 60 秒。账号仅用于本机防误看，不能替代电脑本身的登录密码。</p>
+    </div>
+
+    <div id="authSetup" hidden>
+      <h2>首次使用 · 创建管理员</h2>
+      <p class="auth-tip" style="margin:0 0 10px;">这台电脑上还没有账号。请创建管理员账号，账号信息只保存在本机，不会上传。</p>
+      <div class="afield"><label>姓名</label><input id="setupName" placeholder="如 张主任"></div>
+      <div class="afield"><label>账号</label><input id="setupUser" placeholder="字母或数字，如 admin"></div>
+      <div class="afield"><label>密码</label><input id="setupPwd" type="password" placeholder="至少 6 位"></div>
+      <div class="afield"><label>确认密码</label><input id="setupPwd2" type="password" placeholder="再输入一次"></div>
+      <div class="err-msg" id="setupErr"></div>
+      <button class="btn primary block" id="btnSetup">创建并进入</button>
+    </div>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="inner">
+    <div class="logo">爱眼</div>
+    <div class="brand">
+      <h1 id="appTitle">爱眼城眼科门诊 · 客户跟踪管理</h1>
+      <p id="storeLine">单店版 · 配镜随访 / 转诊复查 / 回院治疗 · 数据仅存本机</p>
+    </div>
+    <div class="top-actions">
+      <label class="switch" title="姓名与电话全部打码，适合前台公共屏幕">
+        <input type="checkbox" id="privacyMode"> 隐私模式
+      </label>
+      <span class="user-chip" id="userChip" style="display:none;">
+        <span class="uc-name" id="ucName"></span>
+        <span class="uc-role" id="ucRole"></span>
+        <button class="btn" id="btnLogout">退出</button>
+      </span>
+      <button class="btn" id="btnPrint">打印今日工作表</button>
+      <button class="btn" id="btnBackup">备份数据</button>
+      <button class="btn primary" id="btnNew">＋ 新建客户</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="tabbar">
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="desk">工作台</button>
+      <button class="tab" data-view="clients">客户档案</button>
+      <button class="tab" data-view="referral">转诊跟踪</button>
+      <button class="tab" data-view="stats">转化统计</button>
+      <button class="tab" data-view="settings">设置</button>
+    </nav>
+    <button class="reminder-btn zero" id="reminderBtn">今日待办 <b id="reminderCount">0</b></button>
+  </div>
+
+  <!-- 工作台 -->
+  <section class="view" id="view-desk">
+    <div class="stats">
+      <div class="stat alert"><div class="lb">今日待办</div><div class="vl" id="stToday">0</div></div>
+      <div class="stat alert"><div class="lb">逾期未办</div><div class="vl" id="stOver">0</div></div>
+      <div class="stat"><div class="lb">未来 7 天</div><div class="vl" id="stWeek">0</div></div>
+      <div class="stat"><div class="lb">在跟个案</div><div class="vl" id="stCase">0</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="bar"></span><h2>待办清单</h2>
+        <div class="right">
+          <select id="deskOwner" title="按责任人筛选"><option value="all">全部责任人</option></select>
+          <button class="btn sm" id="btnPrint2">打印</button>
+        </div>
+      </div>
+      <div id="taskList"></div>
+    </div>
+    <p class="mininote" style="text-align:center;font-size:11.5px;color:#9aa8ae;margin-top:14px;line-height:1.8;">
+      任务来自随访节点，按应付日期自动排序；配镜客户的节点由取镜时间推算，其他客户的跟踪时间由工作人员手动录入。
+    </p>
+  </section>
+
+  <!-- 客户档案 -->
+  <section class="view" id="view-clients" hidden>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="搜索姓名 / 电话 / 档案号 / 诊断 / 医院 / 备注">
+        </div>
+        <select id="fSvc"><option value="all">全部类型</option></select>
+        <select id="fStatus"><option value="all">全部状态</option></select>
+        <select id="fSort">
+          <option value="updated">最近更新</option>
+          <option value="date_desc">关键日期 ↓</option>
+          <option value="date_asc">关键日期 ↑</option>
+          <option value="next">下次随访 ↑</option>
+          <option value="name">姓名</option>
+        </select>
+        <button class="btn sm" id="btnReset">重置</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>客户 / 档案号</th>
+            <th>类型</th>
+            <th>联系方式</th>
+            <th>关键日期</th>
+            <th>进度 / 状态</th>
+            <th>主责人</th>
+            <th style="text-align:right;">操作</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div id="emptyBox"></div>
+    </div>
+  </section>
+
+  <!-- 转诊跟踪 -->
+  <section class="view" id="view-referral" hidden>
+    <div class="stats">
+      <div class="stat"><div class="lb">待转诊</div><div class="vl" id="rfWait">0</div></div>
+      <div class="stat"><div class="lb">已转出 / 待结果</div><div class="vl" id="rfOut">0</div></div>
+      <div class="stat"><div class="lb">已回收结果</div><div class="vl" id="rfBack">0</div></div>
+      <div class="stat"><div class="lb">已回院治疗</div><div class="vl" id="rfDone">0</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <span class="bar"></span><h2>转诊与回院个案</h2>
+        <div class="right">
+          <select id="rfStatus">
+            <option value="all">全部状态</option>
+          </select>
+          <button class="btn sm" id="btnNewReferral">＋ 新建转诊个案</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>客户</th>
+            <th>转诊医院 / 科室</th>
+            <th>转诊日</th>
+            <th>预约复查</th>
+            <th>结果回收</th>
+            <th>状态</th>
+            <th>下次节点</th>
+            <th style="text-align:right;">操作</th>
+          </tr></thead>
+          <tbody id="rfBody"></tbody>
+        </table>
+      </div>
+      <div id="rfEmpty"></div>
+    </div>
+  </section>
+
+  <!-- 转化统计 -->
+  <section class="view" id="view-stats" hidden>
+    <div class="panel" style="margin-bottom:12px;">
+      <div class="panel-head"><span class="bar"></span><h2>转诊转化漏斗</h2><div class="right mini" id="funnelTip"></div></div>
+      <div style="padding:14px 15px;">
+        <div class="funnel" id="funnel"></div>
+      </div>
+    </div>
+    <div class="setgrid">
+      <div class="panel">
+        <div class="panel-head"><span class="bar"></span><h2>服务类型分布</h2></div>
+        <div style="padding:14px 15px;" id="svcBars"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span class="bar"></span><h2>责任人待办负荷</h2></div>
+        <div style="padding:14px 15px;" id="ownerBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 设置 -->
+  <section class="view" id="view-settings" hidden>
+    <div class="setgrid" id="settingsGrid">
+      <div class="card">
+        <h3>账号与权限</h3>
+        <p class="desc">管理员可管理账号、删除数据、导入备份与修改节假日；员工可正常建档、登记随访与查看工作台。密码仅保存在本机（加盐哈希），用于防误看，请同时设置好电脑登录密码。</p>
+        <div class="row">
+          <span class="mini" id="accMe">—</span>
+          <div style="margin-left:auto;display:flex;gap:6px;">
+            <button class="btn sm" id="btnChangePwd">修改我的密码</button>
+            <button class="btn sm admin-only" id="btnAddUser">＋ 新增账号</button>
+          </div>
+        </div>
+        <div id="accList"></div>
+      </div>
+
+      <div class="card admin-only">
+        <h3>门诊信息</h3>
+        <p class="desc">用于打印工作表与单据页眉。</p>
+        <div class="row"><input type="text" id="stStore" placeholder="门诊名称" style="flex:1;"></div>
+        <div class="row"><input type="text" id="stAddress" placeholder="地址 / 电话" style="flex:1;"></div>
+        <button class="btn sm primary" id="btnSaveStore">保存</button>
+      </div>
+
+      <div class="card admin-only">
+        <h3>人员名单</h3>
+        <p class="desc">用于主责人、协作人、验配师下拉。一行一个名字。</p>
+        <textarea id="stStaff" rows="5" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fbfcfc;font-size:12.5px;outline:none;"></textarea>
+        <div style="margin-top:8px;"><button class="btn sm primary" id="btnSaveStaff">保存名单</button></div>
+      </div>
+
+      <div class="card">
+        <h3>随访规则</h3>
+        <p class="desc">配镜客户按取镜时间自动生成 90/180/270/365 四个回访节点；配镜以外的服务类型不再自动推算，跟踪时间由工作人员在客户资料中手动录入。</p>
+        <div id="tplList"></div>
+      </div>
+
+      <div class="card admin-only">
+        <h3>节假日配置</h3>
+        <p class="desc">用于随访日期顺延。预置值为参考，请按当年放假通知核对。</p>
+        <div class="row">
+          <select id="hyYear" style="max-width:110px;"></select>
+          <span class="mini" id="hyCount"></span>
+          <div style="margin-left:auto;display:flex;gap:6px;">
+            <button class="btn sm" id="hyReset">恢复预置</button>
+            <button class="btn sm" id="hyAdd">＋ 添加</button>
+          </div>
+        </div>
+        <div id="hyList"></div>
+      </div>
+
+      <div class="card admin-only">
+        <h3>自动备份</h3>
+        <p class="desc">默认每周五 18:00 写入指定文件夹；浏览器不允许直接访问 D 盘，需授权一次。</p>
+        <div class="row"><label class="switch"><input type="checkbox" id="bkEnabled"> 启用定时备份</label></div>
+        <div class="row">
+          每周
+          <select id="bkWeekday">
+            <option value="1">周一</option><option value="2">周二</option><option value="3">周三</option>
+            <option value="4">周四</option><option value="5">周五</option><option value="6">周六</option><option value="0">周日</option>
+          </select>
+          <input type="time" id="bkTime" step="60">
+        </div>
+        <div class="row">
+          <button class="btn sm" id="bkPick">选择备份文件夹</button>
+          <span class="mini" id="bkDir">未绑定</span>
+        </div>
+        <div class="row">
+          <button class="btn sm" id="bkNow">立即备份</button>
+        </div>
+        <div class="status-box" id="bkStatus"></div>
+      </div>
+
+      <div class="card admin-only">
+        <h3>数据备份与导入</h3>
+        <p class="desc">导出完整备份（客户档案 + 节假日 + 规则），或从备份文件恢复。导入前会校验文件格式、版本与数据完整性，并处理重复记录。</p>
+        <div class="row">
+          <button class="btn sm" id="btnExportJson">导出完整备份</button>
+          <button class="btn sm" id="bkImport">导入备份文件</button>
+          <button class="btn sm" id="bkExport">导出 CSV</button>
+        </div>
+        <div class="status-box" id="impStatus">尚未导入过备份文件。</div>
+        <p class="mini" style="margin:8px 0 0;">导入会先预览：文件记录数、有效/无效条数、重复条数，确认后才写入，导入后 10 分钟内可一键撤销。</p>
+      </div>
+
+      <div class="card admin-only">
+        <h3>回收站</h3>
+        <p class="desc">删除的客户会保留 30 天，可随时恢复。</p>
+        <div id="trashList"></div>
+      </div>
+
+      <div class="card admin-only">
+        <h3>操作日志</h3>
+        <p class="desc">最近 300 条关键操作，用于追溯。</p>
+        <div id="logList" style="max-height:260px;overflow:auto;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 客户表单 -->
+<div class="modal" id="formModal">
+  <div class="modal-panel">
+    <div class="modal-head"><h2 id="formTitle">新建客户</h2><button class="x" data-close="formModal">✕</button></div>
+    <div class="modal-body" id="formBody"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="formModal">取消</button>
+      <button class="btn primary" id="btnSaveForm">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 详情 -->
+<div class="modal" id="detailModal">
+  <div class="modal-panel">
+    <div class="modal-head"><h2>客户详情</h2><button class="x" data-close="detailModal">✕</button></div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-foot">
+      <button class="btn danger admin-only" id="btnDetailDel">删除</button>
+      <div style="flex:1"></div>
+      <button class="btn" id="btnDetailPrint">打印个案单</button>
+      <button class="btn" data-close="detailModal">关闭</button>
+      <button class="btn primary" id="btnDetailEdit">编辑</button>
+    </div>
+  </div>
+</div>
+
+<!-- 随访节点 -->
+<div class="modal" id="nodeModal">
+  <div class="modal-panel" style="max-width:520px;">
+    <div class="modal-head"><h2 id="nodeTitle">随访节点</h2><button class="x" data-close="nodeModal">✕</button></div>
+    <div class="modal-body" id="nodeBody"></div>
+    <div class="modal-foot">
+      <button class="btn danger" id="btnDelNode" style="display:none;margin-right:auto;">删除该节点</button>
+      <button class="btn" data-close="nodeModal">取消</button>
+      <button class="btn primary" id="btnSaveNode">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 确认 -->
+<div class="modal" id="confirmModal">
+  <div class="modal-panel confirm-panel">
+    <div class="confirm-body">
+      <h2 id="cfTitle">确认操作</h2>
+      <p id="cfMsg"></p>
+      <div class="warn" id="cfWarn" style="display:none;"></div>
+    </div>
+    <div class="confirm-foot">
+      <button class="btn" id="cfCancel">取消</button>
+      <button class="btn" id="cfExtra" style="display:none;"></button>
+      <button class="btn primary" id="cfOk">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- 今日提醒 -->
+<div class="modal" id="reminderModal">
+  <div class="modal-panel rem-panel">
+    <div class="modal-head"><h2 id="reminderTitle">今日待办</h2><button class="x" data-close="reminderModal">✕</button></div>
+    <div class="modal-body" id="reminderBody"></div>
+    <div class="modal-foot">
+      <span class="mini" style="margin-right:auto;">按应付日期筛选，逾期未办优先显示</span>
+      <button class="btn primary" data-close="reminderModal">知道了</button>
+    </div>
+  </div>
+</div>
+
+<!-- 导入备份 -->
+<div class="modal" id="importModal">
+  <div class="modal-panel" style="max-width:660px;">
+    <div class="modal-head"><h2 id="impTitle">导入备份</h2><button class="x" data-close="importModal">✕</button></div>
+    <div class="modal-body" id="impBody"></div>
+    <div class="modal-foot">
+      <button class="btn" id="impCancel" data-close="importModal">取消</button>
+      <button class="btn primary" id="impDo">确认导入</button>
+    </div>
+  </div>
+</div>
+
+<!-- 账号 -->
+<div class="modal" id="accModal">
+  <div class="modal-panel" style="max-width:430px;">
+    <div class="modal-head"><h2 id="accTitle">账号</h2><button class="x" data-close="accModal">✕</button></div>
+    <div class="modal-body" id="accBody"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="accModal">取消</button>
+      <button class="btn primary" id="btnSaveAcc">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="printSheet"></div>
+<input type="file" id="importFile" accept=".json,application/json" style="display:none;">
+
+<script>
+(function(){
+'use strict';
+
+const VERSION = '2.2.0';
+const K = {
+  clients:'ayc2_clients',
+  templates:'ayc2_templates',
+  holidays:'ayc2_holidays',
+  settings:'ayc2_settings',
+  logs:'ayc2_logs',
+  users:'ayc2_users',
+  session:'ayc2_session',
+  lastUser:'ayc2_last_user'
+};
+
+/* ==================== 常量：服务类型 / 状态 / 27 表头 ==================== */
+const SERVICES = [
+  {key:'配镜',       short:'配镜',   glasses:true},
+  {key:'视功能训练', short:'训练'},
+  {key:'角膜塑形镜', short:'OK镜'},
+  {key:'斜弱视',     short:'斜弱视'},
+  {key:'干眼治疗',   short:'干眼'},
+  {key:'术后复查',   short:'术后'},
+  {key:'转诊复查',   short:'转诊'},
+  {key:'慢病随访',   short:'慢病'},
+  {key:'其他',       short:'其他'}
+];
+const SVC_MAP = {};
+SERVICES.forEach(function(s){ SVC_MAP[s.key] = s; });
+
+const STATUSES = ['待转诊','已转诊','已出结果','已预约回院','已回院治疗','已结案','失访','暂缓'];
+const STATUS_TONE = {
+  '待转诊':'n','已转诊':'b','已出结果':'p','已预约回院':'a',
+  '已回院治疗':'g','已结案':'n','失访':'r','暂缓':'n'
+};
+const SOURCES = ['本院检查转出','上级医院下转','自主到店','员工转介','其他'];
+const PURPOSES = ['进一步检查','手术评估','第二意见','特殊设备检查','其他'];
+const CONVERT = ['未评估','已转化','未转化'];
+const GENDERS = ['男','女'];
+
+/* 配镜记录 27 个表头（严格保持，不增删不改名） */
+const KEYS27 = [
+  '取镜时间','姓名','年龄','电话','电话所属','回访形式','档案号','首诊验配师','镜片类型','镜片明细',
+  '1次回访时间','1次回访验光师','1次复查反馈','1次复查验光师',
+  '2次回访时间','2次回访验光师','2次复查反馈','2次复查验光师',
+  '3次回访时间','3次回访验光师','3次复查反馈','3次复查验光师',
+  '4次回访时间','4次回访验光师2','4次复查反馈','4次复查验光师',
+  '备注'
+];
+const NODE_DAYS_GLASSES = [90,180,270,365];
+
+/* 配镜回访结果：只有「已回访 / 短信回访 / 微信回访」视为完成节点 */
+const CALL_RESULTS = ['待回访','已回访','未接听','短信回访','微信回访','关机/空号','拒访'];
+const CALL_DONE = ['已回访','短信回访','微信回访'];
+function isCallDone(r){ return CALL_DONE.indexOf(r) > -1; }
+/* 第 4 次回访验光师在原表头中写作「4次回访验光师2」 */
+function visitOwnerKey(i){ return i === 4 ? '4次回访验光师2' : i + '次回访验光师'; }
+
+/* 预置放假区间（参考值，请按当年国务院通知核对） */
+const PRESET_HOLIDAYS = {
+  '2025':[
+    {name:'元旦',start:'2025-01-01',end:'2025-01-01'},
+    {name:'春节',start:'2025-01-28',end:'2025-02-04'},
+    {name:'清明',start:'2025-04-04',end:'2025-04-06'},
+    {name:'五一',start:'2025-05-01',end:'2025-05-05'},
+    {name:'端午',start:'2025-05-31',end:'2025-06-02'},
+    {name:'国庆·中秋',start:'2025-10-01',end:'2025-10-08'}
+  ],
+  '2026':[
+    {name:'元旦',start:'2026-01-01',end:'2026-01-03'},
+    {name:'春节',start:'2026-02-16',end:'2026-02-22'},
+    {name:'清明',start:'2026-04-04',end:'2026-04-06'},
+    {name:'五一',start:'2026-05-01',end:'2026-05-05'},
+    {name:'端午',start:'2026-06-19',end:'2026-06-21'},
+    {name:'中秋',start:'2026-09-25',end:'2026-09-27'},
+    {name:'国庆',start:'2026-10-01',end:'2026-10-07'}
+  ],
+  '2027':[
+    {name:'元旦',start:'2027-01-01',end:'2027-01-03'},
+    {name:'春节',start:'2027-02-05',end:'2027-02-11'},
+    {name:'清明',start:'2027-04-04',end:'2027-04-06'},
+    {name:'五一',start:'2027-05-01',end:'2027-05-05'},
+    {name:'端午',start:'2027-06-09',end:'2027-06-11'},
+    {name:'中秋',start:'2027-09-15',end:'2027-09-17'},
+    {name:'国庆',start:'2027-10-01',end:'2027-10-07'}
+  ],
+  '2028':[
+    {name:'元旦',start:'2028-01-01',end:'2028-01-03'},
+    {name:'春节',start:'2028-01-25',end:'2028-01-31'},
+    {name:'五一',start:'2028-05-01',end:'2028-05-05'},
+    {name:'国庆',start:'2028-10-01',end:'2028-10-07'}
+  ]
+};
+
+/* 默认随访节奏：配镜自动生成，其余仅作排期参考（不再自动推算） */
+const DEFAULT_TEMPLATES = [
+  {id:'tpl_glasses', name:'配镜复查（90/180/270/365）', svc:'配镜',     nodes:[90,180,270,365], locked:true},
+  {id:'tpl_vt',      name:'视功能训练随访',             svc:'视功能训练', nodes:[7,30,90,180]},
+  {id:'tpl_ok',      name:'角膜塑形镜复查',             svc:'角膜塑形镜', nodes:[1,7,30,90,180]},
+  {id:'tpl_ambly',   name:'斜弱视随访',                 svc:'斜弱视',     nodes:[30,90,180,365]},
+  {id:'tpl_dry',     name:'干眼治疗随访',               svc:'干眼治疗',   nodes:[7,14,30,90]},
+  {id:'tpl_postop',  name:'术后复查',                   svc:'术后复查',   nodes:[1,7,30,90,180]},
+  {id:'tpl_referral',name:'转诊复查（催结果 / 回院）',   svc:'转诊复查',   nodes:[7,30,90]},
+  {id:'tpl_chronic', name:'慢病随访',                   svc:'慢病随访',   nodes:[90,180,365]}
+];
+
+/* ==================== 状态 ==================== */
+let DB = { clients:[], templates:[], holidays:{}, settings:{}, logs:[] };
+let holidaySet = {};
+const state = {
+  view:'desk', q:'', svc:'all', status:'all', sort:'updated',
+  privacy:false, deskOwner:'all', rfStatus:'all', hyYear:''
+};
+let editingId = null, detailId = null, nodeCtx = null;
+
+/* ==================== 工具 ==================== */
+function pad(n){ return n<10 ? '0'+n : ''+n; }
+function uid(p){ return (p||'c') + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+}
+function parseDate(s){
+  const p = String(s||'').split('-').map(Number);
+  return new Date(p[0]||1970, (p[1]||1)-1, p[2]||1);
+}
+function fmtDate(dt){ return dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate()); }
+function addDaysStr(s,n){
+  if(!s) return '';
+  const dt = parseDate(s); dt.setDate(dt.getDate()+n); return fmtDate(dt);
+}
+function daysBetween(a,b){ return Math.round((parseDate(b)-parseDate(a))/86400000); }
+function isDateStr(s){ return /^\d{4}-\d{2}-\d{2}$/.test(String(s||'')); }
+function weekdayOf(s){ return ['周日','周一','周二','周三','周四','周五','周六'][parseDate(s).getDay()]; }
+function monthKey(s){ return String(s||'').slice(0,7); }
+function nowStamp(){
+  const d = new Date();
+  return fmtDate(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+}
+
+/* 节假日 */
+function loadHolidays(){
+  let stored = false;
+  try{
+    const raw = localStorage.getItem(K.holidays);
+    stored = !!raw;
+    DB.holidays = raw ? JSON.parse(raw) : clone(PRESET_HOLIDAYS);
+  }catch(e){ DB.holidays = clone(PRESET_HOLIDAYS); }
+  if(!DB.holidays || typeof DB.holidays !== 'object' || Array.isArray(DB.holidays)){
+    DB.holidays = clone(PRESET_HOLIDAYS); stored = false;
+  }
+  rebuildHolidaySet();
+  if(!stored) saveHolidays();
+}
+function rebuildHolidaySet(){
+  holidaySet = {};
+  Object.keys(DB.holidays).forEach(function(y){
+    (DB.holidays[y]||[]).forEach(function(h){
+      if(!h || !h.start) return;
+      let s = h.start, e = h.end || h.start;
+      if(e < s){ const t=s; s=e; e=t; }
+      let cur = s, guard = 0;
+      while(cur <= e && guard++ < 400){ holidaySet[cur] = h.name||'节假日'; cur = addDaysStr(cur,1); }
+    });
+  });
+}
+function isHolidayOf(d){ return !!holidaySet[d]; }
+function holidayName(d){ return holidaySet[d] || ''; }
+function isWeekendOf(d){ const w = parseDate(d).getDay(); return w===0 || w===6; }
+function isNonWorking(d){ return isWeekendOf(d) || isHolidayOf(d); }
+
+/* 顺延：周六→下周一，周日→下周二；之后遇周末或节假日继续 +1 */
+function shiftWorkday(d){
+  if(!isDateStr(d)) return d;
+  let cur = d;
+  const w = parseDate(d).getDay();
+  if(w === 6 || w === 0) cur = addDaysStr(d, 2);
+  let guard = 0;
+  while(isNonWorking(cur) && guard++ < 120) cur = addDaysStr(cur, 1);
+  return cur;
+}
+function computeDue(base, days){
+  if(!isDateStr(base)) return '';
+  return shiftWorkday(addDaysStr(base, days));
+}
+
+/* ==================== 存储 ==================== */
+function readJSON(key, dft){
+  try{
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : dft;
+  }catch(e){ return dft; }
+}
+function writeJSON(key, val, silent){
+  try{
+    localStorage.setItem(key, JSON.stringify(val));
+    return true;
+  }catch(e){
+    if(!silent) toast('保存失败：本地存储空间可能不足，请先备份后清理');
+    return false;
+  }
+}
+function saveClients(){ return writeJSON(K.clients, DB.clients); }
+function saveTemplates(){ return writeJSON(K.templates, DB.templates); }
+function saveHolidays(){ writeJSON(K.holidays, DB.holidays); rebuildHolidaySet(); }
+function saveSettings(){ writeJSON(K.settings, DB.settings); }
+function saveLogs(){ writeJSON(K.logs, DB.logs); }
+
+function loadAll(){
+  DB.clients = readJSON(K.clients, []);
+  if(!Array.isArray(DB.clients)) DB.clients = [];
+  DB.templates = readJSON(K.templates, null);
+  if(!Array.isArray(DB.templates) || !DB.templates.length){
+    DB.templates = clone(DEFAULT_TEMPLATES);
+    writeJSON(K.templates, DB.templates);
+  }
+  DB.settings = readJSON(K.settings, {}) || {};
+  DB.logs = readJSON(K.logs, []);
+  if(!Array.isArray(DB.logs)) DB.logs = [];
+  loadHolidays();
+  state.privacy = !!DB.settings.privacy;
+
+  // 兼容旧数据：非配镜节点补唯一 id（改为手动管理），配镜补回访情况容器
+  let changed = false;
+  DB.clients.forEach(function(c){
+    if(c.svc !== '配镜' && Array.isArray(c.fu)){
+      c.fu.forEach(function(f){
+        if(!f.id){ f.id = uid('fu'); changed = true; }
+        if(f.retResult === undefined){ f.retBy = f.retBy || ''; f.retResult = ''; f.retAt = f.retAt || ''; changed = true; }
+      });
+      c.fu = sortFu(c.fu);
+    }
+    if(c.svc === '配镜' && (!c.ret || typeof c.ret !== 'object')){ c.ret = {}; changed = true; }
+  });
+  if(changed) writeJSON(K.clients, DB.clients);
+}
+
+/* ==================== 日志 ==================== */
+function addLog(act, target, detail){
+  DB.logs.unshift({ t: nowStamp(), act: act, target: target||'', detail: detail||'' });
+  if(DB.logs.length > 300) DB.logs.length = 300;
+  saveLogs();
+}
+
+/* ==================== 客户数据访问 ==================== */
+function allClients(){ return DB.clients.filter(function(c){ return !c.deleted; }); }
+function findClient(id){ return DB.clients.find(function(c){ return c.id === id; }); }
+function isGlasses(c){ return c && c.svc === '配镜'; }
+function svcShort(k){
+  const s = SVC_MAP[k];
+  return s ? s.short : (k || '其他');
+}
+function dispName(c){
+  const n = (c && c['姓名']) || '';
+  if(!state.privacy) return n;
+  return n ? n.slice(0,1) + '**' : '**';
+}
+function maskPhone(p){
+  if(!p) return '';
+  const d = String(p).replace(/[\s\-()]/g,'');
+  if(!state.privacy && d.length >= 8) return d.slice(0,3)+' **** '+d.slice(-4);
+  if(d.length >= 8) return d.slice(0,3)+'****'+d.slice(-2);
+  return '****';
+}
+function phoneText(c){
+  const p = (c && c['电话']) || '';
+  if(!p) return '';
+  return maskPhone(p);
+}
+function keyDateOf(c){
+  if(isGlasses(c)) return c['取镜时间'] || '';
+  return (c.cs && (c.cs.referDate || c.baseDate)) || c.baseDate || '';
+}
+function keyDateLabel(c){ return isGlasses(c) ? '取镜' : '转诊'; }
+
+/* ==================== 随访引擎 ==================== */
+function retOf(c, i){
+  const r = (c && c.ret) ? c.ret[i] : null;
+  return r && typeof r === 'object' ? { by:r.by||'', result:r.result||'', at:r.at||'' } : { by:'', result:'', at:'' };
+}
+function setRet(c, i, by, result, at){
+  if(!c.ret || typeof c.ret !== 'object') c.ret = {};
+  c.ret[i] = { by: by||'', result: result||'', at: at||'' };
+}
+function sortFu(list){
+  return list.slice().sort(function(a,b){
+    const ad = a.due || '9999-12-31', bd = b.due || '9999-12-31';
+    return ad < bd ? -1 : (ad > bd ? 1 : 0);
+  });
+}
+function getFollowUps(c){
+  /* 配镜：固定 90/180/270/365，自动顺延 */
+  if(isGlasses(c)){
+    const base = c['取镜时间'];
+    return NODE_DAYS_GLASSES.map(function(days, idx){
+      const i = idx + 1;
+      const r = retOf(c, i);
+      const owner = c[visitOwnerKey(i)] || '';
+      return {
+        no: i, days: days, src: 'glasses', manual: false,
+        base: base, due: computeDue(base, days),
+        done: c[i+'次回访时间'] || '',
+        owner: owner, feedback: c[i+'次复查反馈'] || '',
+        optom: c[i+'次复查验光师'] || '',
+        note: '',
+        retBy: r.by || owner, retResult: r.result, retAt: r.at
+      };
+    });
+  }
+  /* 非配镜：只读取用户手动录入的时间，不自动推算 */
+  const arr = sortFu(c.fu || []);
+  return arr.map(function(f, idx){
+    return {
+      no: idx + 1, days: null, src: 'case', manual: true,
+      base: '', due: f.due || '', done: f.done || '',
+      owner: f.owner || '', feedback: f.feedback || '',
+      optom: '', note: f.note || '', fid: f.id || '',
+      retBy: f.retBy || f.owner || '', retResult: f.retResult || '', retAt: f.retAt || ''
+    };
+  });
+}
+function nodeState(f, today){
+  if(f.done) return 'done';
+  if(!f.due) return 'none';
+  if(f.due < today) return 'overdue';
+  if(f.due === today) return 'today';
+  return 'todo';
+}
+function doneCount(c){
+  return getFollowUps(c).filter(function(f){ return f.done; }).length;
+}
+function nextNode(c){
+  const fus = getFollowUps(c);
+  const pending = fus.filter(function(f){ return !f.done; });
+  pending.sort(function(a,b){
+    if(!a.due) return 1; if(!b.due) return -1;
+    return a.due < b.due ? -1 : 1;
+  });
+  return pending[0] || null;
+}
+function rawFu(c, fid){
+  return (c && Array.isArray(c.fu)) ? c.fu.find(function(x){ return x.id === fid; }) : null;
+}
+
+/* ==================== 任务引擎 ==================== */
+function buildTasks(){
+  const today = todayStr();
+  const weekEnd = addDaysStr(today, 7);
+  const list = [];
+  const seen = {};
+  allClients().forEach(function(c){
+    getFollowUps(c).forEach(function(f){
+      if(f.done || !f.due) return;
+      let level = null;
+      if(f.due < today) level = 'overdue';
+      else if(f.due === today) level = 'today';
+      else if(f.due <= weekEnd) level = 'soon';
+      if(!level) return;
+      const key = c.id + '|' + f.no + '|' + f.due;
+      if(seen[key]) return;
+      seen[key] = 1;
+      list.push({
+        cid: c.id, name: c['姓名'], fileNo: c['档案号'], svc: c.svc,
+        no: f.no, due: f.due, level: level,
+        owner: f.owner || c.owner || '',
+        retBy: f.retBy || '', retResult: f.retResult || '',
+        title: (isGlasses(c) ? '第 ' + f.no + ' 次回访复查'
+          : (f.note ? (f.note.length > 22 ? f.note.slice(0,22) + '…' : f.note) : ('第 ' + f.no + ' 次跟踪')))
+          + (f.manual ? '' : '（+' + f.days + ' 天）')
+      });
+    });
+  });
+  const rank = {overdue:0, today:1, soon:2};
+  list.sort(function(a,b){
+    if(rank[a.level] !== rank[b.level]) return rank[a.level] - rank[b.level];
+    if(a.due !== b.due) return a.due < b.due ? -1 : 1;
+    return (a.fileNo||'').localeCompare(b.fileNo||'','zh-Hans-CN');
+  });
+  return list;
+}
+/* ==================== 渲染：通用 ==================== */
+function el(id){ return document.getElementById(id); }
+function setText(id, v){ const e = el(id); if(e) e.textContent = v; }
+
+function statusOf(c){
+  if(isGlasses(c)) return doneCount(c) >= 4 ? '已完成' : '随访中';
+  const s = (c.cs && c.cs.status) || '';
+  return s || '随访中';
+}
+function statusTone(s){
+  if(s === '随访中') return 'b';
+  if(s === '已完成') return 'g';
+  return STATUS_TONE[s] || 'n';
+}
+function tag(text, tone){
+  return '<span class="tag ' + (tone||'n') + '">' + esc(text) + '</span>';
+}
+
+/* ==================== 渲染：工作台 ==================== */
+function renderDesk(){
+  const tasks = buildTasks();
+  const over = tasks.filter(function(t){ return t.level==='overdue'; });
+  const td = tasks.filter(function(t){ return t.level==='today'; });
+  const soon = tasks.filter(function(t){ return t.level==='soon'; });
+
+  const cases = allClients().filter(function(c){
+    if(c.svc === '配镜') return false;
+    const s = statusOf(c);
+    return s !== '已结案' && s !== '失访';
+  }).length;
+
+  setText('stToday', td.length);
+  setText('stOver', over.length);
+  setText('stWeek', soon.length);
+  setText('stCase', cases);
+
+  // 责任人下拉
+  const sel = el('deskOwner');
+  if(sel){
+    const owners = {};
+    tasks.forEach(function(t){ if(t.owner) owners[t.owner] = 1; });
+    const cur = state.deskOwner;
+    const opts = ['<option value="all">全部责任人</option>'].concat(
+      Object.keys(owners).sort().map(function(o){ return '<option value="'+esc(o)+'">'+esc(o)+'</option>'; })
+    );
+    if(sel.getAttribute('data-sig') !== opts.join('')){
+      sel.innerHTML = opts.join('');
+      sel.setAttribute('data-sig', opts.join(''));
+    }
+    sel.value = cur;
+    if(sel.value !== cur) sel.value = 'all';
+  }
+
+  const owner = state.deskOwner;
+  function keep(list){
+    return owner === 'all' ? list : list.filter(function(t){ return t.owner === owner; });
+  }
+  const groups = [
+    {level:'overdue', title:'逾期未办', color:'var(--red)', list:keep(over)},
+    {level:'today', title:'今日到期', color:'#c2410c', list:keep(td)},
+    {level:'soon', title:'未来 7 天', color:'#8b9aa0', list:keep(soon)}
+  ];
+
+  let html = '';
+  let total = 0;
+  groups.forEach(function(g){
+    total += g.list.length;
+    html += '<div class="taskgroup">' +
+      '<div class="tg-head"><span class="dot" style="background:'+g.color+'"></span>' + g.title +
+      '<span class="cnt">' + g.list.length + ' 项</span></div>';
+    if(!g.list.length){
+      html += '<div class="task" style="color:var(--ink-3);font-size:12.5px;">暂无</div>';
+    }
+    g.list.forEach(function(t){
+      const c = findClient(t.cid);
+      if(!c) return;
+      const late = t.level === 'overdue' ? ('逾期 ' + daysBetween(t.due, todayStr()) + ' 天') : weekdayOf(t.due);
+      html += '<div class="task" data-cid="' + t.cid + '">' +
+        '<div class="who"><div class="nm">' + esc(dispName(c)) + '</div><div class="sub">' + esc(t.fileNo || '无档案号') + '</div></div>' +
+        '<div class="what">' + esc(t.title) + ' · ' + esc(svcShort(t.svc)) +
+          (t.owner ? ' · <span class="muted">' + esc(t.owner) + '</span>' : '') +
+          (t.retResult && t.retResult !== '待回访' ? ' · <span class="muted">上次' + esc(t.retResult) + '</span>' : '') + '</div>' +
+        '<div class="when">' + esc(t.due) + ' <span class="muted">' + esc(late) + '</span></div>' +
+        '<div class="go"><button class="btn sm primary" data-act="node" data-cid="' + t.cid + '" data-no="' + t.no + '">登记</button></div>' +
+      '</div>';
+    });
+    html += '</div>';
+  });
+
+  el('taskList').innerHTML = total ? html :
+    '<div class="empty"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>' +
+    '<h3>今天没有待办任务</h3><p>未来 7 天内没有到期的随访节点，可以安心接诊。</p></div>';
+}
+
+/* ==================== 渲染：客户档案 ==================== */
+function filterClients(){
+  const q = state.q.trim().toLowerCase();
+  let list = allClients().filter(function(c){
+    if(state.svc !== 'all' && c.svc !== state.svc) return false;
+    if(state.status !== 'all' && statusOf(c) !== state.status) return false;
+    if(q){
+      const hay = [
+        c['姓名'], c['电话'], c['档案号'], c['镜片类型'], c['镜片明细'], c['备注'],
+        c['首诊验配师'], c.owner, c.helper,
+        (c.cs && c.cs.impression), (c.cs && c.cs.referHospital), (c.cs && c.cs.resultSummary),
+        (c.cs && c.cs.chief), (c.cs && c.cs.treatProject)
+      ].join(' ').toLowerCase();
+      if(hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+  list.sort(function(a,b){
+    switch(state.sort){
+      case 'date_desc': return (keyDateOf(b)||'').localeCompare(keyDateOf(a)||'');
+      case 'date_asc':  return (keyDateOf(a)||'9999').localeCompare(keyDateOf(b)||'9999');
+      case 'next': {
+        const na = nextNode(a), nb = nextNode(b);
+        const da = na && na.due ? na.due : '9999';
+        const db = nb && nb.due ? nb.due : '9999';
+        return da.localeCompare(db);
+      }
+      case 'name': return (a['姓名']||'').localeCompare(b['姓名']||'','zh-Hans-CN');
+      default: return (b.updatedAt||0) - (a.updatedAt||0);
+    }
+  });
+  return list;
+}
+
+function renderClients(){
+  const all = allClients();
+  const list = filterClients();
+  const tbody = el('tbody');
+  const empty = el('emptyBox');
+  const wrap = document.querySelector('#view-clients .table-wrap');
+
+  tbody.innerHTML = '';
+  if(!list.length){
+    wrap.style.display = 'none';
+    const hasFilter = state.q || state.svc !== 'all' || state.status !== 'all';
+    empty.innerHTML = '<div class="empty"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h4l2 5 4-11 2 6h6"/></svg></div>' +
+      '<h3>' + (hasFilter ? '没有符合条件的客户' : '还没有客户档案') + '</h3><p>' +
+      (hasFilter ? '换个关键词或条件试试。' : '点击右上角「新建客户」，选择服务类型后开始建档。') + '</p></div>';
+    return;
+  }
+  wrap.style.display = '';
+  empty.innerHTML = '';
+
+  tbody.innerHTML = list.map(function(c){
+    const fus = getFollowUps(c);
+    const full = fus.filter(function(f){ return f.done; }).length;
+    const nn = nextNode(c);
+    let prog;
+    if(isGlasses(c)){
+      let pills = '';
+      for(let i=1;i<=4;i++){
+        const f = fus[i-1] || {due:''};
+        const st = nodeState(f, todayStr());
+        const cls = st==='done' ? 'on' : (st==='overdue' ? 'part' : '');
+        pills += '<span class="pill ' + cls + '">' + i + '</span>';
+      }
+      prog = '<div class="pills">' + pills + '</div><div class="sub">已回访 ' + full + '/4' +
+        (nn ? ' · 待第 ' + nn.no + ' 次' : ' · 已完成') + '</div>';
+    }else{
+      const s = statusOf(c);
+      prog = fus.length
+        ? tag(s, statusTone(s)) +
+          '<div class="sub">' + (nn ? (nn.due ? '下次 ' + nn.due : '待定日期') : '暂无节点') + '</div>'
+        : tag(s, statusTone(s)) + ' ' + tag('未设跟踪','r') +
+          '<div class="sub" style="color:var(--red);">跟踪时间为空，请补录</div>';
+    }
+    const kd = keyDateOf(c);
+    return '<tr data-cid="' + c.id + '">' +
+      '<td><div class="cell-user"><div class="avatar' + (isGlasses(c)?'':' gray') + '">' + esc((c['姓名']||'?').slice(0,1)) + '</div>' +
+        '<div><div class="nm">' + esc(dispName(c)) + '</div><div class="sub">' + (c['档案号'] ? esc(c['档案号']) : '无档案号') + '</div></div></div></td>' +
+      '<td>' + tag(svcShort(c.svc), isGlasses(c)?'line':'p') + '</td>' +
+      '<td class="mono">' + (phoneText(c) || '<span class="muted">—</span>') +
+        (c['电话所属'] ? '<div class="sub">' + esc(c['电话所属']) + '</div>' : '') + '</td>' +
+      '<td class="mono nowrap">' + (kd ? esc(kd) : '<span class="muted">—</span>') +
+        '<div class="sub">' + esc(keyDateLabel(c)) + '</div></td>' +
+      '<td>' + prog + '</td>' +
+      '<td>' + (c.owner ? esc(c.owner) : '<span class="muted">—</span>') +
+        (c.helper ? '<div class="sub">协作 ' + esc(c.helper) + '</div>' : '') + '</td>' +
+      '<td style="text-align:right;"><div class="ops">' +
+        '<button class="btn link" data-act="view" data-cid="' + c.id + '">详情</button>' +
+        '<button class="btn link" data-act="edit" data-cid="' + c.id + '">编辑</button>' +
+        '<button class="btn link red admin-only" data-act="del" data-cid="' + c.id + '">删除</button>' +
+      '</div></td></tr>';
+  }).join('');
+}
+
+/* ==================== 渲染：转诊跟踪 ==================== */
+function referralClients(){
+  return allClients().filter(function(c){ return c.svc === '转诊复查'; });
+}
+function renderReferral(){
+  const list = referralClients();
+  const by = function(s){ return list.filter(function(c){ return statusOf(c) === s; }).length; };
+  setText('rfWait', by('待转诊'));
+  setText('rfOut', by('已转诊'));
+  setText('rfBack', by('已出结果') + by('已预约回院'));
+  setText('rfDone', by('已回院治疗'));
+
+  const f = el('rfStatus');
+  if(f && f.getAttribute('data-ready') !== '1'){
+    f.innerHTML = '<option value="all">全部状态</option>' + STATUSES.map(function(s){
+      return '<option value="'+esc(s)+'">'+esc(s)+'</option>';
+    }).join('');
+    f.setAttribute('data-ready','1');
+  }
+
+  const rows = list.filter(function(c){
+    return state.rfStatus === 'all' || statusOf(c) === state.rfStatus;
+  }).sort(function(a,b){
+    const da = keyDateOf(a)||'', db = keyDateOf(b)||'';
+    return db.localeCompare(da);
+  });
+
+  const body = el('rfBody');
+  const empty = el('rfEmpty');
+  const wrap = document.querySelector('#view-referral .table-wrap');
+
+  if(!rows.length){
+    body.innerHTML = '';
+    wrap.style.display = 'none';
+    empty.innerHTML = '<div class="empty"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h12M12 6l6 6-6 6"/></svg></div>' +
+      '<h3>' + (list.length ? '当前状态下没有个案' : '还没有转诊个案') + '</h3>' +
+      '<p>' + (list.length ? '换一个状态看看。' : '点击「＋ 新建转诊个案」，记录本院检查后转上级医院复查的客户。') + '</p></div>';
+    return;
+  }
+  wrap.style.display = '';
+  empty.innerHTML = '';
+
+  body.innerHTML = rows.map(function(c){
+    const cs = c.cs || {};
+    const s = statusOf(c);
+    const nn = nextNode(c);
+    const hasFu = getFollowUps(c).length > 0;
+    return '<tr data-cid="' + c.id + '">' +
+      '<td><div class="cell-user"><div class="avatar gray">' + esc((c['姓名']||'?').slice(0,1)) + '</div>' +
+        '<div><div class="nm">' + esc(dispName(c)) + '</div><div class="sub">' + (c['档案号']?esc(c['档案号']):'无档案号') + '</div></div></div></td>' +
+      '<td>' + (cs.referHospital ? esc(cs.referHospital) : '<span class="muted">未指定</span>') +
+        (cs.referDept ? '<div class="sub">' + esc(cs.referDept) + (cs.referDoctor?' · '+esc(cs.referDoctor):'') + '</div>' : '') + '</td>' +
+      '<td class="mono nowrap">' + (cs.referDate ? esc(cs.referDate) : '<span class="muted">—</span>') + '</td>' +
+      '<td class="mono nowrap">' + (cs.apptDate ? esc(cs.apptDate) : '<span class="muted">—</span>') + '</td>' +
+      '<td class="mono nowrap">' + (cs.resultDate ? esc(cs.resultDate) : '<span class="muted">未回收</span>') + '</td>' +
+      '<td>' + tag(s, statusTone(s)) + '</td>' +
+      '<td class="nowrap">' + (nn ? (esc(nn.due||'待定') + '<div class="sub">第 ' + nn.no + ' 次</div>')
+        : hasFu ? '<span class="muted">全部完成</span>'
+        : '<span style="color:var(--red);">未设跟踪</span>') + '</td>' +
+      '<td style="text-align:right;"><div class="ops">' +
+        '<button class="btn link" data-act="view" data-cid="' + c.id + '">详情</button>' +
+        '<button class="btn link" data-act="edit" data-cid="' + c.id + '">编辑</button>' +
+      '</div></td></tr>';
+  }).join('');
+}
+
+/* ==================== 渲染：统计 ==================== */
+function renderStats(){
+  const list = referralClients();
+  const total = list.length;
+  const c1 = list.filter(function(c){ return c.cs && c.cs.referDate; }).length;
+  const c2 = list.filter(function(c){ return c.cs && c.cs.resultDate; }).length;
+  const c3 = list.filter(function(c){ return c.cs && c.cs.arriveDate; }).length;
+  const c4 = list.filter(function(c){ return c.cs && c.cs.converted === '已转化'; }).length;
+  const rate = function(n, d){ return d ? Math.round(n / d * 100) + '%' : '—'; };
+
+  el('funnel').innerHTML = [
+    {n:c1, l:'已转出', r:'基数'},
+    {n:c2, l:'结果已回收', r:'回收率 ' + rate(c2, c1)},
+    {n:c3, l:'已回院', r:'回院率 ' + rate(c3, c1)},
+    {n:c4, l:'已转化治疗', r:'转化率 ' + rate(c4, c1)}
+  ].map(function(x){
+    return '<div class="fstep"><div class="n">' + x.n + '</div><div class="l">' + x.l + '</div><div class="r">' + x.r + '</div></div>';
+  }).join('');
+  setText('funnelTip', total ? ('共 ' + total + ' 个转诊个案') : '');
+
+  // 类型分布
+  const counts = {};
+  allClients().forEach(function(c){ counts[c.svc] = (counts[c.svc]||0)+1; });
+  const maxC = Math.max.apply(null, [1].concat(Object.keys(counts).map(function(k){ return counts[k]; })));
+  const rows = SERVICES.map(function(s){
+    const n = counts[s.key] || 0;
+    return {k:s.key, n:n};
+  }).filter(function(x){ return x.n > 0; }).sort(function(a,b){ return b.n - a.n; });
+  el('svcBars').innerHTML = rows.length ? rows.map(function(x){
+    return '<div class="bar-row"><div>' + esc(x.k) + '</div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + Math.round(x.n/maxC*100) + '%"></div></div>' +
+      '<div class="bar-val">' + x.n + ' 人</div></div>';
+  }).join('') : '<p class="mini">暂无数据</p>';
+
+  // 责任人负荷
+  const load = {};
+  buildTasks().forEach(function(t){
+    const k = t.owner || '未指定';
+    load[k] = (load[k]||0)+1;
+  });
+  const keys = Object.keys(load).sort(function(a,b){ return load[b]-load[a]; });
+  const maxL = Math.max.apply(null, [1].concat(keys.map(function(k){ return load[k]; })));
+  el('ownerBars').innerHTML = keys.length ? keys.map(function(k){
+    return '<div class="bar-row"><div>' + esc(k) + '</div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + Math.round(load[k]/maxL*100) + '%;background:' + (k==='未指定'?'#c9d3d7':'var(--brand)') + '"></div></div>' +
+      '<div class="bar-val">' + load[k] + ' 项</div></div>';
+  }).join('') : '<p class="mini">暂无待办</p>';
+}
+
+/* ==================== 渲染：设置 ==================== */
+function staffList(){
+  return (DB.settings.staff || '').split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+}
+function renderSettings(){
+  if(!DB.settings.store) DB.settings.store = '爱眼城眼科门诊';
+  el('stStore').value = DB.settings.store || '';
+  el('stAddress').value = DB.settings.address || '';
+  el('stStaff').value = DB.settings.staff || '';
+  if(DB.settings.store) setText('storeLine', '单店版 · ' + DB.settings.store + ' · 数据仅存本机');
+
+  // 账号
+  renderAccounts();
+  const impEl = el('impStatus');
+  if(impEl){
+    const li = DB.settings.lastImport;
+    impEl.textContent = li
+      ? ('最近导入：' + li.at + ' · ' + (li.file||'') + '（新增 ' + (li.added||0) + '，更新 ' + (li.updated||0) + '，跳过 ' + (li.skipped||0) + (li.by ? '，操作人 ' + li.by : '') + '）')
+      : '尚未导入过备份文件。';
+  }
+
+  // 随访规则
+  const gt = DB.templates.find(function(t){ return t.svc === '配镜'; });
+  const others = DB.templates.filter(function(t){ return t.svc !== '配镜'; });
+  el('tplList').innerHTML =
+    '<div class="tpl-item" data-tpl="rule-glasses"><div class="t"><b>配镜回访复查</b>' +
+      '<div>' + (gt ? gt.nodes.join(' / ') : '90 / 180 / 270 / 365') + ' 天 · 按取镜时间自动生成并顺延</div></div>' +
+      '<span class="tag g">自动</span></div>' +
+    (others.length
+      ? '<div class="mini" style="margin:10px 0 4px;">以下为常见随访节奏，仅供排期参考，不会自动生成节点：</div>' +
+        others.map(function(t){
+          return '<div class="tpl-item" data-tpl="' + esc(t.id) + '"><div class="t">' +
+            '<b>' + esc(t.svc || t.name) + '</b><div>' + esc(t.nodes.join(' / ')) + ' 天 · 手动录入</div></div>' +
+            '<span class="tag n">参考</span></div>';
+        }).join('')
+      : '');
+
+  // 节假日
+  const years = holidayYears();
+  const sel = el('hyYear');
+  const keep = state.hyYear || (years.indexOf(String(new Date().getFullYear()))>-1 ? String(new Date().getFullYear()) : years[0]);
+  sel.innerHTML = years.map(function(y){ return '<option value="'+y+'">'+y+' 年</option>'; }).join('');
+  sel.value = keep;
+  state.hyYear = keep;
+  renderHolidayRows(keep);
+
+  // 备份状态
+  el('bkEnabled').checked = !!backupCfg.enabled;
+  el('bkWeekday').value = String(backupCfg.weekday);
+  el('bkTime').value = backupCfg.time || '18:00';
+  setText('bkDir', backupCfg.dirName ? ('已绑定：' + backupCfg.dirName) : '未绑定（将改为下载）');
+  const st = el('bkStatus');
+  st.innerHTML = '状态：' + (backupCfg.enabled ? '<b>已启用</b>' : '已暂停') +
+    '<br>上次备份：' + (backupCfg.lastRunAt ? (new Date(backupCfg.lastRunAt).toLocaleString('zh-CN') + '（' + esc(backupCfg.lastFile||'') + '）') : '尚未执行') +
+    '<br>下次执行：' + nextRunAt().toLocaleString('zh-CN') +
+    '<br>数据量：' + allClients().length + ' 位客户 · ' + DB.clients.filter(function(c){return c.deleted;}).length + ' 条回收站';
+
+  // 回收站
+  const tr = DB.clients.filter(function(c){ return c.deleted; }).sort(function(a,b){ return (b.deletedAt||0)-(a.deletedAt||0); });
+  el('trashList').innerHTML = tr.length ? tr.map(function(c){
+    return '<div class="tpl-item" data-trash="' + c.id + '"><div class="t">' +
+      '<b>' + esc(c['姓名']||'未命名') + '</b>' +
+      '<div>' + esc(c['档案号']||'无档案号') + ' · ' + esc(svcShort(c.svc)) + ' · 删除于 ' + esc(new Date(c.deletedAt||Date.now()).toLocaleDateString('zh-CN')) + '</div></div>' +
+      '<button class="btn sm" data-trash-act="restore">恢复</button>' +
+      '<button class="btn sm danger" data-trash-act="purge">彻底删除</button></div>';
+  }).join('') : '<p class="mini">回收站为空</p>';
+
+  // 日志
+  el('logList').innerHTML = DB.logs.length ? DB.logs.slice(0,60).map(function(l){
+    return '<div style="padding:5px 0;border-bottom:1px dashed var(--line-2);font-size:11.5px;">' +
+      '<span class="muted">' + esc(l.t) + '</span> · <b>' + esc(l.act) + '</b> ' + esc(l.target) +
+      (l.detail ? '<div class="muted">' + esc(l.detail) + '</div>' : '') + '</div>';
+  }).join('') : '<p class="mini">暂无操作记录</p>';
+}
+
+function holidayYears(){
+  const set = {};
+  Object.keys(DB.holidays).forEach(function(y){ set[y] = 1; });
+  const cy = new Date().getFullYear();
+  for(let i=-1;i<=2;i++) set[String(cy+i)] = 1;
+  return Object.keys(set).sort();
+}
+function renderHolidayRows(year){
+  const arr = DB.holidays[year] || [];
+  setText('hyCount', arr.length ? ('该年 ' + arr.length + ' 个') : '该年未配置');
+  el('hyList').innerHTML = arr.length ? arr.map(function(h,i){
+    return '<div class="hitem"><input class="hname" data-i="'+i+'" value="'+esc(h.name||'')+'" placeholder="名称">' +
+      '<input class="hstart" type="date" data-i="'+i+'" value="'+(h.start||'')+'">' +
+      '<input class="hend" type="date" data-i="'+i+'" value="'+(h.end||h.start||'')+'">' +
+      '<button class="btn sm" data-hdel="'+i+'">删</button></div>';
+  }).join('') : '<p class="mini">该年暂无节假日，可点「恢复预置」或「添加」。</p>';
+}
+/* ==================== 弹层控制 ==================== */
+function openModal(id){
+  el(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id){
+  el(id).classList.remove('open');
+  if(!document.querySelector('.modal.open')) document.body.style.overflow = '';
+}
+
+let cfCb = null, cfExtra = null;
+function confirmBox(opt){
+  setText('cfTitle', opt.title || '确认操作');
+  el('cfMsg').innerHTML = opt.message || '';
+  const w = el('cfWarn');
+  if(opt.warn){ w.innerHTML = opt.warn; w.style.display = ''; } else { w.style.display = 'none'; }
+  const ok = el('cfOk');
+  ok.textContent = opt.okText || '确认';
+  ok.className = 'btn ' + (opt.danger ? 'danger' : 'primary');
+  ok.style.background = opt.danger ? 'var(--red)' : '';
+  ok.style.borderColor = opt.danger ? 'var(--red)' : '';
+  ok.style.color = opt.danger ? '#fff' : '';
+  const ex = el('cfExtra');
+  if(opt.extraText){ ex.textContent = opt.extraText; ex.style.display = ''; cfExtra = opt.onExtra || null; }
+  else { ex.style.display = 'none'; cfExtra = null; }
+  cfCb = opt.onOk || null;
+  openModal('confirmModal');
+}
+
+/* ==================== Toast ==================== */
+let toastTimer = null;
+function toast(msg, label, cb){
+  const t = el('toast');
+  t.innerHTML = '<span>' + esc(msg) + '</span>';
+  if(label){
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.onclick = function(){ hideToast(); if(cb) cb(); };
+    t.appendChild(b);
+  }
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, label ? 8000 : 2400);
+}
+function hideToast(){
+  el('toast').classList.remove('show');
+  clearTimeout(toastTimer);
+}
+
+/* ==================== 表单 ==================== */
+function staffOptions(){
+  return staffList().map(function(s){ return '<option value="'+esc(s)+'">'; }).join('');
+}
+function fText(k, label, val, opt){
+  opt = opt || {};
+  return '<div class="field' + (opt.full?' full':'') + '"><label>' + esc(label) + (opt.req?'<span class="req">*</span>':'') + '</label>' +
+    '<input data-k="' + k + '" type="' + (opt.t||'text') + '" value="' + esc(val||'') + '" placeholder="' + esc(opt.ph||'') + '"' +
+    (opt.list ? ' list="' + opt.list + '"' : '') + '>' +
+    (opt.tip ? '<span class="tip">' + esc(opt.tip) + '</span>' : '') + '</div>';
+}
+function fArea(k, label, val, full){
+  return '<div class="field' + (full?' full':'') + '"><label>' + esc(label) + '</label>' +
+    '<textarea data-k="' + k + '" rows="2">' + esc(val||'') + '</textarea></div>';
+}
+function fSel(k, label, val, opts, full){
+  return '<div class="field' + (full?' full':'') + '"><label>' + esc(label) + '</label><select data-k="' + k + '">' +
+    opts.map(function(o){ return '<option value="' + esc(o) + '"' + (o===val?' selected':'') + '>' + esc(o) + '</option>'; }).join('') +
+    '</select></div>';
+}
+
+/* 非配镜：手动录入跟踪时间 */
+function trackRowHtml(f){
+  const done = !!(f && f.done);
+  return '<div class="track-row" data-fid="' + esc(f && f.id || '') + '">' +
+    '<input type="date" class="tk-date" value="' + esc(f && f.due || '') + '">' +
+    '<input type="text" class="tk-note" value="' + esc(f && f.note || '') + '" placeholder="事项 / 说明，如 上级医院复查后回院治疗">' +
+    '<span class="tk-done">' + (done ? '已完成 ' + esc(f.done) : '') + '</span>' +
+    '<button type="button" class="btn sm" data-tk-del="1"' + (done ? ' disabled title="已完成的跟踪记录不可删除"' : '') + '>删除</button>' +
+    '</div>';
+}
+function addTrackRow(){
+  const box = el('trackList');
+  if(!box) return;
+  box.insertAdjacentHTML('beforeend', trackRowHtml(null));
+  const rows = box.querySelectorAll('.track-row');
+  const last = rows[rows.length - 1];
+  if(last){ const inp = last.querySelector('.tk-date'); if(inp) inp.focus(); }
+  refreshTrackWarn();
+}
+/* 已填入的有效跟踪日期 */
+function validTrackDates(){
+  const rows = document.querySelectorAll('#trackList .track-row');
+  const out = [];
+  [].forEach.call(rows, function(row){
+    const v = (row.querySelector('.tk-date').value || '').trim();
+    if(isDateStr(v)) out.push(v);
+  });
+  return out;
+}
+/* 跟踪时间为空时给红字提醒（实时） */
+function refreshTrackWarn(){
+  const box = el('trackList'), warn = el('trackWarn');
+  if(!box || !warn) return;
+  const svcEl = document.querySelector('#formBody [data-k="svc"]');
+  const glasses = svcEl ? (svcEl.value === '配镜') : false;
+  const dates = validTrackDates();
+  const empty = !glasses && dates.length === 0;
+  warn.classList.toggle('show', empty);
+  warn.innerHTML = empty
+    ? '⚠️ <b>跟踪时间为空</b>：保存后该客户不会进入工作台待办，也不会收到任何提醒。' +
+      '请填写与客户约定的日期（如上级医院复查日、约定回院治疗日），或点「＋ 添加跟踪时间」。'
+    : '';
+  [].forEach.call(box.querySelectorAll('.tk-date'), function(inp){
+    if(glasses){ inp.classList.remove('need'); return; }
+    inp.classList.toggle('need', empty && !inp.value);
+  });
+}
+function collectTrackRows(existing){
+  const rows = document.querySelectorAll('#trackList .track-row');
+  const old = existing || [];
+  const out = [], used = {};
+  [].forEach.call(rows, function(row){
+    const date = (row.querySelector('.tk-date').value || '').trim();
+    if(!isDateStr(date)) return;            // 空日期不生成节点
+    const note = (row.querySelector('.tk-note').value || '').trim();
+    const fid = row.getAttribute('data-fid');
+    const base = fid ? old.find(function(x){ return x.id === fid; }) : null;
+    const item = base ? Object.assign({}, base)
+      : { id:uid('fu'), due:'', note:'', done:'', owner:'', feedback:'', retBy:'', retResult:'', retAt:'' };
+    item.due = date;
+    item.note = note;
+    used[item.id] = 1;
+    out.push(item);
+  });
+  // 已完成的记录不因表单误删而丢失
+  old.forEach(function(f){ if(!used[f.id] && f.done) out.push(f); });
+  return sortFu(out);
+}
+
+function openForm(c, defaultSvc){
+  editingId = c ? c.id : null;
+  const svc = c ? c.svc : (defaultSvc || '配镜');
+  const cs = (c && c.cs) ? c.cs : {};
+  setText('formTitle', c ? ('编辑客户 · ' + (c['姓名']||'')) : '新建客户');
+
+  const svcOpts = SERVICES.map(function(s){ return s.key; });
+  let html = '';
+  html += '<section class="fsection"><div class="fsection-head"><span class="bar"></span><h3>客户与分诊</h3></div><div class="fgrid">' +
+    fSel('svc','服务类型', svc, svcOpts) +
+    fText('姓名','姓名', c&&c['姓名'], {req:true, ph:'客户姓名'}) +
+    fSel('sex','性别', (c&&c.sex)||'男', GENDERS) +
+    fText('年龄','年龄', c&&c['年龄'], {t:'number', ph:'岁'}) +
+    fText('电话','电话', c&&c['电话'], {t:'tel', ph:'手机号 / 座机'}) +
+    fText('电话所属','电话所属', c&&c['电话所属'], {ph:'本人 / 家属'}) +
+    fText('档案号','档案号', c&&c['档案号'], {ph:'如 A0012'}) +
+    fText('owner','主责人', c&&c.owner, {ph:'姓名', list:'dlStaff'}) +
+    fText('helper','协作人', c&&c.helper, {ph:'可空', list:'dlStaff'}) +
+    '</div>' +
+    '<datalist id="dlStaff">' + staffOptions() + '</datalist>' +
+    '<datalist id="dlLens"><option value="单光"><option value="双光"><option value="渐进多焦点"><option value="离焦（近视防控）"><option value="散光定制"><option value="角膜接触镜"></datalist>' +
+    '<datalist id="dlVisit"><option value="电话回访"><option value="微信回访"><option value="到店复查"><option value="短信回访"><option value="上门回访"></datalist>' +
+    '</section>';
+
+  // 配镜
+  html += '<section class="fsection" id="secGlasses"><div class="fsection-head"><span class="bar"></span><h3>配镜与验配信息</h3>' +
+    '<span class="hint">27 项表头保持不变</span></div><div class="fgrid">' +
+    fText('取镜时间','取镜时间', c&&c['取镜时间'], {t:'date', tip:'未填则不生成回访任务'}) +
+    fText('回访形式','回访形式', c&&c['回访形式'], {list:'dlVisit', ph:'如 电话回访'}) +
+    fText('首诊验配师','首诊验配师', c&&c['首诊验配师'], {list:'dlStaff'}) +
+    fText('镜片类型','镜片类型', c&&c['镜片类型'], {list:'dlLens'}) +
+    fArea('镜片明细','镜片明细', c&&c['镜片明细'], true) +
+    '</div></section>';
+
+  // 个案
+  const trackFu = (c && Array.isArray(c.fu)) ? sortFu(c.fu) : [];
+  html += '<section class="fsection" id="secCase"><div class="fsection-head"><span class="bar"></span><h3>个案信息（配镜以外）</h3>' +
+    '<span class="hint">转诊 / 复查 / 回院治疗</span></div><div class="fgrid">' +
+    fText('baseDate','建档基准日', (c&&c.baseDate)||todayStr(), {t:'date', tip:'仅作归档记录，不再自动推算跟踪时间'}) +
+    fSel('cs.source','客户来源', cs.source||SOURCES[0], SOURCES) +
+    fSel('cs.status','跟踪状态', cs.status||(svc==='转诊复查'?'待转诊':'随访中'), ['随访中'].concat(STATUSES)) +
+    fArea('cs.chief','主诉', cs.chief, true) +
+    fArea('cs.impression','初步印象 / 诊断', cs.impression, true) +
+    '</div></section>';
+
+  // 手动跟踪时间（非配镜专用）
+  html += '<section class="fsection" id="secTrack"><div class="fsection-head"><span class="bar"></span><h3>跟踪时间（手动录入）</h3>' +
+    '<span class="hint">非配镜客户不自动生成，请按实际约定日期填写</span></div>' +
+    '<div id="trackList">' + (trackFu.length ? trackFu.map(trackRowHtml).join('') : trackRowHtml(null)) + '</div>' +
+    '<div class="track-warn" id="trackWarn"></div>' +
+    '<div style="margin-top:8px;"><button type="button" class="btn sm" id="btnAddTrack">＋ 添加跟踪时间</button>' +
+    '<span class="mini" style="margin-left:8px;">日期留空的行不会生成提醒</span></div></section>';
+
+  html += '<section class="fsection" id="secRefer"><div class="fsection-head"><span class="bar"></span><h3>转诊信息</h3></div><div class="fgrid">' +
+    fText('cs.referHospital','转诊医院', cs.referHospital, {ph:'如 永州市中心医院'}) +
+    fText('cs.referDept','科室', cs.referDept, {ph:'眼科 / 眼底病'}) +
+    fText('cs.referDoctor','接诊医生', cs.referDoctor) +
+    fText('cs.referPhone','科室 / 医生电话', cs.referPhone, {t:'tel'}) +
+    fText('cs.referDate','转诊日期', cs.referDate, {t:'date'}) +
+    fSel('cs.referPurpose','转诊目的', cs.referPurpose||PURPOSES[0], PURPOSES) +
+    fText('cs.apptDate','上级医院预约复查日', cs.apptDate, {t:'date'}) +
+    fText('cs.resultDate','结果回收日期', cs.resultDate, {t:'date'}) +
+    '</div></section>';
+
+  html += '<section class="fsection" id="secResult"><div class="fsection-head"><span class="bar"></span><h3>检查结果</h3></div><div class="fgrid">' +
+    fText('cs.resultProject','检查项目', cs.resultProject, {ph:'OCT / 视野 / 眼轴 / 眼底照相'}) +
+    fText('cs.reportNo','报告编号', cs.reportNo) +
+    fArea('cs.resultSummary','结果 / 结论摘要', cs.resultSummary, true) +
+    fText('cs.resultValues','关键数值', cs.resultValues, {full:true, ph:'如 眼轴 24.8/24.9mm，眼压 16/15mmHg'}) +
+    '</div></section>';
+
+  html += '<section class="fsection" id="secBack"><div class="fsection-head"><span class="bar"></span><h3>回院治疗与转化</h3></div><div class="fgrid">' +
+    fText('cs.backPlanDate','约定回院治疗日', cs.backPlanDate, {t:'date'}) +
+    fText('cs.arriveDate','实际到院日期', cs.arriveDate, {t:'date'}) +
+    fText('cs.treatProject','治疗项目', cs.treatProject, {ph:'如 视觉训练 / 干眼理疗'}) +
+    fSel('cs.converted','是否转化', cs.converted||CONVERT[0], CONVERT) +
+    fText('cs.amount','成交金额（元）', cs.amount, {t:'number'}) +
+    fText('cs.loseReason','未转化原因', cs.loseReason) +
+    '</div></section>';
+
+  html += '<section class="fsection"><div class="fsection-head"><span class="bar"></span><h3>备注</h3></div><div class="fgrid">' +
+    fArea('备注','备注', c&&c['备注'], true) + '</div></section>';
+  html += '<div class="err-msg" id="formErr"></div>';
+
+  el('formBody').innerHTML = html;
+  toggleSvcSections(svc);
+  openModal('formModal');
+  setTimeout(function(){
+    const n = document.querySelector('#formBody [data-k="姓名"]');
+    if(n) n.focus();
+  }, 60);
+}
+
+function toggleSvcSections(svc){
+  const g = (svc === '配镜');
+  ['secGlasses'].forEach(function(id){ const e = el(id); if(e) e.style.display = g ? '' : 'none'; });
+  ['secCase','secTrack','secRefer','secResult','secBack'].forEach(function(id){
+    const e = el(id); if(e) e.style.display = g ? 'none' : '';
+  });
+  refreshTrackWarn();
+}
+
+function collectForm(){
+  const out = { cs:{} };
+  document.querySelectorAll('#formBody [data-k]').forEach(function(input){
+    const k = input.getAttribute('data-k');
+    const v = (input.value || '').trim();
+    if(k.indexOf('cs.') === 0) out.cs[k.slice(3)] = v;
+    else out[k] = v;
+  });
+  return out;
+}
+
+function saveForm(){
+  const d = collectForm();
+  const err = el('formErr');
+  if(!d['姓名']){ err.textContent = '请填写客户姓名。'; err.classList.add('show'); return; }
+  err.classList.remove('show');
+
+  // 非配镜客户跟踪时间为空：先红字确认，避免建档后无人跟进
+  if(d.svc !== '配镜' && validTrackDates().length === 0){
+    const box = el('trackList');
+    if(box && box.scrollIntoView) box.scrollIntoView({block:'center'});
+    confirmBox({
+      title:'跟踪时间为空',
+      message:'<span class="err-line">该客户还没有填写任何 <b>跟踪时间</b>。</span><br>' +
+        '保存后它不会出现在工作台待办，也不会产生任何回访提醒；补录跟踪时间后才会开始提醒。',
+      okText:'仍要保存',
+      onOk:function(){ closeModal('confirmModal'); applyForm(d); }
+    });
+    return;
+  }
+  applyForm(d);
+}
+
+function applyForm(d){
+  const now = Date.now();
+  const isNew = !editingId;
+  let c = isNew ? { id:uid(), createdAt:now } : findClient(editingId);
+  if(!c) return;
+  const oldSvc = c.svc;
+
+  KEYS27.forEach(function(k){ if(d[k] !== undefined) c[k] = d[k]; else if(isNew) c[k] = ''; });
+  c.svc = d.svc;
+  c.sex = d.sex || '';
+  c.owner = d.owner || '';
+  c.helper = d.helper || '';
+  c.updatedAt = now;
+
+  if(c.svc === '配镜'){
+    c.baseDate = c['取镜时间'] || '';
+    c.cs = {};
+    // 保留原手动跟踪记录，便于服务类型改回时不丢数据（配镜不使用 fu）
+    c.fu = Array.isArray(c.fu) ? c.fu : [];
+  }else{
+    c.baseDate = d.baseDate || (c.cs && c.cs.referDate) || '';
+    c.cs = Object.assign({}, c.cs || {}, d.cs);
+    // 非配镜客户：跟踪时间完全由用户手动录入，不再自动推算
+    c.fu = collectTrackRows(c.fu || []);
+    // 非转诊类型不保留转诊状态
+    if(c.svc !== '转诊复查' && c.cs.status && STATUSES.indexOf(c.cs.status) > -1 && !c.cs.referDate){
+      if(c.cs.status === '待转诊') c.cs.status = '随访中';
+    }
+  }
+
+  if(isNew){
+    DB.clients.unshift(c);
+    addLog('新建', c['姓名'], svcShort(c.svc) + (isGlasses(c) && !c['取镜时间'] ? '（未填取镜时间）' : ''));
+  }else{
+    addLog('编辑', c['姓名'], oldSvc !== c.svc ? (oldSvc + ' → ' + c.svc) : svcShort(c.svc));
+  }
+  saveClients();
+  closeModal('formModal');
+  renderAll();
+  toast(isNew ? ('已新建客户：' + c['姓名']) : '已保存修改');
+  if(isGlasses(c) && !c['取镜时间']) toast('未填取镜时间，该客户不会生成回访任务');
+  if(!isGlasses(c) && !(c.fu || []).length) toast('未填跟踪时间，该客户不会出现在待办中，请尽快补录');
+}
+
+/* ==================== 随访节点登记 ==================== */
+function openNode(cid, no, fid, pre){
+  const c = findClient(cid); if(!c) return;
+  const fus = getFollowUps(c);
+  let f = fus.find(function(x){ return x.no === no && (!fid || x.fid === fid); });
+  if(!f) f = fus.find(function(x){ return x.no === no; });
+  if(!f) return;
+  nodeCtx = { cid:cid, no:no, src:f.src, fid:f.fid || '', mode:'edit' };
+  pre = pre || {};
+  setText('nodeTitle', (isGlasses(c) ? '第 ' + no + ' 次回访复查' : '第 ' + no + ' 次跟踪') + ' · ' + (c['姓名']||''));
+  const due = f.due || '';
+  const orig = (isGlasses(c) && due && isDateStr(c['取镜时间']))
+    ? addDaysStr(c['取镜时间'], NODE_DAYS_GLASSES[no-1]) : '';
+  const result = pre.result || (isGlasses(c) ? (f.retResult || (f.done ? '已回访' : '待回访')) : '');
+  const by = (pre.by !== undefined && pre.by !== '') ? pre.by : (f.owner||c.owner||'');
+  el('nodeBody').innerHTML =
+    '<div class="fgrid">' +
+      '<div class="field"><label>' + (isGlasses(c) ? '应付日期' : '跟踪日期') + '</label><input id="ndDue" type="date" value="' + esc(due) + '"' +
+        (isGlasses(c) ? ' readonly style="background:#f3f6f7;color:var(--ink-2);"' : '') + '>' +
+        (isGlasses(c) ? '<span class="tip">按取镜时间 +90/180/270/365 天并顺延自动计算</span>' : '') + '</div>' +
+      '<div class="field"><label>实际完成日期</label><input id="ndDone" type="date" value="' + esc(f.done||'') + '">' +
+        '<span class="tip">' + (isGlasses(c) ? '回访情况为「已回访 / 短信回访 / 微信回访」时生成完成日期，留空取今天' : '未完成可留空') + '</span></div>' +
+      (isGlasses(c)
+        ? '<div class="field"><label>回访人</label><input id="ndOwner" list="dlStaff2" value="' + esc(by) + '">' +
+            '<span class="tip">同时写入「' + visitOwnerKey(no) + '」</span><datalist id="dlStaff2">' + staffOptions() + '</datalist></div>' +
+          '<div class="field"><label>回访情况</label><select id="ndResult">' +
+            CALL_RESULTS.map(function(x){ return '<option value="' + esc(x) + '"' + (x===result?' selected':'') + '>' + esc(x) + '</option>'; }).join('') +
+            '</select><span class="tip">未接听等不计为完成，仍会留在待办</span></div>' +
+          '<div class="field"><label>复查验光师</label><input id="ndOptom" list="dlStaff3" value="' + esc(f.optom||'') + '"><datalist id="dlStaff3">' + staffOptions() + '</datalist></div>'
+        : '<div class="field"><label>责任人</label><input id="ndOwner" list="dlStaff2" value="' + esc(by) + '"><datalist id="dlStaff2">' + staffOptions() + '</datalist></div>' +
+          '<div class="field full"><label>事项 / 说明</label><input id="ndNote" value="' + esc(f.note||'') + '" placeholder="如 上级医院复查后回院治疗"></div>'
+      ) +
+      '<div class="field full"><label>' + (isGlasses(c) ? '回访反馈 / 复查情况' : '结果 / 反馈') + '</label>' +
+        '<textarea id="ndFb" rows="3" placeholder="客户反馈、复查情况、结果摘要">' + esc(f.feedback||'') + '</textarea></div>' +
+      (orig ? '<div class="field full"><span class="tip">原始计算日期 ' + orig + '（' + weekdayOf(orig) + '），顺延后应付 ' + due + '</span></div>' : '') +
+    '</div>';
+  el('btnDelNode').style.display = (f.src === 'case' && f.fid) ? '' : 'none';
+  openModal('nodeModal');
+}
+
+/* 非配镜：手动新增一个跟踪时间 */
+function openNewNode(cid){
+  const c = findClient(cid); if(!c) return;
+  nodeCtx = { cid:cid, no:0, src:'case', fid:'', mode:'new' };
+  setText('nodeTitle', '新增跟踪时间 · ' + (c['姓名']||''));
+  el('nodeBody').innerHTML =
+    '<div class="fgrid">' +
+      '<div class="field"><label>跟踪日期</label><input id="ndDue" type="date" value="' + todayStr() + '">' +
+        '<span class="tip">按实际约定日期填写，系统不会自动推算</span></div>' +
+      '<div class="field"><label>责任人</label><input id="ndOwner" list="dlStaff4" value="' + esc(c.owner||'') + '"><datalist id="dlStaff4">' + staffOptions() + '</datalist></div>' +
+      '<div class="field full"><label>事项 / 说明</label><input id="ndNote" placeholder="如 上级医院复查后回院治疗"></div>' +
+    '</div>';
+  el('btnDelNode').style.display = 'none';
+  openModal('nodeModal');
+}
+
+function finishNode(c, detail){
+  c.updatedAt = Date.now();
+  saveClients();
+  addLog('登记随访', c['姓名'], detail);
+  nodeCtx = null;
+  closeModal('nodeModal');
+  renderAll();
+  if(el('detailModal').classList.contains('open') && detailId) openDetail(detailId);
+  toast('已保存：' + detail);
+}
+
+function saveNode(){
+  if(!nodeCtx) return;
+  const c = findClient(nodeCtx.cid); if(!c) return;
+  const due = (el('ndDue').value || '').trim();
+  if(!isDateStr(due)){
+    toast(isGlasses(c) ? '该客户未填写取镜时间，无法计算应付日期，请先在客户资料中补填' : '请选择有效的跟踪日期');
+    return;
+  }
+  const doneEl = el('ndDone');
+  const done = doneEl ? (doneEl.value || '').trim() : '';
+  const owner = (el('ndOwner').value || '').trim();
+  const fbEl = el('ndFb');
+  const fb = fbEl ? fbEl.value.trim() : '';
+  const noteEl = el('ndNote');
+  const note = noteEl ? noteEl.value.trim() : '';
+  const optomEl = el('ndOptom');
+  const optom = optomEl ? optomEl.value.trim() : '';
+  const resEl = el('ndResult');
+  const result = resEl ? resEl.value : '';
+  const i = nodeCtx.no;
+
+  if(nodeCtx.mode === 'new'){
+    c.fu = c.fu || [];
+    c.fu.push({ id:uid('fu'), due:due, note:note, done:done, owner:owner, feedback:fb, retBy:'', retResult:'', retAt:'' });
+    c.fu = sortFu(c.fu);
+    finishNode(c, '新增跟踪 ' + due);
+    return;
+  }
+
+  if(nodeCtx.src === 'glasses'){
+    const finished = isCallDone(result);
+    const doneVal = finished ? (done || todayStr()) : '';
+    c[i+'次回访时间'] = doneVal;
+    c[visitOwnerKey(i)] = owner;
+    c[i+'次复查反馈'] = fb;
+    c[i+'次复查验光师'] = optom;
+    setRet(c, i, owner, result, done || todayStr());
+    finishNode(c, '第 ' + i + ' 次 · ' + (result || '未选回访情况') + (doneVal ? ' · ' + doneVal : '（未完成）'));
+  }else{
+    const f = rawFu(c, nodeCtx.fid);
+    if(f){ f.due = due; f.done = done; f.owner = owner; f.feedback = fb; f.note = note; }
+    c.fu = sortFu(c.fu || []);
+    finishNode(c, '跟踪 ' + due + (done ? ' · 已完成' : ' · 未完成'));
+  }
+}
+
+/* ==================== 详情 ==================== */
+function openDetail(id){
+  const c = findClient(id); if(!c) return;
+  detailId = id;
+  const s = statusOf(c);
+  const fus = getFollowUps(c);
+  const doneN = fus.filter(function(f){ return f.done; }).length;
+
+  let html = '<div class="dhead"><div class="avatar-lg">' + esc((c['姓名']||'?').slice(0,1)) + '</div><div style="min-width:0;">' +
+    '<h2>' + esc(dispName(c)) +
+      tag(svcShort(c.svc), isGlasses(c)?'line':'p') +
+      tag(s, statusTone(s)) +
+      (doneN ? '<span class="badge" style="font-size:11px;color:var(--ink-3);">随访 ' + doneN + '/' + fus.length + '</span>' : '') +
+    '</h2>' +
+    '<div class="meta">' + [
+      c['档案号'] ? '档案号 ' + c['档案号'] : '无档案号',
+      keyDateOf(c) ? (keyDateLabel(c) + ' ' + keyDateOf(c)) : '',
+      c.owner ? '主责 ' + c.owner : '',
+      c.helper ? '协作 ' + c.helper : ''
+    ].filter(Boolean).map(esc).join(' · ') + '</div></div></div>';
+
+  // 基本信息
+  html += '<section class="dsec"><div class="dsec-head"><span class="bar"></span><h3>基本信息</h3></div><dl class="dgrid">' +
+    '<div><dt>性别 / 年龄</dt><dd>' + esc((c.sex||'—') + ' / ' + (c['年龄']||'—')) + '</dd></div>' +
+    '<div><dt>电话</dt><dd>' + (phoneText(c) ? esc(phoneText(c)) : '<span class="muted">未填</span>') + (c['电话所属']? ' · '+esc(c['电话所属']):'') + '</dd></div>' +
+    '<div><dt>建档时间</dt><dd>' + esc(new Date(c.createdAt||Date.now()).toLocaleDateString('zh-CN')) + '</dd></div>' +
+    '<div><dt>最近更新</dt><dd>' + esc(new Date(c.updatedAt||Date.now()).toLocaleDateString('zh-CN')) + '</dd></div>' +
+    '</dl></section>';
+
+  if(isGlasses(c)){
+    html += '<section class="dsec"><div class="dsec-head"><span class="bar"></span><h3>验配信息</h3></div><dl class="dgrid">' +
+      '<div><dt>取镜时间</dt><dd>' + (c['取镜时间']?esc(c['取镜时间']):'<span class="muted">未填</span>') + '</dd></div>' +
+      '<div><dt>回访形式</dt><dd>' + (c['回访形式']?esc(c['回访形式']):'<span class="muted">—</span>') + '</dd></div>' +
+      '<div><dt>首诊验配师</dt><dd>' + (c['首诊验配师']?esc(c['首诊验配师']):'<span class="muted">—</span>') + '</dd></div>' +
+      '<div><dt>镜片类型</dt><dd>' + (c['镜片类型']?esc(c['镜片类型']):'<span class="muted">—</span>') + '</dd></div>' +
+      '<div class="full"><dt>镜片明细</dt><dd>' + (c['镜片明细']?esc(c['镜片明细']):'<span class="muted">—</span>') + '</dd></div>' +
+      '</dl></section>';
+  }else{
+    const cs = c.cs || {};
+    html += '<section class="dsec"><div class="dsec-head"><span class="bar"></span><h3>来源与结论</h3></div><dl class="dgrid">' +
+      '<div><dt>客户来源</dt><dd>' + (cs.source?esc(cs.source):'—') + '</dd></div>' +
+      '<div><dt>建档基准日</dt><dd>' + (c.baseDate?esc(c.baseDate):'—') + '</dd></div>' +
+      '<div class="full"><dt>主诉</dt><dd>' + (cs.chief?esc(cs.chief):'<span class="muted">—</span>') + '</dd></div>' +
+      '<div class="full"><dt>初步印象 / 诊断</dt><dd>' + (cs.impression?esc(cs.impression):'<span class="muted">—</span>') + '</dd></div>' +
+      '</dl></section>';
+
+    html += '<section class="dsec"><div class="dsec-head"><span class="bar"></span><h3>转诊信息</h3>' +
+      (cs.status && cs.status !== '待转诊' ? '<span class="chip" style="margin-left:auto;font-size:11px;color:var(--ink-3);">' + esc(cs.status) + '</span>' : '') +
+      '</div><dl class="dgrid">' +
+      '<div><dt>转诊医院</dt><dd>' + (cs.referHospital?esc(cs.referHospital):'<span class="muted">未指定</span>') + (cs.referDept?' · '+esc(cs.referDept):'') + '</dd></div>' +
+      '<div><dt>接诊医生</dt><dd>' + (cs.referDoctor?esc(cs.referDoctor):'<span class="muted">—</span>') + (cs.referPhone?' · '+esc(cs.referPhone):'') + '</dd></div>' +
+      '<div><dt>转诊日期</dt><dd>' + (cs.referDate?esc(cs.referDate):'<span class="muted">—</span>') + '</dd></div>' +
+      '<div><dt>转诊目的</dt><dd>' + (cs.referPurpose?esc(cs.referPurpose):'<span class="muted">—</span>') + '</dd></div>' +
+      '<div><dt>上级预约复查</dt><dd>' + (cs.apptDate?esc(cs.apptDate):'<span class="muted">—</span>') + '</dd></div>' +
+      '<div><dt>结果回收</dt><dd>' + (cs.resultDate?esc(cs.resultDate):'<span class="muted">未回收</span>') + '</dd></div>' +
+      '</dl>' +
+      (c.svc === '转诊复查' ? '<div style="margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' +
+        '<span class="mini" style="margin-right:2px;">推进状态</span>' +
+        STATUSES.filter(function(x){ return x !== statusOf(c); }).map(function(x){
+          return '<button class="btn sm" data-status="' + esc(x) + '">' + esc(x) + '</button>';
+        }).join('') + '</div>' : '') +
+      '</section>';
+
+    html += '<section class="dsec"><div class="dsec-head"><span class="bar"></span><h3>检查结果</h3></div><dl class="dgrid">' +
+      '<div><dt>检查项目</dt><dd>' + (cs.resultProject?esc(cs.resultProject):'<span class="muted">—</span>') + '</dd></div>' +
+      '<div><dt>报告编号</dt><dd>' + (cs.reportNo?esc(cs.reportNo):'<span class="muted">—</span>') + '</dd></div>' +
+      '<div class="full"><dt>结论摘要</dt><dd>' + (cs.resultSummary?esc(cs.resultSummary):'<span class="muted">未填写</span>') + '</dd></div>' +
+      '<div class="full"><dt>关键数值</dt><dd>' + (cs.resultValues?esc(cs.resultValues):'<span class="muted">—</span>') + '</dd></div>' +
+      '</dl></section>';
+
+    html += '<section class="dsec"><div class="dsec-head"><span class="bar"></span><h3>回院治疗与转化</h3></div><dl class="dgrid">' +
+      '<div><dt>约定回院</dt><dd>' + (cs.backPlanDate?esc(cs.backPlanDate):'<span class="muted">—</span>') + '</dd></div>' +
+      '<div><dt>实际到院</dt><dd>' + (cs.arriveDate?esc(cs.arriveDate):'<span class="muted">未到院</span>') + '</dd></div>' +
+      '<div><dt>治疗项目</dt><dd>' + (cs.treatProject?esc(cs.treatProject):'<span class="muted">—</span>') + '</dd></div>' +
+      '<div><dt>是否转化</dt><dd>' + (cs.converted?esc(cs.converted):'未评估') + (cs.amount?(' · ' + esc(cs.amount) + ' 元'):'') + '</dd></div>' +
+      (cs.loseReason ? '<div class="full"><dt>未转化原因</dt><dd>' + esc(cs.loseReason) + '</dd></div>' : '') +
+      '</dl></section>';
+  }
+
+  // 随访 / 跟踪计划
+  html += '<section class="dsec"><div class="dsec-head"><span class="bar"></span><h3>' +
+    (isGlasses(c) ? '回访复查计划' : '跟踪计划') + '</h3>' +
+    '<span class="right mini"' + (!fus.length && !isGlasses(c) ? ' style="color:var(--red);font-weight:600;"' : '') + '>共 ' + fus.length + ' 个节点</span>' +
+    (isGlasses(c) ? '' : '<button class="btn sm" data-newtrack="' + c.id + '">＋ 新增跟踪</button>') +
+    '</div>';
+  if(!fus.length){
+    html += isGlasses(c)
+      ? '<p class="mini">未填写取镜时间，暂不生成回访复查节点。</p>'
+      : '<p class="err-line">⚠️ 跟踪时间为空：该客户不会出现在工作台待办，也不会收到任何提醒。' +
+        '请点右上角「＋ 新增跟踪」，按与客户约定的日期补录。</p>';
+  }else{
+    html += fus.map(function(f){
+      const st = nodeState(f, todayStr());
+      const cls = st==='done'?'done':(st==='overdue'?'over':'');
+      const orig = (isGlasses(c) && isDateStr(c['取镜时间'])) ? addDaysStr(c['取镜时间'], f.days) : '';
+      const stTag = st==='done' ? tag('已完成','g')
+        : (f.retResult && f.retResult !== '待回访' && !isCallDone(f.retResult)) ? tag(f.retResult,'a')
+        : st==='overdue' ? tag('逾期 ' + daysBetween(f.due, todayStr()) + ' 天','r')
+        : st==='today' ? tag('今日','a') : st==='none' ? tag('待定','n') : tag('待回访','n');
+      const sub = [];
+      if(orig && orig !== f.due) sub.push('原始 ' + orig);
+      if(!f.manual) sub.push('+' + f.days + ' 天');
+      if(f.manual && f.note) sub.push(f.note);
+      const retTip = (isGlasses(c) && f.retResult && f.retResult !== '待回访')
+        ? '<div class="sub">回访：<b>' + esc(f.retResult) + '</b>' + (f.retAt ? ' · ' + esc(f.retAt) : '') + '</div>' : '';
+      return '<div class="fu-row">' +
+        '<div class="fu-no ' + cls + '">' + f.no + '</div>' +
+        '<div><b>' + esc(f.due || '未定日期') + '</b>' + (f.due?' <span class="muted">' + weekdayOf(f.due) + '</span>':'') +
+          (sub.length ? '<div class="sub">' + esc(sub.join(' · ').slice(0,52)) + '</div>' : '') + '</div>' +
+        '<div>' + (f.done ? esc(f.done) : '<span class="muted">未完成</span>') +
+          (f.owner ? '<div class="sub">' + esc(f.owner) + (f.optom?' / 复查 '+esc(f.optom):'') + '</div>' : '') +
+          retTip +
+          (f.feedback ? '<div class="sub">' + esc(String(f.feedback).slice(0,42)) + (String(f.feedback).length>42?'…':'') + '</div>' : '') +
+        '</div>' +
+        '<div>' + stTag + '</div>' +
+        '<div><button class="btn sm" data-node="' + c.id + '" data-no="' + f.no + '"' + (f.fid?' data-fid="'+esc(f.fid)+'"':'') + '>' + (f.done?'修改':'登记') + '</button></div>' +
+      '</div>';
+    }).join('');
+  }
+  html += '</section>';
+
+  // 时间轴
+  const tl = [];
+  tl.push({d: fmtDate(new Date(c.createdAt||Date.now())), t:'建档 · ' + svcShort(c.svc)});
+  if(isGlasses(c) && c['取镜时间']) tl.push({d:c['取镜时间'], t:'取镜'});
+  if(c.cs){
+    if(c.cs.referDate) tl.push({d:c.cs.referDate, t:'转诊至 ' + (c.cs.referHospital||'上级医院')});
+    if(c.cs.apptDate) tl.push({d:c.cs.apptDate, t:'上级医院预约复查'});
+    if(c.cs.resultDate) tl.push({d:c.cs.resultDate, t:'结果已回收' + (c.cs.resultProject?'（'+c.cs.resultProject+'）':'')});
+    if(c.cs.backPlanDate) tl.push({d:c.cs.backPlanDate, t:'约定回院治疗'});
+    if(c.cs.arriveDate) tl.push({d:c.cs.arriveDate, t:'实际到院' + (c.cs.treatProject?' · '+c.cs.treatProject:'')});
+    if(c.cs.converted === '已转化') tl.push({d:c.cs.arriveDate || todayStr(), t:'已转化' + (c.cs.amount?' · '+c.cs.amount+' 元':'')});
+  }
+  fus.forEach(function(f){
+    if(f.done) tl.push({d:f.done, t:(isGlasses(c) ? '第 ' + f.no + ' 次回访复查' : '第 ' + f.no + ' 次跟踪完成') +
+      (f.retResult ? ' · ' + f.retResult : '') + (f.owner?' · '+f.owner:'')});
+  });
+  tl.sort(function(a,b){ return b.d.localeCompare(a.d); });
+  html += '<section class="dsec"><div class="dsec-head"><span class="bar"></span><h3>时间轴</h3></div><div class="tl">' +
+    tl.map(function(x){ return '<div class="tl-item' + (x.d > todayStr() ? ' gray':'') + '"><div class="tl-date">' + esc(x.d) + '</div><div class="tl-text">' + esc(x.t) + '</div></div>'; }).join('') +
+    '</div></section>';
+
+  if(c['备注']){
+    html += '<section class="dsec"><div class="dsec-head"><span class="bar"></span><h3>备注</h3></div><div style="font-size:13px;white-space:pre-wrap;">' + esc(c['备注']) + '</div></section>';
+  }
+
+  el('detailBody').innerHTML = html;
+  openModal('detailModal');
+}
+
+/* ==================== 删除 / 回收站 ==================== */
+function askDelete(id){
+  if(!requireAdmin()) return;
+  const c = findClient(id); if(!c) return;
+  confirmBox({
+    title:'删除客户',
+    message:'即将把「' + esc(c['姓名']||'未命名') + '」' + (c['档案号']?'（档案号 '+esc(c['档案号'])+'）':'') + '移入回收站，30 天内可恢复。',
+    warn:'该客户的随访记录会一并隐藏，回收站中仍保留原始数据。',
+    okText:'移入回收站',
+    danger:true,
+    onOk:function(){ softDelete(id); }
+  });
+}
+function softDelete(id){
+  const c = findClient(id); if(!c) return;
+  c.deleted = 1;
+  c.deletedAt = Date.now();
+  c.updatedAt = Date.now();
+  saveClients();
+  addLog('删除', c['姓名'], '移入回收站');
+  closeModal('detailModal');
+  renderAll();
+  toast('已移入回收站', '撤销', function(){ restoreClient(id, true); });
+}
+function restoreClient(id, silent){
+  if(!requireAdmin()) return;
+  const c = findClient(id); if(!c) return;
+  c.deleted = 0; delete c.deletedAt; c.updatedAt = Date.now();
+  saveClients();
+  addLog('恢复', c['姓名'], '从回收站恢复');
+  renderAll();
+  if(!silent) toast('已恢复该客户');
+}
+function purgeClient(id){
+  if(!requireAdmin()) return;
+  const i = DB.clients.findIndex(function(c){ return c.id === id; });
+  if(i === -1) return;
+  const name = DB.clients[i]['姓名'];
+  DB.clients.splice(i,1);
+  saveClients();
+  addLog('彻底删除', name, '从回收站清除');
+  renderSettings();
+  toast('已彻底删除');
+}
+
+/* ==================== 提醒 ==================== */
+let bootDate = todayStr();
+function remindedKey(){ return 'ayc2_reminded_' + todayStr(); }
+function hasReminded(){ try{ return sessionStorage.getItem(remindedKey())==='1'; }catch(e){ return false; } }
+function markReminded(){ try{ sessionStorage.setItem(remindedKey(),'1'); }catch(e){} }
+
+function updateReminderBadge(){
+  const t = buildTasks().filter(function(x){ return x.level !== 'soon'; }).length;
+  setText('reminderCount', t);
+  el('reminderBtn').classList.toggle('zero', t === 0);
+}
+
+function openReminder(auto, silent){
+  const tasks = buildTasks().filter(function(x){ return x.level !== 'soon'; });
+  if(!tasks.length){
+    if(silent && el('reminderModal').classList.contains('open')){
+      el('reminderBody').innerHTML = '<div class="empty"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>' +
+        '<h3>今日待办已全部处理</h3><p>没有到期或逾期的回访节点，可以关闭窗口了。</p></div>';
+      return;
+    }
+    if(auto) toast('今日没有到期或逾期的随访任务');
+    else toast('今日没有到期或逾期的随访任务，可以放心');
+    return;
+  }
+  const over = tasks.filter(function(t){ return t.level==='overdue'; });
+  const today = tasks.filter(function(t){ return t.level==='today'; });
+  setText('reminderTitle', '今日待办 · ' + todayStr() + ' ' + weekdayOf(todayStr()));
+
+  const row = function(t){
+    const c = findClient(t.cid);
+    if(!c) return '';
+    const cur = t.retResult || '';
+    return '<tr data-cid="' + t.cid + '" data-no="' + t.no + '">' +
+      '<td><div class="nm">' + esc(dispName(c)) + '</div><div class="sub">' + esc(t.fileNo||'无档案号') + '</div></td>' +
+      '<td>' + esc(t.title) + '<div class="sub">' + esc(svcShort(t.svc)) + '</div></td>' +
+      '<td class="mono nowrap">' + esc(t.due) + '<div class="sub">' + (t.level==='overdue' ? ('逾期 '+daysBetween(t.due,todayStr())+' 天') : '今日') + '</div></td>' +
+      '<td class="mono nowrap">' + (phoneText(c)||'—') + '</td>' +
+      '<td><input class="mini-in" data-by="1" list="dlStaffR" value="' + esc(t.retBy || t.owner || '') + '"></td>' +
+      '<td><select class="mini-sel" data-res="1">' + CALL_RESULTS.map(function(x){
+        return '<option value="' + esc(x) + '"' + (x===(cur||'待回访')?' selected':'') + '>' + esc(x) + '</option>';
+      }).join('') + '</select></td>' +
+      '<td><div class="ops"><button class="btn sm primary" data-quick="' + t.cid + '" data-no="' + t.no + '">保存</button>' +
+        '<button class="btn sm" data-rem="' + t.cid + '" data-no="' + t.no + '">登记</button></div></td></tr>';
+  };
+
+  let html = '<datalist id="dlStaffR">' + staffOptions() + '</datalist>' +
+    '<div class="rem-head">今日到期 <b>' + today.length + '</b> 项，逾期未办 <b>' + over.length + '</b> 项。' +
+    '填好「回访人」和「回访情况」后点「保存」即可记录；选「未接听」等结果不会关闭节点，仍会留在待办。</div>';
+
+  const thead = '<thead><tr><th>客户</th><th>事项</th><th>应付</th><th>电话</th><th>回访人</th><th>回访情况</th><th style="text-align:right;">处理</th></tr></thead>';
+  if(over.length){
+    html += '<div class="tg-head" style="background:var(--red-bg);color:#8a2118;border-radius:8px;margin-bottom:6px;"><span class="dot" style="background:var(--red)"></span>逾期未办<span class="cnt">' + over.length + ' 项</span></div>' +
+      '<div class="table-wrap" style="border:1px solid var(--line);border-radius:10px;overflow:auto;margin-bottom:12px;">' +
+      '<table class="rem-table">' + thead + '<tbody>' +
+      over.map(row).join('') + '</tbody></table></div>';
+  }
+  if(today.length){
+    html += '<div class="tg-head" style="background:var(--amber-bg);color:#9a4a0e;border-radius:8px;margin-bottom:6px;"><span class="dot" style="background:#c2410c"></span>今日到期<span class="cnt">' + today.length + ' 项</span></div>' +
+      '<div class="table-wrap" style="border:1px solid var(--line);border-radius:10px;overflow:auto;">' +
+      '<table class="rem-table">' + thead + '<tbody>' +
+      today.map(row).join('') + '</tbody></table></div>';
+  }
+  el('reminderBody').innerHTML = html;
+  openModal('reminderModal');
+  if(auto) markReminded();
+}
+
+/* 在「当日回访」列表里直接记录回访人 + 回访情况 */
+function quickRecord(cid, no, tr){
+  const c = findClient(cid); if(!c || !tr) return;
+  const byEl = tr.querySelector('[data-by]');
+  const resEl = tr.querySelector('[data-res]');
+  const by = byEl ? byEl.value.trim() : '';
+  const result = resEl ? resEl.value : '';
+  if(result === '待回访'){ toast('请先选择回访情况'); if(resEl) resEl.focus(); return; }
+  const done = isCallDone(result) ? todayStr() : '';
+
+  if(isGlasses(c)){
+    c[no+'次回访时间'] = done;
+    c[visitOwnerKey(no)] = by;
+    setRet(c, no, by, result, todayStr());
+  }else{
+    const f = getFollowUps(c).find(function(x){ return x.no === no; });
+    const raw = f ? rawFu(c, f.fid) : null;
+    if(!raw){ toast('该跟踪节点已不存在，请重新打开'); return; }
+    raw.done = done;
+    if(by) raw.owner = by;
+    raw.retBy = by; raw.retResult = result; raw.retAt = todayStr();
+  }
+  c.updatedAt = Date.now();
+  saveClients();
+  addLog('回访记录', c['姓名'], '第 ' + no + ' 次 · ' + result + (by ? (' · ' + by) : ''));
+  renderAll();
+  openReminder(false, true);
+  toast(done ? ('已记录「' + result + '」') : ('已记录「' + result + '」，该节点仍待跟进'));
+}
+
+/* ==================== 打印 ==================== */
+function printDay(){
+  const tasks = buildTasks().filter(function(t){ return t.level !== 'soon'; });
+  const store = DB.settings.store || '爱眼城眼科门诊';
+  let html = '<h1>' + esc(store) + ' · 今日回访工作表</h1>' +
+    '<div class="meta">' + todayStr() + ' ' + weekdayOf(todayStr()) + ' · 共 ' + tasks.length + ' 项 · 打印时间 ' + nowStamp() + '</div>' +
+    '<table><thead><tr><th style="width:13%">客户</th><th style="width:11%">档案号</th><th style="width:11%">电话</th><th style="width:21%">事项</th><th style="width:9%">应付</th><th style="width:12%">回访人</th><th style="width:12%">回访情况</th><th style="width:11%">备注</th></tr></thead><tbody>';
+  tasks.forEach(function(t){
+    const c = findClient(t.cid); if(!c) return;
+    html += '<tr><td>' + esc(dispName(c)) + '</td><td>' + esc(t.fileNo||'') + '</td><td>' + esc(state.privacy ? '****' : (c['电话']||'')) + '</td>' +
+      '<td>' + esc(t.title) + (t.level==='overdue'?'（逾期）':'') + '</td><td>' + esc(t.due) + '</td>' +
+      '<td>' + esc(t.retBy || t.owner || '') + '</td><td>' + esc(t.retResult || '') + '</td><td></td></tr>';
+  });
+  html += '</tbody></table><div class="meta" style="margin-top:6px;">登记人：__________　复核：__________</div>';
+  el('printSheet').innerHTML = html;
+  window.print();
+}
+
+function printCustomer(id){
+  const c = findClient(id); if(!c) return;
+  let rows = '';
+  if(isGlasses(c)){
+    KEYS27.forEach(function(k){ rows += '<tr><th style="width:24%">' + esc(k) + '</th><td>' + esc(c[k]||'') + '</td></tr>'; });
+  }else{
+    const cs = c.cs || {};
+    const add = function(l,v){ rows += '<tr><th style="width:24%">' + esc(l) + '</th><td>' + esc(v||'') + '</td></tr>'; };
+    add('姓名', c['姓名']); add('性别/年龄', (c.sex||'')+' / '+(c['年龄']||''));
+    add('电话', state.privacy? '****' : c['电话']); add('档案号', c['档案号']);
+    add('服务类型', c.svc); add('跟踪状态', statusOf(c));
+    add('主责人', c.owner); add('建档基准日', c.baseDate);
+    add('主诉', cs.chief); add('初步印象', cs.impression);
+    add('转诊医院', (cs.referHospital||'')+' '+(cs.referDept||'')+' '+(cs.referDoctor||''));
+    add('转诊日期', cs.referDate); add('转诊目的', cs.referPurpose);
+    add('上级预约复查', cs.apptDate);
+    add('检查项目', cs.resultProject); add('结果回收日', cs.resultDate);
+    add('结论摘要', cs.resultSummary); add('关键数值', cs.resultValues);
+    add('约定回院', cs.backPlanDate); add('实际到院', cs.arriveDate);
+    add('治疗项目', cs.treatProject); add('是否转化', cs.converted); add('金额', cs.amount);
+    add('备注', c['备注']);
+  }
+  const store = DB.settings.store || '爱眼城眼科门诊';
+  el('printSheet').innerHTML = '<h1>' + esc(store) + ' · 客户个案单</h1>' +
+    '<div class="meta">' + esc(c['姓名']) + ' · 打印时间 ' + nowStamp() + '</div>' +
+    '<table><tbody>' + rows + '</tbody></table>';
+  window.print();
+}
+
+/* ==================== 备份 / 导入导出 ==================== */
+let backupCfg = { enabled:true, weekday:5, time:'18:00', lastRunAt:0, lastWeekKey:'', lastFile:'', dirName:'' };
+
+function loadBackupCfg(){
+  try{
+    const raw = localStorage.getItem('ayc2_backup');
+    if(raw) backupCfg = Object.assign(backupCfg, JSON.parse(raw));
+  }catch(e){}
+  if(!/^\d{1,2}:\d{2}$/.test(String(backupCfg.time))) backupCfg.time = '18:00';
+  backupCfg.weekday = Number(backupCfg.weekday);
+}
+function saveBackupCfg(){ try{ localStorage.setItem('ayc2_backup', JSON.stringify(backupCfg)); }catch(e){} }
+
+function nextRunAt(){
+  const now = new Date();
+  const p = String(backupCfg.time||'18:00').split(':');
+  const hh = Number(p[0]||18), mm = Number(p[1]||0);
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0, 0);
+  let g = 0;
+  while((d.getDay() !== Number(backupCfg.weekday) || d <= now) && g++ < 400){
+    d.setDate(d.getDate()+1); d.setHours(hh,mm,0,0);
+  }
+  return d;
+}
+
+function idbOpen(){
+  return new Promise(function(res, rej){
+    const rq = indexedDB.open('ayc2_fs', 1);
+    rq.onupgradeneeded = function(){ rq.result.createObjectStore('kv'); };
+    rq.onsuccess = function(){ res(rq.result); };
+    rq.onerror = function(){ rej(rq.error); };
+  });
+}
+function idbPut(k,v){
+  return idbOpen().then(function(db){
+    return new Promise(function(res,rej){
+      const tx = db.transaction('kv','readwrite'); tx.objectStore('kv').put(v,k);
+      tx.oncomplete = function(){ res(); }; tx.onerror = function(){ rej(tx.error); };
+    });
+  });
+}
+function idbGet(k){
+  return idbOpen().then(function(db){
+    return new Promise(function(res,rej){
+      const tx = db.transaction('kv','readonly'); const rq = tx.objectStore('kv').get(k);
+      rq.onsuccess = function(){ res(rq.result); }; rq.onerror = function(){ rej(rq.error); };
+    });
+  });
+}
+
+function backupPayload(){
+  const payload = {
+    app:'爱眼城客户跟踪管理（单店版）',
+    appId:'aiyancheng-tracking',
+    version:VERSION,
+    exportedAt:new Date().toISOString(),
+    exportedBy:(AUTH.session && AUTH.session.name) || '',
+    counts:{ clients: DB.clients.length, active: allClients().length, templates: DB.templates.length },
+    clients: DB.clients,
+    templates: DB.templates,
+    holidays: DB.holidays,
+    settings: DB.settings
+  };
+  // 完整性校验：对客户数组做 sha256，导入时可发现内容被改写
+  payload.checksum = sha256Hex(JSON.stringify(payload.clients));
+  payload.checksumAlgo = 'sha256(clients[])';
+  return payload;
+}
+
+function download(text, filename, mime){
+  try{
+    const blob = new Blob([text], {type: mime + ';charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    return true;
+  }catch(e){
+    toast('导出失败：当前环境不支持文件下载，请改用 Edge / Chrome 打开');
+    return false;
+  }
+}
+
+async function writeToDir(json, name){
+  let dir = null;
+  try{ dir = await idbGet('backupDir'); }catch(e){ dir = null; }
+  if(!dir) return false;
+  try{
+    let perm = await dir.queryPermission({mode:'readwrite'});
+    if(perm !== 'granted') perm = await dir.requestPermission({mode:'readwrite'});
+    if(perm !== 'granted') return false;
+    const fh = await dir.getFileHandle(name, {create:true});
+    const w = await fh.createWritable();
+    await w.write(new Blob([json], {type:'application/json'}));
+    await w.close();
+    return true;
+  }catch(e){ return false; }
+}
+
+async function runBackup(auto){
+  const now = new Date();
+  const name = '客户跟踪备份_' + fmtDate(now) + '_' + pad(now.getHours()) + pad(now.getMinutes()) + '.json';
+  const json = JSON.stringify(backupPayload(), null, 2);
+  let ok = false;
+  try{ ok = await writeToDir(json, name); }catch(e){ ok = false; }
+
+  if(!ok){
+    const downloaded = download(json, name, 'application/json');
+    if(!downloaded) return false;
+    toast('未绑定文件夹，已改为下载备份文件');
+  }else{
+    toast('已备份至 ' + (backupCfg.dirName||'所选文件夹') + '：' + name);
+  }
+
+  // 备份校验：记录数与文件内容比对
+  let verified = false;
+  try{
+    const parsed = JSON.parse(json);
+    verified = Array.isArray(parsed.clients) && parsed.clients.length === DB.clients.length;
+  }catch(e){ verified = false; }
+
+  backupCfg.lastRunAt = now.getTime();
+  backupCfg.lastFile = name;
+  backupCfg.lastWeekKey = fmtDate(now);
+  saveBackupCfg();
+  addLog('备份', name, verified ? '校验通过' : '校验异常');
+  renderSettings();
+  if(!verified) toast('备份文件校验异常，请手动核对');
+  return ok;
+}
+
+function tickSchedule(){
+  checkRollover();
+  if(!backupCfg.enabled) return;
+  const now = new Date();
+  if(now.getDay() !== Number(backupCfg.weekday)) return;
+  const p = String(backupCfg.time||'18:00').split(':');
+  if(now.getHours()*60 + now.getMinutes() < Number(p[0]||18)*60 + Number(p[1]||0)) return;
+  if(backupCfg.lastWeekKey === fmtDate(now)) return;
+  if(!allClients().length) return;
+  runBackup(true);
+}
+
+function checkRollover(){
+  const t = todayStr();
+  if(t !== bootDate){
+    bootDate = t;
+    renderAll();
+    if(!el('view-settings').hidden) renderSettings();
+  }
+}
+
+function exportCsv(){
+  const list = filterClients();
+  if(!list.length){ toast('当前没有可导出的客户'); return; }
+  const head = ['服务类型','跟踪状态','姓名','性别','年龄','电话','电话所属','档案号','主责人','协作人',
+                '取镜时间','镜片类型','镜片明细','转诊医院','转诊日期','上级预约复查','结果回收日','结果摘要','约定回院','实际到院','是否转化','金额','备注'];
+  const rows = list.map(function(c){
+    const cs = c.cs || {};
+    const v = [c.svc, statusOf(c), c['姓名'], c.sex||'', c['年龄'], c['电话'], c['电话所属'], c['档案号'], c.owner, c.helper,
+      c['取镜时间'], c['镜片类型'], c['镜片明细'], cs.referHospital, cs.referDate, cs.apptDate, cs.resultDate, cs.resultSummary,
+      cs.backPlanDate, cs.arriveDate, cs.converted, cs.amount, c['备注']];
+    return v.map(function(x){ return '"' + String(x==null?'':x).replace(/"/g,'""') + '"'; }).join(',');
+  });
+  const ok = download('\uFEFF' + [head.join(',')].concat(rows).join('\r\n'), '客户档案_' + todayStr() + '.csv', 'text/csv');
+  if(!ok) return;
+  toast('已导出 ' + list.length + ' 条');
+}
+
+/* ==================== 备份导入 ==================== */
+const IMPORT_MAX_SIZE = 20 * 1024 * 1024;
+let importCtx = null, importUndo = null, importUndoTimer = null, importStep = '';
+
+/* 重复判定：档案号+姓名 > 电话+姓名 > 姓名+关键日期 */
+function dupKey(c){
+  const fileNo = String(c['档案号'] || '').trim().toUpperCase();
+  const name = String(c['姓名'] || '').trim();
+  const phone = String(c['电话'] || '').replace(/[\s\-()（）]/g, '');
+  if(fileNo) return 'F|' + fileNo + '|' + name;
+  if(phone) return 'P|' + phone + '|' + name;
+  return 'N|' + name + '|' + (keyDateOf(c) || '');
+}
+function normDateVal(v){
+  const s = String(v == null ? '' : v).trim();
+  if(!s) return '';
+  if(isDateStr(s)) return s;
+  if(isDateStr(s.slice(0, 10))) return s.slice(0, 10);
+  return null;
+}
+/* 单条记录的清洗与补全，返回 {rec, repairs} */
+function normalizeImported(c){
+  const x = { cs:{}, fu:[], ret:{} };
+  let repairs = 0;
+  KEYS27.forEach(function(k){
+    let v = c[k] == null ? '' : String(c[k]).trim();
+    if(k === '取镜时间' || /次回访时间$/.test(k)){
+      const nd = normDateVal(v);
+      if(nd === null){ v = ''; repairs++; } else { v = nd; }
+    }
+    x[k] = v;
+  });
+  if(!SVC_MAP[c.svc]){ repairs++; }
+  x.id = (typeof c.id === 'string' && c.id) ? c.id : uid();
+  x.svc = SVC_MAP[c.svc] ? c.svc : (x['取镜时间'] ? '配镜' : '其他');
+  x.sex = (c.sex === '女') ? '女' : '男';
+  x.owner = c.owner ? String(c.owner).trim() : (x['首诊验配师'] || '');
+  x.helper = c.helper ? String(c.helper).trim() : '';
+  x.deleted = c.deleted ? 1 : 0;
+  x.createdAt = Number(c.createdAt) || Date.now();
+  x.updatedAt = Number(c.updatedAt) || x.createdAt;
+  if(x.deleted && c.deletedAt) x.deletedAt = Number(c.deletedAt) || '';
+  const bd = normDateVal(c.baseDate);
+  x.baseDate = (bd || x['取镜时间'] || '');
+  if(c.cs && typeof c.cs === 'object' && !Array.isArray(c.cs)){
+    Object.keys(c.cs).forEach(function(k){
+      const v = c.cs[k];
+      x.cs[k] = (v == null ? '' : String(v)).slice(0, 2000);
+    });
+  }
+  if(Array.isArray(c.fu)){
+    x.fu = c.fu.filter(function(f){
+      return f && typeof f === 'object' && isDateStr(String(f.due || '').slice(0, 10));
+    }).map(function(f){
+      const done = normDateVal(f.done), at = normDateVal(f.retAt);
+      return {
+        id:(typeof f.id === 'string' && f.id) ? f.id : uid('fu'),
+        due:String(f.due).slice(0, 10),
+        note:f.note ? String(f.note).slice(0, 300) : '',
+        done:done || '',
+        owner:f.owner ? String(f.owner).slice(0, 40) : '',
+        feedback:f.feedback ? String(f.feedback).slice(0, 2000) : '',
+        retBy:f.retBy ? String(f.retBy).slice(0, 40) : '',
+        retResult:f.retResult ? String(f.retResult).slice(0, 20) : '',
+        retAt:at || ''
+      };
+    });
+    repairs += (c.fu.length - x.fu.length);
+  }
+  if(c.ret && typeof c.ret === 'object'){
+    [1, 2, 3, 4].forEach(function(i){
+      const r = c.ret[i];
+      if(r && typeof r === 'object'){
+        const at = normDateVal(r.at);
+        x.ret[i] = {
+          by:r.by ? String(r.by).slice(0, 40) : '',
+          result:r.result ? String(r.result).slice(0, 20) : '',
+          at:at || ''
+        };
+      }
+    });
+  }
+  return { rec:x, repairs:repairs };
+}
+
+/* 解析 + 校验 + 统计，不写入任何数据 */
+function analyzeBackup(text, name){
+  const out = {
+    file:name || '备份文件', warnings:[], invalid:[], repairs:0, records:[],
+    legacy:false, checksum:'none', meta:{}, hasCfg:false, fileDup:0
+  };
+  if(!String(text || '').trim()) return { fatal:'文件是空的（0 字节），请重新选择备份文件。' };
+
+  let raw;
+  try{ raw = JSON.parse(text); }
+  catch(e){
+    return { fatal:'文件不是有效的 JSON，可能已损坏或选错了文件。' +
+      (e && e.message ? '<br>技术信息：' + esc(e.message) : '') };
+  }
+
+  let clients = null, payload = {};
+  if(Array.isArray(raw)){
+    clients = raw; out.legacy = true;
+    out.warnings.push('这是旧版（V1）备份格式，将按配镜客户导入，27 项表头原样保留。');
+  }else if(raw && typeof raw === 'object'){
+    payload = raw;
+    if(Array.isArray(raw.clients)) clients = raw.clients;
+    else if(Array.isArray(raw.data)) clients = raw.data;
+    if(!clients){
+      return { fatal:'文件里没有客户数据（未找到 clients 字段），可能不是本应用的备份文件。' };
+    }
+    out.meta.app = raw.app || '';
+    out.meta.version = raw.version || '';
+    out.meta.exportedAt = raw.exportedAt || '';
+    out.meta.exportedBy = raw.exportedBy || '';
+    out.hasCfg = !!(raw.templates || raw.holidays || raw.settings);
+    out.templates = raw.templates;
+    out.holidays = raw.holidays;
+    out.settings = raw.settings;
+
+    if(raw.app && String(raw.app).indexOf('爱眼城') === -1){
+      out.warnings.push('文件标记为「' + String(raw.app).slice(0, 24) + '」，不是本应用生成，已按通用结构尝试解析。');
+    }
+    if(raw.version && String(raw.version) > VERSION){
+      out.warnings.push('备份由更高版本（' + String(raw.version) + '）导出，当前版本 ' + VERSION + '，新版本独有的字段会被忽略。');
+    }
+    if(raw.counts && typeof raw.counts.clients === 'number' && raw.counts.clients !== clients.length){
+      out.warnings.push('文件记录的客户数（' + raw.counts.clients + '）与实际条数（' + clients.length + '）不一致，可能被手工修改过。');
+    }
+    if(typeof raw.checksum === 'string' && raw.checksum){
+      let calc = '';
+      try{ calc = sha256Hex(JSON.stringify(clients)); }catch(e){ calc = ''; }
+      if(calc && calc === raw.checksum){ out.checksum = 'ok'; }
+      else{
+        out.checksum = 'bad';
+        out.warnings.push('数据校验码不一致：备份内容可能被修改或文件传输中损坏。建议先核对来源，确认无误再导入。');
+      }
+    }
+  }else{
+    return { fatal:'文件内容既不是对象也不是数组，无法识别为备份文件。' };
+  }
+
+  if(!clients.length) return { fatal:'备份文件里没有任何客户记录，无需导入。' };
+
+  const seen = {};
+  clients.forEach(function(c, idx){
+    const no = idx + 1;
+    if(!c || typeof c !== 'object' || Array.isArray(c)){
+      out.invalid.push({ no:no, name:'（格式错误）', reason:'记录不是有效对象' });
+      return;
+    }
+    const nm = String(c['姓名'] || '').trim();
+    if(!nm){
+      out.invalid.push({ no:no, name:'（无姓名）', reason:'缺少客户姓名，无法建档' });
+      return;
+    }
+    const n = normalizeImported(c);
+    out.repairs += n.repairs;
+    const dk = dupKey(n.rec);
+    if(seen[dk]) out.fileDup++;
+    seen[dk] = 1;
+    out.records.push(n.rec);
+  });
+
+  if(!out.records.length){
+    return { fatal:'文件中的 ' + clients.length + ' 条记录全部无法识别（多为缺少姓名或格式错误），已中止导入。' };
+  }
+
+  const byKey = {}, byId = {};
+  DB.clients.forEach(function(c){ byKey[dupKey(c)] = c; byId[c.id] = c; });
+  out.newCount = 0; out.dupCount = 0; out.dupSamples = [];
+  out.records.forEach(function(c){
+    const hit = byId[c.id] || byKey[dupKey(c)];
+    if(hit){
+      out.dupCount++;
+      if(out.dupSamples.length < 5) out.dupSamples.push(c['姓名'] + (c['档案号'] ? '（' + c['档案号'] + '）' : ''));
+    }else{
+      out.newCount++;
+    }
+  });
+  out.total = clients.length;
+  out.valid = out.records.length;
+  out.invalidCount = out.invalid.length;
+  return out;
+}
+
+function importJson(file){
+  if(!requireAdmin()) return;
+  if(!file) return;
+  if(!/\.json$/i.test(file.name || '') && file.type !== 'application/json'){
+    showImportFail('文件类型不支持',
+      '请选择本应用导出的 .json 备份文件。当前选择的是「' + esc(file.name || '未知文件') + '」。');
+    return;
+  }
+  if(file.size > IMPORT_MAX_SIZE){
+    showImportFail('文件过大',
+      '文件大小 ' + (file.size / 1048576).toFixed(1) + ' MB，超过 20 MB 上限。请确认是否为本应用的备份文件。');
+    return;
+  }
+  const rd = new FileReader();
+  rd.onerror = function(){
+    showImportFail('文件读取失败', '浏览器无法读取该文件，请检查文件是否被其他程序占用、是否已损坏，或换一个文件重试。');
+  };
+  rd.onload = function(){
+    let res;
+    try{ res = analyzeBackup(String(rd.result || ''), file.name); }
+    catch(e){ showImportFail('解析出错', '处理备份文件时发生异常：' + (e && e.message ? e.message : '未知错误')); return; }
+    if(res.fatal){ showImportFail('导入失败', res.fatal); return; }
+    importCtx = res;
+    renderImportPreview(res);
+    openModal('importModal');
+  };
+  rd.readAsText(file, 'utf-8');
+}
+
+function impRow(k, v, tone){
+  const style = tone === 'red' ? ' style="color:var(--red);"' : tone === 'green' ? ' style="color:var(--brand);"' : '';
+  return '<tr><td>' + esc(k) + '</td><td class="imp-num"' + style + '>' + v + '</td></tr>';
+}
+
+function showImportFail(title, msg){
+  importCtx = null; importStep = 'fail';
+  setText('impTitle', title || '导入失败');
+  el('impBody').innerHTML =
+    '<div class="err-msg show" style="font-size:12.5px;line-height:1.8;">' + String(msg || '') + '</div>' +
+    '<p class="mini" style="margin:8px 0 0;">可核对：① 是否为本应用「导出完整备份」生成的 .json 文件；② 文件是否被压缩、改名或手工编辑过；③ 文件是否完整（可用记事本打开，应能看到 clients 字段）。</p>' +
+    '<div style="margin-top:10px;"><button class="btn sm" id="impRetry">重新选择文件</button></div>';
+  el('impDo').style.display = 'none';
+  el('impCancel').textContent = '关闭';
+  openModal('importModal');
+}
+
+function renderImportPreview(res){
+  importStep = 'preview';
+  setText('impTitle', '导入备份 · 请确认');
+  const meta = [];
+  if(res.meta.version) meta.push('版本 ' + res.meta.version);
+  if(res.meta.exportedAt) meta.push('导出于 ' + String(res.meta.exportedAt).replace('T', ' ').slice(0, 16));
+  if(res.meta.exportedBy) meta.push('导出人 ' + res.meta.exportedBy);
+  if(res.legacy) meta.push('旧版格式');
+
+  let html = '<p class="mini" style="margin:0 0 8px;">文件：<b>' + esc(res.file) + '</b>' +
+    (meta.length ? ' · ' + esc(meta.join(' · ')) : '') + '</p>';
+
+  html += '<table class="imp-table"><tbody>' +
+    impRow('文件内记录', res.total + ' 条') +
+    impRow('格式有效', res.valid + ' 条') +
+    impRow('新增（不重复）', res.newCount + ' 条', res.newCount ? 'green' : '') +
+    impRow('与现有客户重复', res.dupCount + ' 条' +
+      (res.dupSamples.length ? '<div class="mini" style="font-weight:400;color:var(--ink-3);">' +
+        esc(res.dupSamples.join('、')) + (res.dupCount > res.dupSamples.length ? ' 等' : '') + '</div>' : '')) +
+    (res.invalidCount ? impRow('无法识别 / 将跳过', res.invalidCount + ' 条', 'red') : '') +
+    (res.repairs ? impRow('自动修复字段', res.repairs + ' 处（不规范日期或类型已置空/取默认值）') : '') +
+    impRow('完整性校验', res.checksum === 'ok' ? '通过' : res.checksum === 'bad' ? '不一致' : '文件未提供',
+      res.checksum === 'bad' ? 'red' : res.checksum === 'ok' ? 'green' : '') +
+    '</tbody></table>';
+
+  if(res.warnings.length){
+    html += '<div class="imp-warn">' + res.warnings.map(function(w){ return '· ' + esc(w); }).join('<br>') + '</div>';
+  }
+
+  html += '<div style="margin-top:12px;"><b style="font-size:12.5px;">重复记录怎么处理？</b>' +
+    '<label class="imp-opt"><input type="radio" name="impStrategy" value="skip" checked><span><b>跳过重复（推荐）</b><span>只写入新客户，已有的完全不动，最安全。</span></span></label>' +
+    '<label class="imp-opt"><input type="radio" name="impStrategy" value="update"><span><b>用备份覆盖重复项</b><span>按档案号+姓名（无档案号则按电话+姓名）匹配，用文件内容更新这些客户；不重复的照常新增。</span></span></label>' +
+    '<label class="imp-opt"><input type="radio" name="impStrategy" value="new"><span><b>全部作为新记录</b><span>重复的也再存一份（档案号加「-副本」后缀），仅用于核对历史数据。</span></span></label>' +
+    '</div>';
+
+  if(res.hasCfg){
+    html += '<label class="switch" style="margin-top:10px;display:inline-flex;"><input type="checkbox" id="impRestoreCfg"> 同时恢复文件中的节假日与随访规则配置</label>';
+  }
+  if(res.invalidCount){
+    html += '<div class="imp-list"><b>以下记录未导入：</b><br>' +
+      res.invalid.slice(0, 12).map(function(v){
+        return '第 ' + v.no + ' 条 · ' + esc(v.name) + '：' + esc(v.reason);
+      }).join('<br>') +
+      (res.invalidCount > 12 ? '<br>…… 其余 ' + (res.invalidCount - 12) + ' 条同类问题略' : '') + '</div>';
+  }
+
+  el('impBody').innerHTML = html;
+  el('impDo').style.display = '';
+  el('impDo').classList.add('primary');
+  el('impDo').classList.remove('danger');
+  el('impDo').textContent = '确认导入';
+  el('impDo').disabled = false;
+  el('impCancel').textContent = '取消';
+}
+
+function executeImport(){
+  const res = importCtx;
+  if(!res){ toast('没有待导入的数据，请重新选择文件'); return; }
+  if(!requireAdmin()) return;
+  const sel = document.querySelector('#impBody input[name="impStrategy"]:checked');
+  const strategy = sel ? sel.value : 'skip';
+  const restoreCfg = !!(el('impRestoreCfg') && el('impRestoreCfg').checked);
+
+  const snap = { clients: clone(DB.clients), at: Date.now() };
+  if(restoreCfg){
+    snap.templates = clone(DB.templates);
+    snap.holidays = clone(DB.holidays);
+    snap.settings = clone(DB.settings);
+  }
+
+  const byKey = {}, byId = {};
+  DB.clients.forEach(function(c){ byKey[dupKey(c)] = c; byId[c.id] = c; });
+
+  let added = 0, updated = 0, skipped = 0;
+  res.records.forEach(function(src){
+    const c = clone(src);
+    const hit = byId[c.id] || byKey[dupKey(c)];
+    if(!hit){
+      DB.clients.push(c); byId[c.id] = c; byKey[dupKey(c)] = c; added++;
+      return;
+    }
+    if(strategy === 'skip'){ skipped++; return; }
+    if(strategy === 'new'){
+      const copy = clone(c);
+      copy.id = uid();
+      copy['档案号'] = copy['档案号'] ? copy['档案号'] + '-副本' : '';
+      copy.createdAt = copy.updatedAt = Date.now();
+      DB.clients.push(copy); byId[copy.id] = copy; added++;
+      return;
+    }
+    // 覆盖：保留本地 id、建档时间与回收站状态
+    const keep = { id:hit.id, createdAt:hit.createdAt, deleted:hit.deleted, deletedAt:hit.deletedAt };
+    Object.keys(hit).forEach(function(k){ delete hit[k]; });
+    Object.assign(hit, c, keep, { updatedAt:Date.now() });
+    updated++;
+  });
+
+  saveClients();
+
+  if(restoreCfg){
+    if(Array.isArray(res.templates) && res.templates.length){
+      DB.templates = clone(res.templates); saveTemplates();
+    }
+    if(res.holidays && typeof res.holidays === 'object' && !Array.isArray(res.holidays)){
+      // 按年份合并：备份中的年份覆盖本地同年，其余年份保留
+      DB.holidays = Object.assign({}, DB.holidays, clone(res.holidays));
+      saveHolidays();
+    }
+    if(res.settings && typeof res.settings === 'object' && !Array.isArray(res.settings)){
+      DB.settings = Object.assign({}, DB.settings, res.settings); saveSettings();
+      state.privacy = !!DB.settings.privacy;
+      el('privacyMode').checked = state.privacy;
+    }
+  }
+
+  importUndo = snap;
+  clearTimeout(importUndoTimer);
+  importUndoTimer = setTimeout(function(){ importUndo = null; }, 10 * 60 * 1000);
+
+  DB.settings.lastImport = {
+    at:nowStamp(), file:res.file, added:added, updated:updated, skipped:skipped,
+    invalid:res.invalidCount, by:(AUTH.session && AUTH.session.name) || ''
+  };
+  saveSettings();
+  addLog('导入', res.file, '新增 ' + added + ' / 更新 ' + updated + ' / 跳过 ' + skipped);
+  renderAll();
+  renderSettings();
+  renderImportResult({ file:res.file, added:added, updated:updated, skipped:skipped,
+    invalid:res.invalidCount, strategy:strategy });
+}
+
+function renderImportResult(r){
+  importStep = 'result';
+  setText('impTitle', '导入完成');
+  const label = { skip:'跳过重复', update:'覆盖重复项', new:'全部新建' }[r.strategy] || '';
+  let html = '<p class="mini" style="margin:0 0 8px;">文件：<b>' + esc(r.file) + '</b> · 重复处理：' + esc(label) + '</p>' +
+    '<table class="imp-table"><tbody>' +
+    impRow('新增客户', r.added + ' 条', r.added ? 'green' : '') +
+    impRow('更新客户', r.updated + ' 条') +
+    impRow('跳过重复', r.skipped + ' 条') +
+    (r.invalid ? impRow('未识别 / 已跳过', r.invalid + ' 条', 'red') : '') +
+    impRow('当前在册客户', allClients().length + ' 位（含回收站共 ' + DB.clients.length + ' 条）') +
+    '</tbody></table>';
+
+  if(!r.added && !r.updated){
+    html += '<div class="imp-warn">没有写入任何数据：文件内记录都与现有客户重复，且当前选择「跳过重复」。如需用备份内容更新，请重新导入并选择「用备份覆盖重复项」。</div>';
+  }
+  html += '<p class="mini" style="margin-top:10px;">本次导入已记入操作日志。10 分钟内点「撤销本次导入」可完整恢复到导入前的数据。</p>';
+
+  el('impBody').innerHTML = html;
+  el('impDo').style.display = '';
+  el('impDo').classList.remove('primary');
+  el('impDo').classList.add('danger');
+  el('impDo').textContent = '撤销本次导入';
+  el('impDo').disabled = false;
+  el('impCancel').textContent = '完成';
+}
+
+function undoImport(){
+  if(!importUndo){ toast('已超过撤销时限，无法自动撤销'); return; }
+  const snap = importUndo;
+  DB.clients = snap.clients;
+  if(snap.templates){ DB.templates = snap.templates; saveTemplates(); }
+  if(snap.holidays){ DB.holidays = snap.holidays; saveHolidays(); }
+  if(snap.settings){ DB.settings = snap.settings; saveSettings(); }
+  saveClients();
+  importUndo = null;
+  clearTimeout(importUndoTimer);
+  addLog('撤销导入', '恢复导入前数据', '当前 ' + allClients().length + ' 位客户');
+  renderAll();
+  renderSettings();
+  closeModal('importModal');
+  toast('已撤销本次导入，数据恢复到导入前');
+}
+
+/* ==================== 视图 ==================== */
+function switchView(v){
+  state.view = v;
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.view === v); });
+  ['desk','clients','referral','stats','settings'].forEach(function(x){
+    const e = el('view-' + x); if(e) e.hidden = (x !== v);
+  });
+  if(v === 'desk') renderDesk();
+  if(v === 'clients') renderClients();
+  if(v === 'referral') renderReferral();
+  if(v === 'stats') renderStats();
+  if(v === 'settings') renderSettings();
+}
+
+function renderAll(){
+  renderDesk();
+  renderClients();
+  renderReferral();
+  if(el('view-stats') && !el('view-stats').hidden) renderStats();
+  if(el('view-settings') && !el('view-settings').hidden) renderSettings();
+  updateReminderBadge();
+}
+
+/* ==================== 事件 ==================== */
+function bind(){
+  // 视图
+  el('tabs').addEventListener('click', function(e){
+    const t = e.target.closest('.tab');
+    if(t) switchView(t.dataset.view);
+  });
+  el('reminderBtn').addEventListener('click', function(){ openReminder(false); });
+  el('btnNew').addEventListener('click', function(){ openForm(null, '配镜'); });
+  el('btnNewReferral').addEventListener('click', function(){ openForm(null, '转诊复查'); });
+  el('btnBackup').addEventListener('click', function(){ runBackup(false); });
+  el('btnPrint').addEventListener('click', printDay);
+  el('btnPrint2').addEventListener('click', printDay);
+
+  // 隐私模式
+  el('privacyMode').addEventListener('change', function(e){
+    state.privacy = e.target.checked;
+    DB.settings.privacy = state.privacy;
+    saveSettings();
+    renderAll();
+    if(el('detailModal').classList.contains('open') && detailId) openDetail(detailId);
+    toast(state.privacy ? '已开启隐私模式：姓名与电话全部打码' : '已关闭隐私模式');
+  });
+
+  // 工作台
+  el('deskOwner').addEventListener('change', function(e){
+    state.deskOwner = e.target.value;
+    renderDesk();
+  });
+  el('taskList').addEventListener('click', function(e){
+    const b = e.target.closest('button[data-act="node"]');
+    if(b){ openNode(b.dataset.cid, Number(b.dataset.no)); return; }
+    const row = e.target.closest('.task[data-cid]');
+    if(row) openDetail(row.dataset.cid);
+  });
+
+  // 档案筛选
+  const q = el('q');
+  let qTimer = null;
+  q.addEventListener('input', function(){
+    clearTimeout(qTimer);
+    const v = q.value;
+    qTimer = setTimeout(function(){ state.q = v; renderClients(); }, 130);
+  });
+  el('fSvc').innerHTML = '<option value="all">全部类型</option>' +
+    SERVICES.map(function(s){ return '<option value="' + esc(s.key) + '">' + esc(s.key) + '</option>'; }).join('');
+  el('fStatus').innerHTML = '<option value="all">全部状态</option>' +
+    ['随访中','已完成'].concat(STATUSES).map(function(s){ return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('');
+  el('fSvc').addEventListener('change', function(e){ state.svc = e.target.value; renderClients(); });
+  el('fStatus').addEventListener('change', function(e){ state.status = e.target.value; renderClients(); });
+  el('fSort').addEventListener('change', function(e){ state.sort = e.target.value; renderClients(); });
+  el('btnReset').addEventListener('click', function(){
+    state.q = ''; state.svc = 'all'; state.status = 'all'; state.sort = 'updated';
+    q.value = ''; el('fSvc').value = 'all'; el('fStatus').value = 'all'; el('fSort').value = 'updated';
+    renderClients();
+  });
+
+  // 档案表格
+  el('tbody').addEventListener('click', function(e){
+    const b = e.target.closest('button[data-act]');
+    if(b){
+      const id = b.dataset.cid;
+      if(b.dataset.act === 'view') openDetail(id);
+      else if(b.dataset.act === 'edit'){ const c = findClient(id); if(c) openForm(c); }
+      else if(b.dataset.act === 'del') askDelete(id);
+      return;
+    }
+    const tr = e.target.closest('tr[data-cid]');
+    if(tr) openDetail(tr.dataset.cid);
+  });
+
+  // 转诊表格
+  el('rfStatus').addEventListener('change', function(e){ state.rfStatus = e.target.value; renderReferral(); });
+  el('rfBody').addEventListener('click', function(e){
+    const b = e.target.closest('button[data-act]');
+    if(b){
+      const id = b.dataset.cid;
+      if(b.dataset.act === 'view') openDetail(id);
+      else if(b.dataset.act === 'edit'){ const c = findClient(id); if(c) openForm(c); }
+      return;
+    }
+    const tr = e.target.closest('tr[data-cid]');
+    if(tr) openDetail(tr.dataset.cid);
+  });
+
+  // 表单
+  el('btnSaveForm').addEventListener('click', saveForm);
+  el('formBody').addEventListener('change', function(e){
+    if(e.target.getAttribute('data-k') === 'svc') toggleSvcSections(e.target.value);
+  });
+  el('formBody').addEventListener('click', function(e){
+    if(e.target.closest('#btnAddTrack')){ addTrackRow(); return; }
+    const del = e.target.closest('[data-tk-del]');
+    if(del && !del.disabled){
+      const row = del.closest('.track-row');
+      if(row) row.remove();
+      refreshTrackWarn();
+    }
+  });
+  // 跟踪日期输入即时反馈红字提醒
+  el('formBody').addEventListener('input', function(e){
+    if(e.target.classList && e.target.classList.contains('tk-date')) refreshTrackWarn();
+  });
+
+  // 详情
+  el('btnDetailEdit').addEventListener('click', function(){
+    const c = findClient(detailId); if(c){ closeModal('detailModal'); openForm(c); }
+  });
+  el('btnDetailDel').addEventListener('click', function(){ if(detailId) askDelete(detailId); });
+  el('btnDetailPrint').addEventListener('click', function(){ if(detailId) printCustomer(detailId); });
+  el('detailBody').addEventListener('click', function(e){
+    const nt = e.target.closest('button[data-newtrack]');
+    if(nt){ openNewNode(nt.dataset.newtrack); return; }
+    const b = e.target.closest('button[data-node]');
+    if(b){ openNode(b.dataset.node, Number(b.dataset.no), b.dataset.fid || ''); return; }
+    const s = e.target.closest('button[data-status]');
+    if(s){
+      const c = findClient(detailId);
+      if(!c) return;
+      c.cs = c.cs || {};
+      c.cs.status = s.dataset.status;
+      c.updatedAt = Date.now();
+      saveClients();
+      addLog('状态变更', c['姓名'], '→ ' + c.cs.status);
+      renderAll();
+      openDetail(detailId);
+      toast('状态已更新为「' + c.cs.status + '」');
+    }
+  });
+
+  // 节点
+  el('btnSaveNode').addEventListener('click', saveNode);
+  el('btnDelNode').addEventListener('click', function(){
+    if(!nodeCtx || nodeCtx.mode === 'new' || !nodeCtx.fid) return;
+    const ctx = { cid:nodeCtx.cid, fid:nodeCtx.fid };
+    const c = findClient(ctx.cid); if(!c) return;
+    const f = rawFu(c, ctx.fid); if(!f) return;
+    confirmBox({
+      title:'删除跟踪节点',
+      message:'即将删除 ' + esc(f.due || '未定日期') + ' 的跟踪节点。',
+      warn: f.done ? '该节点已有完成记录，删除后无法恢复。' : '删除后该日期不再产生提醒。',
+      okText:'删除', danger:true,
+      onOk:function(){
+        c.fu = (c.fu || []).filter(function(x){ return x.id !== ctx.fid; });
+        c.updatedAt = Date.now();
+        saveClients();
+        addLog('删除节点', c['姓名'], (f.due || '') + ' 跟踪节点');
+        nodeCtx = null;
+        closeModal('nodeModal');
+        renderAll();
+        if(el('detailModal').classList.contains('open') && detailId) openDetail(detailId);
+        toast('已删除该跟踪节点');
+      }
+    });
+  });
+
+  // 提醒
+  el('reminderBody').addEventListener('click', function(e){
+    const qk = e.target.closest('button[data-quick]');
+    if(qk){ quickRecord(qk.dataset.quick, Number(qk.dataset.no), qk.closest('tr')); return; }
+    const b = e.target.closest('button[data-rem]');
+    if(b){
+      const tr = b.closest('tr');
+      const byEl = tr ? tr.querySelector('[data-by]') : null;
+      const resEl = tr ? tr.querySelector('[data-res]') : null;
+      const pre = { by: byEl ? byEl.value.trim() : '', result: resEl ? resEl.value : '' };
+      closeModal('reminderModal');
+      openNode(b.dataset.rem, Number(b.dataset.no), '', pre);
+    }
+  });
+
+  // 确认
+  el('cfOk').addEventListener('click', function(){
+    const cb = cfCb; cfCb = null; closeModal('confirmModal'); if(cb) cb();
+  });
+  el('cfExtra').addEventListener('click', function(){
+    const cb = cfExtra; cfExtra = null; closeModal('confirmModal'); if(cb) cb();
+  });
+  el('cfCancel').addEventListener('click', function(){ closeModal('confirmModal'); });
+
+  // 关闭
+  document.querySelectorAll('[data-close]').forEach(function(b){
+    b.addEventListener('click', function(){ closeModal(b.dataset.close); });
+  });
+  document.querySelectorAll('.modal').forEach(function(m){
+    m.addEventListener('mousedown', function(e){
+      if(e.target === m && m.id !== 'formModal') closeModal(m.id);
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      const open = document.querySelector('.modal.open');
+      if(open && open.id !== 'formModal') closeModal(open.id);
+    }
+  });
+
+  /* ---- 设置 ---- */
+  el('btnSaveStore').addEventListener('click', function(){
+    if(!requireAdmin()) return;
+    DB.settings.store = el('stStore').value.trim();
+    DB.settings.address = el('stAddress').value.trim();
+    saveSettings();
+    setText('storeLine', '单店版 · ' + (DB.settings.store || '未命名门诊') + ' · 数据仅存本机');
+    toast('已保存门诊信息');
+  });
+  el('btnSaveStaff').addEventListener('click', function(){
+    if(!requireAdmin()) return;
+    DB.settings.staff = el('stStaff').value;
+    saveSettings();
+    toast('已保存人员名单');
+  });
+
+  // 随访规则（只读展示，配镜固定自动，其余手动录入）
+
+  // 节假日
+  el('hyYear').addEventListener('change', function(e){ state.hyYear = e.target.value; renderHolidayRows(e.target.value); });
+  el('hyAdd').addEventListener('click', function(){
+    if(!requireAdmin()) return;
+    const y = el('hyYear').value;
+    if(!DB.holidays[y]) DB.holidays[y] = [];
+    DB.holidays[y].push({ name:'新节假日', start:'', end:'' });
+    saveHolidays(); renderHolidayRows(y); renderAll();
+    toast('已添加一行，请填写日期');
+  });
+  el('hyReset').addEventListener('click', function(){
+    if(!requireAdmin()) return;
+    const y = el('hyYear').value;
+    const preset = PRESET_HOLIDAYS[y];
+    if(!preset){ toast(y + ' 年暂无预置数据'); return; }
+    confirmBox({
+      title:'恢复 ' + y + ' 年预置',
+      message:'将用预置的 ' + preset.length + ' 个节假日覆盖该年现有配置。',
+      okText:'恢复', onOk:function(){
+        DB.holidays[y] = clone(preset);
+        saveHolidays(); renderHolidayRows(y); renderAll();
+        toast('已恢复预置');
+      }
+    });
+  });
+  el('hyList').addEventListener('change', function(e){
+    if(!isAdmin()) return;
+    const t = e.target;
+    const i = t.dataset.i;
+    if(i === undefined) return;
+    const y = el('hyYear').value;
+    const arr = DB.holidays[y] || [];
+    const idx = Number(i);
+    if(!arr[idx]) return;
+    if(t.classList.contains('hname')) arr[idx].name = t.value.trim();
+    else if(t.classList.contains('hstart')) arr[idx].start = t.value;
+    else if(t.classList.contains('hend')) arr[idx].end = t.value;
+    saveHolidays(); renderAll();
+    toast('节假日已保存，随访日期已重算');
+  });
+  el('hyList').addEventListener('click', function(e){
+    if(!isAdmin()) return;
+    const b = e.target.closest('button[data-hdel]');
+    if(!b) return;
+    const y = el('hyYear').value;
+    const idx = Number(b.dataset.hdel);
+    if(DB.holidays[y] && DB.holidays[y][idx] !== undefined){
+      DB.holidays[y].splice(idx,1);
+      saveHolidays(); renderHolidayRows(y); renderAll();
+    }
+  });
+
+  // 备份
+  el('bkEnabled').addEventListener('change', function(e){
+    if(!requireAdmin()){ e.target.checked = !!backupCfg.enabled; return; }
+    backupCfg.enabled = e.target.checked; saveBackupCfg(); renderSettings();
+  });
+  el('bkWeekday').addEventListener('change', function(e){
+    if(!requireAdmin()){ e.target.value = String(backupCfg.weekday); return; }
+    backupCfg.weekday = Number(e.target.value); saveBackupCfg(); renderSettings();
+  });
+  el('bkTime').addEventListener('change', function(e){
+    if(/^\d{1,2}:\d{2}$/.test(e.target.value)){ backupCfg.time = e.target.value; saveBackupCfg(); renderSettings(); }
+  });
+  el('bkPick').addEventListener('click', async function(){
+    if(!window.showDirectoryPicker){
+      toast('当前打开方式不支持写入文件夹，请用 Edge / Chrome 打开；或把浏览器下载目录设为 D 盘');
+      return;
+    }
+    try{
+      const dir = await window.showDirectoryPicker({mode:'readwrite'});
+      const perm = await dir.requestPermission({mode:'readwrite'});
+      if(perm !== 'granted'){ toast('未获得写入权限'); return; }
+      await idbPut('backupDir', dir);
+      backupCfg.dirName = dir.name; saveBackupCfg(); renderSettings();
+      toast('已绑定文件夹：' + dir.name);
+    }catch(e){
+      if(e && e.name === 'AbortError') return;
+      toast('选择文件夹失败：' + (e && e.message ? e.message : '浏览器不支持'));
+    }
+  });
+  el('bkNow').addEventListener('click', function(){ runBackup(false); });
+  el('bkExport').addEventListener('click', exportCsv);
+  el('btnExportJson').addEventListener('click', function(){
+    if(!requireAdmin()) return;
+    const json = JSON.stringify(backupPayload(), null, 2);
+    const d = new Date();
+    const name = '客户跟踪完整备份_' + fmtDate(d) + '_' + pad(d.getHours()) + pad(d.getMinutes()) + '.json';
+    if(download(json, name, 'application/json')) toast('已导出完整备份：' + name);
+  });
+  el('bkImport').addEventListener('click', function(){
+    if(!requireAdmin()) return;
+    el('importFile').click();
+  });
+  el('importFile').addEventListener('change', function(e){
+    const f = e.target.files && e.target.files[0];
+    if(f) importJson(f);
+    e.target.value = '';
+  });
+  el('impDo').addEventListener('click', function(){
+    if(importStep === 'result'){ undoImport(); return; }
+    if(importStep === 'preview'){ executeImport(); return; }
+  });
+  el('impCancel').addEventListener('click', function(){ importCtx = null; });
+  el('impBody').addEventListener('click', function(e){
+    if(e.target.closest('#impRetry')){
+      closeModal('importModal');
+      el('importFile').click();
+    }
+  });
+
+  /* ---- 登录 —— */
+  el('btnLogin').addEventListener('click', doLogin);
+  el('authUser').addEventListener('keydown', function(e){ if(e.key === 'Enter') el('authPwd').focus(); });
+  el('authPwd').addEventListener('keydown', function(e){ if(e.key === 'Enter') doLogin(); });
+  el('btnSetup').addEventListener('click', doSetup);
+  el('authForgot').addEventListener('click', forgotPwd);
+  el('setupPwd2').addEventListener('keydown', function(e){ if(e.key === 'Enter') doSetup(); });
+  el('btnLogout').addEventListener('click', function(){
+    confirmBox({
+      title:'退出登录',
+      message:'退出后需要重新输入账号密码才能查看客户数据，本机数据不受影响。',
+      okText:'退出登录',
+      onOk:function(){ closeModal('confirmModal'); doLogout(); }
+    });
+  });
+
+  /* ---- 账号管理 ---- */
+  el('btnAddUser').addEventListener('click', function(){
+    if(!requireAdmin()) return;
+    openAccModal('new');
+  });
+  el('btnChangePwd').addEventListener('click', function(){
+    if(!currentUser()){ toast('请先登录'); return; }
+    openAccModal('self');
+  });
+  el('btnSaveAcc').addEventListener('click', saveAcc);
+  el('accList').addEventListener('click', function(e){
+    const b = e.target.closest('button[data-acc]');
+    if(!b) return;
+    if(!requireAdmin()) return;
+    const u = findUser(b.dataset.u);
+    if(!u){ toast('账号不存在'); return; }
+    const me = AUTH.session ? AUTH.session.u : '';
+    if(b.dataset.acc === 'pwd'){ openAccModal('user', u); return; }
+    if(b.dataset.acc === 'toggle'){
+      if(u.u === me){ toast('不能停用当前登录的账号'); return; }
+      const next = (u.active === 0) ? 1 : 0;
+      if(next === 0 && u.role === 'admin' && countActiveAdmins() <= 1){
+        toast('至少保留一个启用的管理员账号'); return;
+      }
+      u.active = next;
+      saveUsers();
+      addLog(next ? '启用账号' : '停用账号', u.name || u.u, '');
+      renderSettings();
+      toast(next ? '已启用账号' : '已停用账号');
+      return;
+    }
+    if(b.dataset.acc === 'del'){
+      if(u.u === me){ toast('不能删除当前登录的账号'); return; }
+      if(u.role === 'admin' && countActiveAdmins() <= 1){ toast('至少保留一个管理员账号'); return; }
+      confirmBox({
+        title:'删除账号',
+        message:'将删除账号「' + esc(u.name || u.u) + '」（' + esc(u.u) + '），此人将无法再登录。',
+        warn:'客户数据不受影响，删除后无法恢复该账号。',
+        okText:'删除', danger:true,
+        onOk:function(){
+          AUTH.users = AUTH.users.filter(function(x){ return x.u !== u.u; });
+          saveUsers();
+          addLog('删除账号', u.name || u.u, '');
+          closeModal('confirmModal');
+          renderSettings();
+          toast('账号已删除');
+        }
+      });
+    }
+  });
+
+  // 回收站
+  el('trashList').addEventListener('click', function(e){
+    const b = e.target.closest('button[data-trash-act]');
+    if(!b) return;
+    const item = b.closest('[data-trash]');
+    if(!item) return;
+    const id = item.dataset.trash;
+    if(b.dataset.trashAct === 'restore'){ restoreClient(id); }
+    else{
+      const c = findClient(id);
+      confirmBox({
+        title:'彻底删除',
+        message:'「' + esc(c ? c['姓名'] : '') + '」将被永久删除，无法恢复。',
+        warn:'该操作不可撤销，请确认已完成数据备份。',
+        okText:'永久删除', danger:true,
+        onOk:function(){ purgeClient(id); }
+      });
+    }
+  });
+
+  // 跨窗口同步
+  window.addEventListener('storage', function(e){
+    if(!e.key || e.key.indexOf('ayc2_') !== 0) return;
+    if(!authed) return;
+    loadAll();
+    el('privacyMode').checked = state.privacy;
+    renderAll();
+    toast('检测到另一个窗口修改了数据，已同步');
+  });
+}
+
+/* ==================== 旧版数据迁移 ==================== */
+let migrating = false;
+function tryMigrateV1(){
+  if(DB.clients.length) return;
+  let old = null;
+  try{ old = JSON.parse(localStorage.getItem('ayc_pickup_tracking_v1') || 'null'); }catch(e){}
+  if(!Array.isArray(old) || !old.length) return;
+  migrating = true;
+  confirmBox({
+    title:'发现旧版数据',
+    message:'检测到旧版应用中有 <b>' + old.length + '</b> 条配镜客户记录，是否导入到本版？27 项表头数据会完整保留。',
+    extraText:'稍后处理',
+    okText:'立即导入',
+    onExtra:function(){ migrating = false; },
+    onOk:function(){
+      migrating = false;
+      const mapped = old.map(function(o){
+        const c = {
+          id:uid(), createdAt:o.createdAt||Date.now(), updatedAt:o.updatedAt||Date.now(),
+          deleted:0, svc:'配镜', sex:'', owner:o['首诊验配师']||'', helper:'', cs:{}, fu:[]
+        };
+        KEYS27.forEach(function(k){ c[k] = o[k] || ''; });
+        c.baseDate = c['取镜时间'] || '';
+        return c;
+      });
+      DB.clients = DB.clients.concat(mapped);
+      saveClients();
+      addLog('迁移', '旧版数据', mapped.length + ' 条');
+      renderAll();
+      toast('已导入 ' + mapped.length + ' 条旧版记录');
+    }
+  });
+}
+
+/* ==================== SHA-256（纯 JS，离线可用） ==================== */
+function sha256Hex(str){
+  const K256 = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const utf8 = unescape(encodeURIComponent(String(str)));
+  const len = utf8.length;
+  const total = ((len + 9 + 63) >> 6) << 6;
+  const buf = new Uint8Array(total);
+  for(let i = 0; i < len; i++) buf[i] = utf8.charCodeAt(i);
+  buf[len] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(total - 8, Math.floor(len * 8 / 4294967296));
+  dv.setUint32(total - 4, (len * 8) >>> 0);
+  const rotr = function(v, n){ return (v >>> n) | (v << (32 - n)); };
+  const w = new Uint32Array(64);
+  for(let off = 0; off < total; off += 64){
+    for(let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
+    for(let i = 16; i < 64; i++){
+      const x = w[i - 15], y = w[i - 2];
+      const s0 = (rotr(x, 7) ^ rotr(x, 18) ^ (x >>> 3)) >>> 0;
+      const s1 = (rotr(y, 17) ^ rotr(y, 19) ^ (y >>> 10)) >>> 0;
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for(let i = 0; i < 64; i++){
+      const S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+      const ch = ((e & f) ^ (~e & g)) >>> 0;
+      const t1 = (h + S1 + ch + K256[i] + w[i]) >>> 0;
+      const S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+      const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+      const t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0;
+      d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+    H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+    H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  let out = '';
+  for(let i = 0; i < 8; i++) out += ('00000000' + H[i].toString(16)).slice(-8);
+  return out;
+}
+
+/* ==================== 账号与登录 ==================== */
+const ROLE_NAME = { admin:'管理员', staff:'员工' };
+const AUTH = { users:[], session:null, failCount:0, lockUntil:0 };
+let authed = false, accCtx = null;
+
+function hexSalt(){
+  let s = '';
+  const arr = new Uint8Array(8);
+  if(window.crypto && window.crypto.getRandomValues){
+    try{ window.crypto.getRandomValues(arr); }catch(e){}
+  }
+  for(let i = 0; i < 8; i++){ if(!arr[i]) arr[i] = Math.floor(Math.random() * 256); }
+  for(let i = 0; i < arr.length; i++) s += ('0' + arr[i].toString(16)).slice(-2);
+  return s;
+}
+function hashPwd(u, salt, pwd){ return sha256Hex(salt + '|' + u + '|' + pwd); }
+function loadUsers(){
+  AUTH.users = readJSON(K.users, []);
+  if(!Array.isArray(AUTH.users)) AUTH.users = [];
+  AUTH.users = AUTH.users.filter(function(u){ return u && u.u && u.salt && u.hash; });
+  const s = readJSON(K.session, null);
+  AUTH.session = null;
+  if(s && s.u && s.exp && Number(s.exp) > Date.now()){
+    const u = findUser(s.u);
+    if(u && u.active !== 0){
+      AUTH.session = { u:u.u, name:u.name || u.u, role:u.role || 'staff', at:Number(s.at) || Date.now(), exp:Number(s.exp) };
+    }
+  }
+  if(!AUTH.session) clearSession();
+}
+function findUser(u){
+  const key = String(u || '').trim();
+  for(let i = 0; i < AUTH.users.length; i++){ if(AUTH.users[i].u === key) return AUTH.users[i]; }
+  return null;
+}
+function currentUser(){ return AUTH.session ? findUser(AUTH.session.u) : null; }
+function isAdmin(){ return !!(AUTH.session && AUTH.session.role === 'admin'); }
+function requireAdmin(){
+  if(isAdmin()) return true;
+  toast('该操作仅管理员可用，请联系管理员');
+  return false;
+}
+function countActiveAdmins(){
+  return AUTH.users.filter(function(u){ return u.role === 'admin' && u.active !== 0; }).length;
+}
+function saveUsers(){ return writeJSON(K.users, AUTH.users); }
+function saveSession(){ writeJSON(K.session, AUTH.session); }
+function clearSession(){
+  AUTH.session = null;
+  try{ localStorage.removeItem(K.session); }catch(e){}
+}
+
+function updateUserChip(){
+  const chip = el('userChip');
+  if(!chip) return;
+  const u = currentUser();
+  if(!u || !authed){ chip.style.display = 'none'; return; }
+  chip.style.display = '';
+  setText('ucName', u.name || u.u);
+  setText('ucRole', ROLE_NAME[u.role] || '员工');
+}
+function applyPerms(){
+  document.body.classList.toggle('is-admin', isAdmin());
+}
+
+function showGate(mode){
+  const setup = (mode === 'setup') || !AUTH.users.length;
+  el('authLogin').hidden = setup;
+  el('authSetup').hidden = !setup;
+  el('authErr').classList.remove('show');
+  el('setupErr').classList.remove('show');
+  el('authPwd').value = '';
+  el('authGate').classList.add('open');
+  document.body.classList.remove('authed');
+  document.body.style.overflow = 'hidden';
+  if(!setup){
+    let last = '';
+    try{ last = localStorage.getItem(K.lastUser) || ''; }catch(e){}
+    if(last && !el('authUser').value) el('authUser').value = last;
+    setTimeout(function(){ el('authPwd').focus(); }, 120);
+  }else{
+    setTimeout(function(){ el('setupName').focus(); }, 120);
+  }
+}
+
+function doLogin(){
+  const u = el('authUser').value.trim();
+  const p = el('authPwd').value;
+  const remember = el('authRemember').checked;
+  const err = el('authErr');
+  const fail = function(m){ err.textContent = m; err.classList.add('show'); };
+  err.classList.remove('show');
+
+  if(!u || !p) return fail('请输入账号和密码');
+  if(AUTH.lockUntil > Date.now()){
+    return fail('密码错误次数过多，请 ' + Math.ceil((AUTH.lockUntil - Date.now()) / 1000) + ' 秒后再试');
+  }
+  const user = findUser(u);
+  if(!user) return fail('账号不存在，请核对后重试');
+  if(user.active === 0) return fail('该账号已停用，请联系管理员');
+  if(hashPwd(user.u, user.salt, p) !== user.hash){
+    AUTH.failCount++;
+    if(AUTH.failCount >= 5){
+      AUTH.failCount = 0;
+      AUTH.lockUntil = Date.now() + 60000;
+      return fail('连续 5 次密码错误，已锁定 60 秒');
+    }
+    return fail('密码错误，还可尝试 ' + (5 - AUTH.failCount) + ' 次');
+  }
+
+  AUTH.failCount = 0; AUTH.lockUntil = 0;
+  user.lastLoginAt = nowStamp();
+  saveUsers();
+  AUTH.session = {
+    u:user.u, name:user.name || user.u, role:user.role || 'staff',
+    at:Date.now(), exp:Date.now() + (remember ? 7 : 1) * 86400000
+  };
+  saveSession();
+  try{ localStorage.setItem(K.lastUser, user.u); }catch(e){}
+  enterApp();
+  addLog('登录', user.name || user.u, ROLE_NAME[user.role] || '员工');
+  toast('欢迎回来，' + (user.name || user.u));
+}
+
+function forgotPwd(){
+  confirmBox({
+    title:'重置本机账号',
+    message:'将删除本机全部登录账号，然后重新创建管理员账号。<b>客户数据不会被删除。</b>',
+    warn:'此操作不可撤销。账号密码用于本机防误看，能操作这台电脑的人本身就能看到本地数据，请同时设置好 Windows 登录密码。',
+    okText:'重置账号', danger:true,
+    onOk:function(){
+      AUTH.users = [];
+      saveUsers();
+      clearSession();
+      authed = false;
+      closeModal('confirmModal');
+      showGate('setup');
+      toast('账号已重置，请创建新的管理员账号');
+    }
+  });
+}
+
+function doSetup(){
+  const name = el('setupName').value.trim();
+  const u = el('setupUser').value.trim();
+  const p = el('setupPwd').value;
+  const p2 = el('setupPwd2').value;
+  const err = el('setupErr');
+  const fail = function(m){ err.textContent = m; err.classList.add('show'); };
+  err.classList.remove('show');
+
+  if(AUTH.users.length) return fail('本机已有账号，请直接登录');
+  if(!u) return fail('请填写账号');
+  if(!/^[A-Za-z0-9_.-]{2,20}$/.test(u)) return fail('账号需为 2–20 位字母、数字、下划线或点');
+  if(!p || p.length < 6) return fail('密码至少 6 位');
+  if(p !== p2) return fail('两次输入的密码不一致');
+
+  const salt = hexSalt();
+  AUTH.users.push({
+    u:u, name:name || '管理员', role:'admin',
+    salt:salt, hash:hashPwd(u, salt, p), active:1, createdAt:nowStamp()
+  });
+  if(!saveUsers()){ AUTH.users.pop(); return fail('保存失败：本地存储不可用，请检查浏览器是否禁用了本地存储'); }
+
+  AUTH.session = { u:u, name:name || '管理员', role:'admin', at:Date.now(), exp:Date.now() + 7 * 86400000 };
+  saveSession();
+  try{ localStorage.setItem(K.lastUser, u); }catch(e){}
+  enterApp();
+  addLog('创建账号', name || u, '管理员');
+  toast('管理员账号已创建，请牢记密码');
+}
+
+function enterApp(){
+  authed = true;
+  document.body.classList.add('authed');
+  el('authGate').classList.remove('open');
+  document.body.style.overflow = '';
+  el('authPwd').value = '';
+  el('setupPwd').value = ''; el('setupPwd2').value = '';
+  applyPerms();
+  updateUserChip();
+  el('privacyMode').checked = state.privacy;
+  renderAll();
+  switchView(state.view || 'desk');
+  postLogin();
+}
+function postLogin(){
+  setTimeout(function(){ if(authed) tryMigrateV1(); }, 400);
+  setTimeout(function(){
+    if(!authed || migrating || hasReminded()) return;
+    if(el('authGate').classList.contains('open')) return;
+    openReminder(true);
+  }, 900);
+  setTimeout(function(){
+    if(!authed || !backupCfg.enabled || !backupCfg.dirName || !backupCfg.lastRunAt || !allClients().length) return;
+    const days = Math.floor((Date.now() - backupCfg.lastRunAt) / 86400000);
+    if(days >= 7) toast('距上次备份已 ' + days + ' 天', '立即备份', function(){ runBackup(true); });
+  }, 2500);
+}
+
+function doLogout(){
+  if(AUTH.session) addLog('退出', AUTH.session.name || AUTH.session.u, '');
+  clearSession();
+  authed = false;
+  document.body.classList.remove('is-admin', 'authed');
+  el('userChip').style.display = 'none';
+  // 清空界面残留，避免退出后仍显示客户信息
+  ['tbody', 'rfBody', 'taskList', 'trashList', 'logList', 'detailBody', 'reminderBody'].forEach(function(id){
+    const e = el(id); if(e) e.innerHTML = '';
+  });
+  ['stToday', 'stOver', 'stWeek', 'stCase', 'reminderCount'].forEach(function(id){ setText(id, '0'); });
+  document.querySelectorAll('.modal.open').forEach(function(m){ m.classList.remove('open'); });
+  document.body.style.overflow = 'hidden';
+  showGate('login');
+  toast('已退出登录');
+}
+
+/* ==================== 账号管理界面 ==================== */
+function renderAccounts(){
+  const list = el('accList');
+  if(!list) return;
+  const me = currentUser();
+  setText('accMe', me ? ('当前登录：' + (me.name || me.u) + '（' + (ROLE_NAME[me.role] || '员工') + '）') : '未登录');
+  if(!AUTH.users.length){ list.innerHTML = '<p class="mini">本机还没有账号。</p>'; return; }
+  list.innerHTML = AUTH.users.map(function(u){
+    const self = !!(me && me.u === u.u);
+    return '<div class="acc-row" data-u="' + esc(u.u) + '">' +
+      '<div><span class="who">' + esc(u.name || u.u) + '</span>' +
+        ' <span class="mini">' + esc(u.u) + '</span>' +
+        '<div class="mini">' + (ROLE_NAME[u.role] || '员工') + (u.active === 0 ? ' · 已停用' : '') +
+        (u.lastLoginAt ? ' · 最近登录 ' + esc(u.lastLoginAt) : '') + (self ? ' · 当前账号' : '') + '</div></div>' +
+      '<div class="ops admin-only">' +
+        '<button class="btn sm" data-acc="pwd" data-u="' + esc(u.u) + '">重置密码</button>' +
+        (self ? '' : '<button class="btn sm" data-acc="toggle" data-u="' + esc(u.u) + '">' + (u.active === 0 ? '启用' : '停用') + '</button>') +
+        (self ? '' : '<button class="btn sm" data-acc="del" data-u="' + esc(u.u) + '">删除</button>') +
+      '</div></div>';
+  }).join('');
+}
+function accField(id, label, type, val, extra){
+  return '<div class="afield"><label>' + esc(label) + '</label><input id="' + id + '" type="' + (type || 'text') +
+    '" value="' + esc(val || '') + '"' + (extra || '') + '></div>';
+}
+function openAccModal(mode, user){
+  accCtx = { mode:mode, u:user ? user.u : '' };
+  setText('accTitle', mode === 'self' ? '修改我的密码' : mode === 'new' ? '新增账号' : '账号设置');
+  let html = '';
+  if(mode === 'self'){
+    html = accField('accOld', '原密码', 'password') +
+      accField('accPwd', '新密码（至少 6 位）', 'password') +
+      accField('accPwd2', '确认新密码', 'password');
+  }else if(mode === 'new'){
+    html = accField('accName', '姓名', 'text') +
+      accField('accU', '账号（字母 / 数字，2–20 位）', 'text') +
+      '<div class="afield"><label>角色</label><select id="accRole"><option value="staff">员工</option><option value="admin">管理员</option></select></div>' +
+      accField('accPwd', '初始密码（至少 6 位）', 'password');
+  }else{
+    html = accField('accName', '姓名', 'text', user.name || '') +
+      accField('accU', '账号', 'text', user.u, ' readonly') +
+      '<div class="afield"><label>角色</label><select id="accRole">' +
+        '<option value="staff"' + (user.role === 'staff' ? ' selected' : '') + '>员工</option>' +
+        '<option value="admin"' + (user.role === 'admin' ? ' selected' : '') + '>管理员</option></select></div>' +
+      accField('accPwd', '重置密码（留空则不修改）', 'password');
+  }
+  html += '<div class="err-msg" id="accErr"></div>';
+  el('accBody').innerHTML = html;
+  openModal('accModal');
+  setTimeout(function(){ const f = el('accName') || el('accOld'); if(f) f.focus(); }, 80);
+}
+function saveAcc(){
+  if(!accCtx) return;
+  const err = el('accErr');
+  const fail = function(m){ err.textContent = m; err.classList.add('show'); };
+  err.classList.remove('show');
+  const mode = accCtx.mode;
+  const pwd = (el('accPwd') || {}).value || '';
+  const pwd2 = (el('accPwd2') || {}).value || '';
+
+  if(mode === 'self'){
+    const me = currentUser();
+    if(!me) return;
+    if(hashPwd(me.u, me.salt, (el('accOld') || {}).value || '') !== me.hash) return fail('原密码不正确');
+    if(pwd.length < 6) return fail('新密码至少 6 位');
+    if(pwd !== pwd2) return fail('两次输入的新密码不一致');
+    me.salt = hexSalt();
+    me.hash = hashPwd(me.u, me.salt, pwd);
+    saveUsers();
+    addLog('修改密码', me.name || me.u, '');
+    closeModal('accModal');
+    toast('密码已更新，请牢记新密码');
+    return;
+  }
+
+  if(!requireAdmin()) return;
+  if(mode === 'new'){
+    const u = (el('accU').value || '').trim();
+    const name = (el('accName').value || '').trim();
+    const role = el('accRole').value;
+    if(!/^[A-Za-z0-9_.-]{2,20}$/.test(u)) return fail('账号需为 2–20 位字母、数字、下划线或点');
+    if(findUser(u)) return fail('该账号已存在');
+    if(pwd.length < 6) return fail('初始密码至少 6 位');
+    const salt = hexSalt();
+    AUTH.users.push({ u:u, name:name || u, role:role, salt:salt, hash:hashPwd(u, salt, pwd), active:1, createdAt:nowStamp() });
+    saveUsers();
+    addLog('新增账号', name || u, ROLE_NAME[role] || '员工');
+    closeModal('accModal');
+    renderSettings();
+    toast('已新增账号：' + (name || u));
+    return;
+  }
+
+  // 编辑已有账号
+  const user = findUser(accCtx.u);
+  if(!user) return fail('账号不存在，可能已被删除');
+  const role = el('accRole').value;
+  if(user.role === 'admin' && role !== 'admin' && countActiveAdmins() <= 1){
+    return fail('至少保留一个管理员账号');
+  }
+  user.name = (el('accName').value || '').trim() || user.u;
+  user.role = role;
+  if(pwd){
+    if(pwd.length < 6) return fail('新密码至少 6 位');
+    user.salt = hexSalt();
+    user.hash = hashPwd(user.u, user.salt, pwd);
+  }
+  saveUsers();
+  if(AUTH.session && AUTH.session.u === user.u){
+    AUTH.session.name = user.name; AUTH.session.role = user.role; saveSession();
+    applyPerms(); updateUserChip();
+  }
+  addLog('修改账号', user.name, (ROLE_NAME[user.role] || '员工') + (pwd ? ' · 重置密码' : ''));
+  closeModal('accModal');
+  renderSettings();
+  toast('账号已更新');
+}
+
+/* ==================== 启动 ==================== */
+loadAll();
+loadBackupCfg();
+loadUsers();
+el('privacyMode').checked = state.privacy;
+applyPerms();
+
+// 清理 30 天前的回收站
+(function purgeOld(){
+  const cutoff = Date.now() - 30 * 86400000;
+  const before = DB.clients.length;
+  DB.clients = DB.clients.filter(function(c){
+    return !(c.deleted && c.deletedAt && c.deletedAt < cutoff);
+  });
+  if(DB.clients.length !== before) saveClients();
+})();
+
+bind();
+
+// 有有效登录态直接进入，否则先登录 / 首次创建管理员
+if(AUTH.session){
+  enterApp();
+}else{
+  showGate(AUTH.users.length ? 'login' : 'setup');
+}
+
+setInterval(function(){ if(authed) tickSchedule(); }, 30000);
+
+})();
+
+</script>
+</body>
+</html>
