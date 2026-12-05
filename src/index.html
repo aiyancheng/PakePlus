@@ -657,6 +657,13 @@
         <div style="margin-top:8px;"><button class="btn sm primary" id="btnSaveLens">保存类型</button></div>
       </div>
 
+      <div class="card admin-only">
+        <h3>服务类型</h3>
+        <p class="desc">内置 9 类（配镜、视功能训练、角膜塑形镜等）固定保留，不能在此删除。下面一行一个，维护你自行新增的类型；也可在录入客户时点「＋ 新增类型」即时添加。</p>
+        <textarea id="stSvc" rows="5" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fbfcfc;font-size:12.5px;outline:none;" placeholder="一行一个自定义类型，如 干眼理疗 / 近视防控"></textarea>
+        <div style="margin-top:8px;"><button class="btn sm primary" id="btnSaveSvc">保存服务类型</button></div>
+      </div>
+
       <div class="card">
         <h3>随访规则</h3>
         <p class="desc">配镜客户按取镜时间自动生成 90/180/270/365 四个回访节点；配镜以外的服务类型不再自动推算，跟踪时间由工作人员在客户资料中手动录入。</p>
@@ -826,10 +833,11 @@
 (function(){
 'use strict';
 
-const VERSION = '2.4.3';
+const VERSION = '2.4.4';
 const K = {
   clients:'ayc2_clients',
   lensTypes:'ayc2_lensTypes',
+  svcTypes:'ayc2_svcTypes',
   templates:'ayc2_templates',
   holidays:'ayc2_holidays',
   settings:'ayc2_settings',
@@ -937,7 +945,7 @@ const DEFAULT_LENS_TYPES = ['单光','双光','渐进多焦点','离焦（近视
 const FRAME_KEYS = ['brand','model'];
 
 /* ==================== 状态 ==================== */
-let DB = { clients:[], lensTypes:[], templates:[], holidays:{}, settings:{}, logs:[] };
+let DB = { clients:[], lensTypes:[], svcTypes:[], templates:[], holidays:{}, settings:{}, logs:[] };
 let holidaySet = {};
 const state = {
   view:'desk', q:'', svc:'all', status:'all', sort:'updated',
@@ -1041,6 +1049,7 @@ function writeJSON(key, val, silent){
 }
 function saveClients(){ return writeJSON(K.clients, DB.clients); }
 function saveLensTypes(){ return writeJSON(K.lensTypes, DB.lensTypes); }
+function saveSvcTypes(){ return writeJSON(K.svcTypes, DB.svcTypes); }
 function saveTemplates(){ return writeJSON(K.templates, DB.templates); }
 function saveHolidays(){ writeJSON(K.holidays, DB.holidays); rebuildHolidaySet(); }
 function saveSettings(){ writeJSON(K.settings, DB.settings); }
@@ -1066,6 +1075,14 @@ function loadAll(){
     DB.lensTypes = clone(DEFAULT_LENS_TYPES);
     writeJSON(K.lensTypes, DB.lensTypes);
   }
+
+  // 服务类型：内置 9 类固定保留，自定义类型由用户新增
+  const svcRaw = readJSON(K.svcTypes, []);
+  DB.svcTypes = Array.isArray(svcRaw)
+    ? svcRaw.map(function(x){ return String(x == null ? '' : x).trim().slice(0, 20); })
+        .filter(function(x){ return x && !SVC_MAP[x]; })
+        .filter(function(x, i, arr){ return arr.indexOf(x) === i; })
+    : [];
 
   // 兼容旧数据：非配镜节点补唯一 id（改为手动管理），配镜补回访情况容器
   let changed = false;
@@ -1108,6 +1125,40 @@ function addLensType(name){
     saveLensTypes();
     addLog('新增镜片类型', s, '共 ' + DB.lensTypes.length + ' 种');
   }
+  return s;
+}
+
+/* ==================== 服务类型（内置 9 类 + 自定义） ==================== */
+function svcDef(k){
+  const s = String(k == null ? '' : k).trim();
+  if(!s) return null;
+  if(SVC_MAP[s]) return SVC_MAP[s];
+  return {key:s, short:(s.length > 8 ? s.slice(0,8) + '…' : s), custom:true};
+}
+/* 可在下拉中选到的全部服务类型：内置 → 自定义 → 历史数据里用过的 → 「其他」压末 */
+function svcList(){
+  const out = [], seen = {};
+  const push = function(k){
+    const s = String(k == null ? '' : k).trim();
+    if(!s || seen[s]) return;
+    const d = svcDef(s);
+    if(!d) return;
+    seen[s] = 1; out.push(d);
+  };
+  SERVICES.forEach(function(s){ if(s.key !== '其他') push(s.key); });
+  (DB.svcTypes || []).forEach(push);
+  // 兼容：历史记录里出现过的类型保持可筛选、可回选
+  DB.clients.forEach(function(c){ if(c && c.svc) push(c.svc); });
+  push('其他');
+  return out;
+}
+function addSvcType(name){
+  const s = String(name == null ? '' : name).replace(/\s+/g, ' ').trim().slice(0, 20);
+  if(!s) return false;
+  if(SVC_MAP[s] || (DB.svcTypes || []).indexOf(s) > -1) return s;
+  DB.svcTypes.push(s);
+  saveSvcTypes();
+  addLog('新增服务类型', s, '共 ' + svcList().length + ' 类');
   return s;
 }
 
@@ -1170,7 +1221,7 @@ function allClients(){ return DB.clients.filter(function(c){ return !c.deleted; 
 function findClient(id){ return DB.clients.find(function(c){ return c.id === id; }); }
 function isGlasses(c){ return c && c.svc === '配镜'; }
 function svcShort(k){
-  const s = SVC_MAP[k];
+  const s = svcDef(k);
   return s ? s.short : (k || '其他');
 }
 function dispName(c){
@@ -1645,9 +1696,8 @@ function renderStats(){
   const counts = {};
   allClients().forEach(function(c){ counts[c.svc] = (counts[c.svc]||0)+1; });
   const maxC = Math.max.apply(null, [1].concat(Object.keys(counts).map(function(k){ return counts[k]; })));
-  const rows = SERVICES.map(function(s){
-    const n = counts[s.key] || 0;
-    return {k:s.key, n:n};
+  const rows = Object.keys(counts).map(function(k){
+    return {k:k, n:counts[k] || 0};
   }).filter(function(x){ return x.n > 0; }).sort(function(a,b){ return b.n - a.n; });
   el('svcBars').innerHTML = rows.length ? rows.map(function(x){
     return '<div class="bar-row"><div>' + esc(x.k) + '</div>' +
@@ -1680,6 +1730,7 @@ function renderSettings(){
   el('stAddress').value = DB.settings.address || '';
   el('stStaff').value = DB.settings.staff || '';
   el('stLens').value = lensTypeList().join('\n');
+  if(el('stSvc')) el('stSvc').value = (DB.svcTypes || []).join('\n');
   if(DB.settings.store) setText('storeLine', '单店版 · ' + DB.settings.store + ' · 数据仅存本机');
 
   // 账号
@@ -1843,6 +1894,23 @@ function lensField(val){
       '<button type="button" class="btn sm" data-lens-cancel="1">取消</button>' +
     '</div></div>';
 }
+/* 服务类型：内置 + 自定义，可现场新增并写入类型表 */
+function svcField(val){
+  const cur = val || '配镜';
+  const list = svcList();
+  const has = list.some(function(s){ return s.key === cur; });
+  const opts = list.concat(has ? [] : [svcDef(cur)]).filter(Boolean);
+  return '<div class="field"><label>服务类型' +
+      '<button type="button" class="mini-add" data-svc-add="1">＋ 新增类型</button></label>' +
+      '<select data-k="svc">' + opts.map(function(s){
+        return '<option value="' + esc(s.key) + '"' + (s.key===cur?' selected':'') + '>' + esc(s.key) + '</option>';
+      }).join('') + '</select>' +
+    '<div class="lens-add" id="svcAddRow" hidden>' +
+      '<input type="text" id="svcNewName" maxlength="20" placeholder="输入新的服务类型名称">' +
+      '<button type="button" class="btn sm primary" data-svc-save="1">添加</button>' +
+      '<button type="button" class="btn sm" data-svc-cancel="1">取消</button>' +
+    '</div></div>';
+}
 function frameBrandOptions(){
   const seen = {}, out = [];
   DB.clients.forEach(function(c){
@@ -1885,6 +1953,52 @@ function refreshLensFilter(){
   sel.innerHTML = '<option value="all">全部镜片类型</option>' +
     list.map(function(t){ return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join('');
   if(cur !== 'all' && list.indexOf(cur) === -1){ sel.value = 'all'; state.lens = 'all'; }
+  else sel.value = cur;
+}
+
+/* 表单内即时新增服务类型 */
+function revealSvcAdd(){
+  const row = el('svcAddRow');
+  if(!row) return;
+  row.hidden = false;
+  const inp = el('svcNewName');
+  if(inp){ inp.value = ''; inp.focus(); }
+}
+function commitSvcType(){
+  const inp = el('svcNewName');
+  const name = addSvcType(inp ? inp.value : '');
+  if(!name){
+    toast('请输入服务类型名称');
+    if(inp) inp.focus();
+    return;
+  }
+  const sel = document.querySelector('#formBody [data-k="svc"]');
+  if(sel){
+    let has = false;
+    for(let i = 0; i < sel.options.length; i++){ if(sel.options[i].value === name){ has = true; break; } }
+    if(!has){
+      const o = document.createElement('option');
+      o.value = name; o.textContent = name;
+      sel.appendChild(o);
+    }
+    sel.value = name;
+  }
+  const row = el('svcAddRow');
+  if(row) row.hidden = true;
+  toggleSvcSections(name);
+  refreshSvcFilter();
+  toast('已新增服务类型：' + name);
+}
+/* 档案筛选里的服务类型下拉 */
+function refreshSvcFilter(){
+  const sel = el('fSvc');
+  if(!sel) return;
+  const cur = state.svc || 'all';
+  const list = svcList();
+  sel.innerHTML = '<option value="all">全部类型</option>' +
+    list.map(function(s){ return '<option value="' + esc(s.key) + '">' + esc(s.key) + '</option>'; }).join('');
+  const ok = list.some(function(s){ return s.key === cur; });
+  if(cur !== 'all' && !ok){ sel.value = 'all'; state.svc = 'all'; }
   else sel.value = cur;
 }
 
@@ -1963,10 +2077,9 @@ function openForm(c, defaultSvc){
   const cs = (c && c.cs) ? c.cs : {};
   setText('formTitle', c ? ('编辑客户 · ' + (c['姓名']||'')) : '新建客户');
 
-  const svcOpts = SERVICES.map(function(s){ return s.key; });
   let html = '';
   html += '<section class="fsection"><div class="fsection-head"><span class="bar"></span><h3>客户与分诊</h3></div><div class="fgrid">' +
-    fSel('svc','服务类型', svc, svcOpts) +
+    svcField(svc) +
     fText('姓名','姓名', c&&c['姓名'], {req:true, ph:'客户姓名'}) +
     fSel('sex','性别', (c&&c.sex)||'男', GENDERS) +
     fText('年龄','年龄', c&&c['年龄'], {t:'number', ph:'岁'}) +
@@ -2703,6 +2816,7 @@ function backupPayload(){
     counts:{ clients: DB.clients.length, active: allClients().length, templates: DB.templates.length },
     clients: DB.clients,
     lensTypes: DB.lensTypes,
+    svcTypes: DB.svcTypes,
     templates: DB.templates,
     holidays: DB.holidays,
     settings: DB.settings
@@ -2836,6 +2950,7 @@ function normDateVal(v){
   return null;
 }
 /* 单条记录的清洗与补全，返回 {rec, repairs} */
+let pendingSvc = [];   // 导入时文件里出现的自定义服务类型，导入后并入本机类型表
 function normalizeImported(c){
   const x = { cs:{}, fu:[], ret:{} };
   let repairs = 0;
@@ -2847,9 +2962,12 @@ function normalizeImported(c){
     }
     x[k] = v;
   });
-  if(!SVC_MAP[c.svc]){ repairs++; }
+  // 服务类型：内置 9 类直接认可；其余非空名称视为自定义类型保留，并记下待并入类型表
+  const rawSvc = String(c.svc == null ? '' : c.svc).replace(/\s+/g, ' ').trim().slice(0, 20);
+  if(!rawSvc) repairs++;
+  if(rawSvc && !SVC_MAP[rawSvc] && pendingSvc.indexOf(rawSvc) === -1) pendingSvc.push(rawSvc);
   x.id = (typeof c.id === 'string' && c.id) ? c.id : uid();
-  x.svc = SVC_MAP[c.svc] ? c.svc : (x['取镜时间'] ? '配镜' : '其他');
+  x.svc = rawSvc || (x['取镜时间'] ? '配镜' : '其他');
   x.sex = (c.sex === '女') ? '女' : '男';
   x.owner = c.owner ? String(c.owner).trim() : (x['首诊验配师'] || '');
   x.helper = c.helper ? String(c.helper).trim() : '';
@@ -2942,6 +3060,13 @@ function analyzeBackup(text, name){
       out.lensTypes = raw.lensTypes.filter(function(x){ return typeof x === 'string' && x.trim(); })
         .map(function(x){ return x.trim().slice(0, 40); }).slice(0, 200);
     }
+    if(Array.isArray(raw.svcTypes) && raw.svcTypes.length){
+      const seenSvc = {};
+      out.svcTypes = raw.svcTypes.filter(function(x){ return typeof x === 'string' && x.trim(); })
+        .map(function(x){ return x.replace(/\s+/g, ' ').trim().slice(0, 20); })
+        .filter(function(x){ return x && !SVC_MAP[x] && !seenSvc[x] && (seenSvc[x] = 1); })
+        .slice(0, 100);
+    }
 
     if(raw.app && String(raw.app).indexOf('爱眼城') === -1){
       out.warnings.push('文件标记为「' + String(raw.app).slice(0, 24) + '」，不是本应用生成，已按通用结构尝试解析。');
@@ -2967,6 +3092,7 @@ function analyzeBackup(text, name){
 
   if(!clients.length) return { fatal:'备份文件里没有任何客户记录，无需导入。' };
 
+  pendingSvc = [];
   const seen = {};
   clients.forEach(function(c, idx){
     const no = idx + 1;
@@ -2985,6 +3111,13 @@ function analyzeBackup(text, name){
     if(seen[dk]) out.fileDup++;
     seen[dk] = 1;
     out.records.push(n.rec);
+  });
+
+  // 记录里用到的自定义服务类型一并并入待补充列表
+  pendingSvc.forEach(function(s){
+    if(SVC_MAP[s]) return;
+    if(!out.svcTypes) out.svcTypes = [];
+    if(out.svcTypes.indexOf(s) === -1) out.svcTypes.push(s);
   });
 
   if(!out.records.length){
@@ -3075,6 +3208,7 @@ function renderImportPreview(res){
       (res.dupSamples.length ? '<div class="mini" style="font-weight:400;color:var(--ink-3);">' +
         esc(res.dupSamples.join('、')) + (res.dupCount > res.dupSamples.length ? ' 等' : '') + '</div>' : '')) +
     (res.lensTypes && res.lensTypes.length ? impRow('镜片类型', res.lensTypes.length + ' 种（本机没有的会补充）') : '') +
+    (res.svcTypes && res.svcTypes.length ? impRow('服务类型', res.svcTypes.length + ' 种（本机没有的会补充）') : '') +
     (res.invalidCount ? impRow('无法识别 / 将跳过', res.invalidCount + ' 条', 'red') : '') +
     (res.repairs ? impRow('自动修复字段', res.repairs + ' 处（不规范日期或类型已置空/取默认值）') : '') +
     impRow('完整性校验', res.checksum === 'ok' ? '通过' : res.checksum === 'bad' ? '不一致' : '文件未提供',
@@ -3119,7 +3253,7 @@ function executeImport(){
   const strategy = sel ? sel.value : 'skip';
   const restoreCfg = !!(el('impRestoreCfg') && el('impRestoreCfg').checked);
 
-  const snap = { clients: clone(DB.clients), lensTypes: clone(DB.lensTypes), at: Date.now() };
+  const snap = { clients: clone(DB.clients), lensTypes: clone(DB.lensTypes), svcTypes: clone(DB.svcTypes), at: Date.now() };
   if(restoreCfg){
     snap.templates = clone(DB.templates);
     snap.holidays = clone(DB.holidays);
@@ -3167,6 +3301,18 @@ function executeImport(){
     if(ltAdded) saveLensTypes();
   }
 
+  // 服务类型：把文件里有、本机没有的自定义类型补进来，内置类型与已有类型不动
+  let svAdded = 0;
+  if(res.svcTypes && res.svcTypes.length){
+    const have = {};
+    DB.svcTypes.forEach(function(t){ have[t] = 1; });
+    res.svcTypes.forEach(function(t){
+      if(SVC_MAP[t] || have[t]) return;
+      DB.svcTypes.push(t); have[t] = 1; svAdded++;
+    });
+    if(svAdded) saveSvcTypes();
+  }
+
   if(restoreCfg){
     if(Array.isArray(res.templates) && res.templates.length){
       DB.templates = clone(res.templates); saveTemplates();
@@ -3192,12 +3338,14 @@ function executeImport(){
     invalid:res.invalidCount, by:(AUTH.session && AUTH.session.name) || ''
   };
   saveSettings();
-  addLog('导入', res.file, '新增 ' + added + ' / 更新 ' + updated + ' / 跳过 ' + skipped + (ltAdded ? ' / 新增镜片类型 ' + ltAdded : ''));
+  addLog('导入', res.file, '新增 ' + added + ' / 更新 ' + updated + ' / 跳过 ' + skipped +
+    (ltAdded ? ' / 新增镜片类型 ' + ltAdded : '') + (svAdded ? ' / 新增服务类型 ' + svAdded : ''));
   renderAll();
   renderSettings();
   refreshLensFilter();
+  refreshSvcFilter();
   renderImportResult({ file:res.file, added:added, updated:updated, skipped:skipped,
-    lensTypes:ltAdded, invalid:res.invalidCount, strategy:strategy });
+    lensTypes:ltAdded, svcTypes:svAdded, invalid:res.invalidCount, strategy:strategy });
 }
 
 function renderImportResult(r){
@@ -3210,6 +3358,7 @@ function renderImportResult(r){
     impRow('更新客户', r.updated + ' 条') +
     impRow('跳过重复', r.skipped + ' 条') +
     (r.lensTypes ? impRow('补充镜片类型', r.lensTypes + ' 种', 'green') : '') +
+    (r.svcTypes ? impRow('补充服务类型', r.svcTypes + ' 种', 'green') : '') +
     (r.invalid ? impRow('未识别 / 已跳过', r.invalid + ' 条', 'red') : '') +
     impRow('当前在册客户', allClients().length + ' 位（含回收站共 ' + DB.clients.length + ' 条）') +
     '</tbody></table>';
@@ -3233,6 +3382,7 @@ function undoImport(){
   const snap = importUndo;
   DB.clients = snap.clients;
   if(snap.lensTypes){ DB.lensTypes = snap.lensTypes; saveLensTypes(); }
+  if(snap.svcTypes){ DB.svcTypes = snap.svcTypes; saveSvcTypes(); }
   if(snap.templates){ DB.templates = snap.templates; saveTemplates(); }
   if(snap.holidays){ DB.holidays = snap.holidays; saveHolidays(); }
   if(snap.settings){ DB.settings = snap.settings; saveSettings(); }
@@ -3242,6 +3392,8 @@ function undoImport(){
   addLog('撤销导入', '恢复导入前数据', '当前 ' + allClients().length + ' 位客户');
   renderAll();
   renderSettings();
+  refreshLensFilter();
+  refreshSvcFilter();
   closeModal('importModal');
   toast('已撤销本次导入，数据恢复到导入前');
 }
@@ -3315,8 +3467,7 @@ function bind(){
     const v = q.value;
     qTimer = setTimeout(function(){ state.q = v; renderClients(); }, 130);
   });
-  el('fSvc').innerHTML = '<option value="all">全部类型</option>' +
-    SERVICES.map(function(s){ return '<option value="' + esc(s.key) + '">' + esc(s.key) + '</option>'; }).join('');
+  refreshSvcFilter();
   el('fStatus').innerHTML = '<option value="all">全部状态</option>' +
     ['随访中','已完成'].concat(STATUSES).map(function(s){ return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('');
   refreshLensFilter();
@@ -3369,6 +3520,11 @@ function bind(){
     if(e.target.closest('[data-lens-cancel]')){
       const row = el('lensAddRow'); if(row) row.hidden = true; return;
     }
+    if(e.target.closest('[data-svc-add]')){ revealSvcAdd(); return; }
+    if(e.target.closest('[data-svc-save]')){ commitSvcType(); return; }
+    if(e.target.closest('[data-svc-cancel]')){
+      const row = el('svcAddRow'); if(row) row.hidden = true; return;
+    }
     if(e.target.closest('#btnAddTrack')){ addTrackRow(); return; }
     const del = e.target.closest('[data-tk-del]');
     if(del && !del.disabled){
@@ -3377,10 +3533,11 @@ function bind(){
       refreshTrackWarn();
     }
   });
-  // 新增镜片类型：回车即提交
+  // 新增镜片 / 服务类型：回车即提交
   el('formBody').addEventListener('keydown', function(e){
     if(e.key !== 'Enter') return;
     if(e.target && e.target.id === 'lensNewName'){ e.preventDefault(); commitLensType(); }
+    if(e.target && e.target.id === 'svcNewName'){ e.preventDefault(); commitSvcType(); }
   });
   // 跟踪日期输入即时反馈红字提醒
   el('formBody').addEventListener('input', function(e){
@@ -3509,6 +3666,23 @@ function bind(){
     refreshLensFilter();
     renderSettings();
     toast('镜片类型已保存（' + list.length + ' 种）');
+  });
+
+  // 服务类型维护（只维护自定义部分，内置 9 类固定保留）
+  el('btnSaveSvc').addEventListener('click', function(){
+    if(!requireAdmin()) return;
+    const seen = {}, list = [];
+    (el('stSvc').value || '').split(/\r?\n/).forEach(function(x){
+      const s = String(x).replace(/\s+/g, ' ').trim().slice(0, 20);
+      if(!s || SVC_MAP[s] || seen[s]) return;
+      seen[s] = 1; list.push(s);
+    });
+    DB.svcTypes = list;
+    saveSvcTypes();
+    addLog('维护服务类型', list.length + ' 个自定义', list.slice(0, 6).join('、'));
+    refreshSvcFilter();
+    renderSettings();
+    toast('服务类型已保存（自定义 ' + list.length + ' 个）');
   });
 
   // 随访规则（只读展示，配镜固定自动，其余手动录入）
