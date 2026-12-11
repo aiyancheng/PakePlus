@@ -6,16 +6,22 @@
 <title>爱眼城眼科门诊 · 客户跟踪管理（单店版）</title>
 <style>
   :root{
-    --brand:#0f766e;
-    --brand-dark:#0b5b55;
-    --brand-soft:#e6f4f2;
-    --ink:#182327;
-    --ink-2:#46585f;
-    --ink-3:#7b8b91;
-    --line:#e2e9ec;
-    --line-2:#eef3f5;
-    --bg:#f3f6f7;
+    /* 品牌 */
+    --brand:#0d7a6f;
+    --brand-2:#13a595;
+    --brand-dark:#0a5f57;
+    --brand-soft:#e7f5f2;
+    --brand-tint:#f3fbf9;
+    /* 文字 */
+    --ink:#111f22;
+    --ink-2:#41565c;
+    --ink-3:#7d8f95;
+    /* 线条与底色 */
+    --line:#e3eaec;
+    --line-2:#eef3f4;
+    --bg:#f2f6f6;
     --card:#fff;
+    /* 语义色 */
     --red:#b42318;
     --red-bg:#fef3f2;
     --red-line:#f3d6d2;
@@ -24,91 +30,135 @@
     --amber-line:#f6e0c3;
     --blue:#1d4ed8;
     --blue-bg:#eef3ff;
-    --green:#0f766e;
-    --green-bg:#e6f4f2;
+    --green:#0d7a6f;
+    --green-bg:#e7f5f2;
     --purple:#6d28d9;
     --purple-bg:#f2ecfe;
-    --shadow:0 1px 2px rgba(20,35,40,.04),0 8px 24px rgba(20,35,40,.05);
+    /* 层级与阴影 */
+    --shadow-xs:0 1px 2px rgba(16,32,36,.06);
+    --shadow-sm:0 1px 3px rgba(16,32,36,.05),0 8px 20px -12px rgba(16,32,36,.2);
+    --shadow-md:0 16px 40px -18px rgba(16,32,36,.26);
+    --shadow-lg:0 36px 80px -28px rgba(8,28,32,.42);
+    --shadow:var(--shadow-sm);
+    --radius:14px;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;
+    background:
+      radial-gradient(1100px 460px at 8% -12%,#e8f6f3 0%,rgba(232,246,243,0) 60%),
+      radial-gradient(900px 420px at 100% 0%,#eef4fb 0%,rgba(238,244,251,0) 55%),
+      var(--bg);
+    color:var(--ink);font-size:14px;line-height:1.6;
     -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
   }
+  ::selection{background:rgba(13,122,111,.16);}
+  :focus-visible{outline:2px solid rgba(13,122,111,.45);outline-offset:2px;}
+  /* 细滚动条，避免表格横向滚动时出现粗条 */
+  *{scrollbar-width:thin;scrollbar-color:#cfdadc transparent;}
+  *::-webkit-scrollbar{width:9px;height:9px;}
+  *::-webkit-scrollbar-thumb{background:#d3dde0;border-radius:99px;border:2px solid transparent;background-clip:content-box;}
+  *::-webkit-scrollbar-thumb:hover{background:#bcc8cc;background-clip:content-box;}
+  *::-webkit-scrollbar-track{background:transparent;}
   button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
   h1,h2,h3,h4,p{margin:0;}
   a{color:var(--brand);}
 
   /* ---------- 顶栏 ---------- */
-  .topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);}
-  .topbar .inner{max-width:1400px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:13px;flex-wrap:wrap;}
-  .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#0f766e,#12a39a);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.5px;flex:none;}
-  .brand h1{font-size:15.5px;font-weight:650;letter-spacing:.2px;}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);box-shadow:0 8px 26px -24px rgba(16,32,36,.7);}
+  .topbar .inner{max-width:1440px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#15ab9a,#0a5f57);color:#fff;
+    display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.5px;flex:none;
+    box-shadow:0 8px 18px -10px rgba(10,95,87,.9);}
+  .brand h1{font-size:16px;font-weight:650;letter-spacing:.2px;}
   .brand p{font-size:11.5px;color:var(--ink-3);margin-top:1px;}
-  .top-actions{margin-left:auto;display:flex;gap:7px;align-items:center;flex-wrap:wrap;}
+  .top-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
 
-  .btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:7px 13px;border-radius:9px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap;text-decoration:none;}
-  .btn:hover{background:#f2f6f7;border-color:#cfd9dd;color:var(--ink);}
-  .btn:active{transform:translateY(1px);}
-  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
-  .btn.primary:hover{background:var(--brand-dark);border-color:var(--brand-dark);}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:7px 13px;border-radius:9px;font-size:13px;
+    cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.16s ease;white-space:nowrap;text-decoration:none;
+    box-shadow:var(--shadow-xs);}
+  .btn:hover{background:#f6faf9;border-color:#cfdadd;color:var(--ink);transform:translateY(-1px);box-shadow:var(--shadow-sm);}
+  .btn:active{transform:translateY(0);box-shadow:none;}
+  .btn.primary{background:linear-gradient(180deg,#118b7e,#0d7a6f);border-color:#0d7a6f;color:#fff;font-weight:600;
+    box-shadow:0 1px 2px rgba(10,95,87,.3),0 10px 20px -14px rgba(10,95,87,.9);}
+  .btn.primary:hover{background:linear-gradient(180deg,#0f8175,#0a6a60);border-color:#0a6a60;color:#fff;}
   .btn.danger{color:var(--red);border-color:var(--red-line);}
   .btn.danger:hover{background:var(--red-bg);}
   .btn.sm{padding:5px 10px;font-size:12px;border-radius:8px;}
-  .btn.link{border:none;background:transparent;color:var(--brand);padding:4px 7px;}
-  .btn.link:hover{background:var(--brand-soft);}
+  .btn.link{border:none;background:transparent;color:var(--brand);padding:4px 7px;box-shadow:none;}
+  .btn.link:hover{background:var(--brand-soft);transform:none;box-shadow:none;}
   .btn.link.red{color:var(--red);}
   .btn.link.red:hover{background:var(--red-bg);}
-  .btn[disabled]{opacity:.45;cursor:not-allowed;}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;}
 
   .switch{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);cursor:pointer;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;user-select:none;}
   .switch input{accent-color:var(--brand);margin:0;cursor:pointer;}
 
   /* ---------- 布局 ---------- */
-  .container{max-width:1400px;margin:0 auto;padding:16px 18px 48px;}
-  .tabbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
-  .tabs{display:flex;gap:3px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:3px;width:fit-content;max-width:100%;overflow:auto;}
-  .tab{border:none;background:transparent;padding:7px 15px;border-radius:8px;font-size:13px;color:var(--ink-2);cursor:pointer;white-space:nowrap;font-weight:500;transition:.15s;}
-  .tab:hover{background:#f2f6f7;}
-  .tab.active{background:var(--brand);color:#fff;font-weight:600;}
-  .reminder-btn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--amber-line);background:var(--amber-bg);color:var(--amber);padding:7px 13px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;}
-  .reminder-btn:hover{filter:brightness(.98);}
+  .container{max-width:1440px;margin:0 auto;padding:18px 20px 56px;}
+  .tabbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+  .tabs{display:flex;gap:3px;background:#e6eded;border:1px solid #e0e8e8;border-radius:12px;padding:4px;width:fit-content;max-width:100%;overflow:auto;box-shadow:inset 0 1px 2px rgba(16,32,36,.04);}
+  .tab{border:none;background:transparent;padding:7px 16px;border-radius:9px;font-size:13px;color:var(--ink-2);cursor:pointer;white-space:nowrap;font-weight:500;transition:.16s ease;}
+  .tab:hover{color:var(--ink);background:rgba(255,255,255,.6);}
+  .tab.active{background:#fff;color:var(--brand-dark);font-weight:650;box-shadow:var(--shadow-sm);}
+  .reminder-btn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--amber-line);background:var(--amber-bg);color:var(--amber);padding:7px 13px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:.16s;}
+  .reminder-btn:hover{filter:brightness(.98);transform:translateY(-1px);box-shadow:var(--shadow-sm);}
   .reminder-btn b{background:#c2410c;color:#fff;border-radius:99px;padding:1px 8px;font-size:11.5px;font-variant-numeric:tabular-nums;}
   .reminder-btn.zero{border-color:var(--line);background:#fff;color:var(--ink-3);font-weight:500;}
-  .reminder-btn.zero b{background:#dfe6e9;color:#6b7a80;}
+  .reminder-btn.zero b{background:#e2e9eb;color:#6b7a80;}
   .view[hidden]{display:none !important;}
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:13px;}
-  .stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 15px;}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;}
+  .stat{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;
+    box-shadow:var(--shadow-sm);transition:.2s ease;overflow:hidden;}
+  .stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+  .stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand);opacity:.85;}
   .stat .lb{font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:5px;}
-  .stat .vl{font-size:22px;font-weight:660;letter-spacing:.3px;font-variant-numeric:tabular-nums;margin-top:1px;}
-  .stat .vl small{font-size:11.5px;font-weight:500;color:var(--ink-3);margin-left:3px;}
+  .stat .vl{font-size:26px;font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums;margin-top:2px;line-height:1.2;}
+  .stat .vl small{font-size:11.5px;font-weight:500;color:var(--ink-3);margin-left:3px;letter-spacing:0;}
+  .stat .sub{font-size:11.5px;color:var(--ink-3);margin-top:2px;}
+  .stat .ico{position:absolute;right:13px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--brand-soft);color:var(--brand);}
   .stat.alert{border-color:var(--red-line);background:linear-gradient(180deg,#fffafa,#fff);}
+  .stat.alert:before{background:var(--red);}
   .stat.alert .vl{color:var(--red);}
+  .stat.alert .ico{background:var(--red-bg);color:var(--red);}
+  .stat.warn{border-color:var(--amber-line);background:linear-gradient(180deg,#fffcf6,#fff);}
+  .stat.warn:before{background:#c2410c;}
+  .stat.warn .ico{background:var(--amber-bg);color:var(--amber);}
 
-  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;}
-  .panel-head{display:flex;align-items:center;gap:9px;padding:12px 15px;border-bottom:1px solid var(--line-2);flex-wrap:wrap;}
-  .panel-head h2{font-size:13.5px;font-weight:650;}
-  .panel-head .bar{width:3px;height:13px;border-radius:2px;background:var(--brand);}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;}
+  .panel-head{display:flex;align-items:center;gap:9px;padding:13px 16px;border-bottom:1px solid var(--line-2);
+    background:linear-gradient(180deg,#fcfefe,#fff);flex-wrap:wrap;}
+  .panel-head h2{font-size:13.5px;font-weight:650;letter-spacing:.2px;}
+  .panel-head .bar{width:3px;height:14px;border-radius:2px;background:linear-gradient(180deg,#15ab9a,#0a5f57);}
   .panel-head .right{margin-left:auto;display:flex;gap:7px;align-items:center;flex-wrap:wrap;}
 
-  .toolbar{padding:11px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line-2);}
-  .search{position:relative;flex:1 1 250px;min-width:180px;}
-  .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.4;}
-  .search input{width:100%;padding:8px 11px 8px 32px;border:1px solid var(--line);border-radius:9px;background:#f8fafb;font-size:13px;outline:none;transition:.15s;}
+  .toolbar{padding:12px 15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line-2);background:#fcfdfd;}
+  .search{position:relative;flex:1 1 260px;min-width:180px;}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.42;}
+  .search input{width:100%;padding:9px 12px 9px 33px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px;outline:none;transition:.16s;}
   .search input:focus{background:#fff;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft);}
-  select{padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:#f8fafb;font-size:12.5px;outline:none;cursor:pointer;max-width:170px;}
-  select:focus{border-color:var(--brand);background:#fff;}
+  select{padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:12.5px;outline:none;cursor:pointer;max-width:170px;transition:.16s;}
+  select:hover{border-color:#cfdadd;}
+  select:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft);}
 
   /* ---------- 表格 ---------- */
-  .table-wrap{overflow-x:auto;}
-  table{width:100%;border-collapse:collapse;}
-  thead th{background:#f7fafb;font-size:11.5px;color:var(--ink-3);font-weight:600;text-align:left;padding:9px 13px;border-bottom:1px solid var(--line);white-space:nowrap;}
-  tbody td{padding:10px 13px;border-bottom:1px solid var(--line-2);vertical-align:middle;}
+  .table-wrap{overflow:auto;max-height:calc(100vh - 250px);}
+  table{width:100%;border-collapse:separate;border-spacing:0;}
+  /* 窄屏不挤压列宽，改为横向滚动，避免电话、镜片信息被拆成多行 */
+  .table-wrap table{min-width:860px;}
+  thead th{position:sticky;top:0;z-index:2;background:#f7fafb;font-size:11.5px;color:var(--ink-3);font-weight:600;
+    text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;}
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line-2);vertical-align:middle;}
   tbody tr:last-child td{border-bottom:none;}
-  tbody tr:hover{background:#f9fcfc;}
+  tbody tr{transition:background .12s;cursor:pointer;}
+  tbody tr:nth-child(even){background:#fcfdfd;}
+  tbody tr:hover{background:var(--brand-tint);}
   .nm{font-weight:600;font-size:13.5px;line-height:1.35;}
   .sub{font-size:11.5px;color:var(--ink-3);line-height:1.45;}
   .mono{font-variant-numeric:tabular-nums;letter-spacing:.2px;}
@@ -117,11 +167,14 @@
   .ops{display:flex;gap:1px;justify-content:flex-end;white-space:nowrap;}
 
   .cell-user{display:flex;align-items:center;gap:9px;min-width:140px;}
-  .avatar{width:30px;height:30px;border-radius:9px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:650;font-size:12.5px;flex:none;}
-  .avatar.gray{background:#eef2f4;color:#8b9aa0;}
+  .avatar{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,#e9f7f4,#dcefec);color:var(--brand-dark);
+    display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;border:1px solid rgba(13,122,111,.08);}
+  .avatar.gray{background:#eef2f4;color:#8b9aa0;border-color:transparent;}
+  .copy-tel{font-variant-numeric:tabular-nums;letter-spacing:.2px;cursor:copy;}
+  .copy-tel:hover{color:var(--brand);text-decoration:underline;}
 
   /* ---------- 标签 ---------- */
-  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;font-weight:500;white-space:nowrap;line-height:1.75;border:1px solid transparent;}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;font-weight:500;white-space:nowrap;line-height:1.65;border:1px solid transparent;letter-spacing:.1px;}
   .tag.g{background:var(--green-bg);color:var(--green);}
   .tag.a{background:var(--amber-bg);color:var(--amber);}
   .tag.r{background:var(--red-bg);color:var(--red);}
@@ -134,6 +187,7 @@
   .pill{width:18px;height:17px;border-radius:5px;background:#eef2f4;color:#9aa8ae;font-size:10px;display:grid;place-items:center;font-weight:700;}
   .pill.on{background:var(--brand);color:#fff;}
   .pill.part{background:var(--amber-bg);color:var(--amber);}
+  .pill.re{background:var(--purple-bg);color:var(--purple);}
 
   /* ---------- 空状态 ---------- */
   .empty{padding:54px 20px;text-align:center;color:var(--ink-3);}
@@ -150,7 +204,7 @@
   /* 八列：客户 / 年龄 / 电话 / 回访形式 / 镜片明细 / 任务 / 应付日期 / 操作 */
   .task-cols,.task{
     display:grid;
-    grid-template-columns:106px 46px 104px 82px minmax(148px,1.25fr) minmax(136px,1fr) 94px 56px;
+    grid-template-columns:106px 46px 104px 82px minmax(148px,1.25fr) minmax(136px,1fr) 94px 76px;
     gap:11px;align-items:center;
   }
   .task-cols{padding:6px 15px;background:#fbfcfc;border-top:1px solid var(--line-2);
@@ -167,7 +221,7 @@
   .task .age.none{color:#b3bfc4;}
   .task .what{min-width:0;color:var(--ink-2);}
   .task .what .t1{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
-  .task .when{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;line-height:1.45;}
+  .task .when{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;line-height:1.45;white-space:nowrap;}
   .task .go{justify-self:end;}
   .task .tel{font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums;
     letter-spacing:.2px;white-space:nowrap;cursor:copy;user-select:text;min-width:0;
@@ -210,20 +264,31 @@
   .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px var(--brand-soft);}
   .field input::placeholder,.field textarea::placeholder{color:#b3bfc4;}
   .field .tip{font-size:11px;color:var(--ink-3);}
+  /* 回访闭环用的勾选框：已回访 / 已到院复查 */
+  .chk{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2);cursor:pointer;
+    border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fbfdfd;align-self:flex-start;
+    transition:.15s;user-select:none;}
+  .chk:hover{border-color:#cfdadd;background:#f6faf9;}
+  .chk input{width:16px;height:16px;accent-color:var(--brand);cursor:pointer;margin:0;}
+  .chk.on{background:var(--brand-tint);border-color:#bde3dc;color:var(--brand-dark);font-weight:600;}
+  .chk.purple.on{background:var(--purple-bg);border-color:#ddd0f7;color:var(--purple);}
   .err-msg{color:var(--red);font-size:12.5px;padding:7px 0;display:none;}
   .err-msg.show{display:block;}
 
   /* ---------- 弹层 ---------- */
-  .modal{position:fixed;inset:0;background:rgba(16,26,29,.46);display:none;z-index:60;padding:18px;overflow:auto;}
+  .modal{position:fixed;inset:0;background:rgba(12,24,27,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    display:none;z-index:60;padding:18px;overflow:auto;}
   .modal.open{display:flex;align-items:flex-start;justify-content:center;}
-  .modal-panel{background:#fff;border-radius:16px;width:100%;max-width:900px;margin:auto;box-shadow:0 24px 60px rgba(15,23,26,.24);overflow:hidden;animation:pop .17s ease;}
-  @keyframes pop{from{opacity:0;transform:translateY(7px) scale(.995);}to{opacity:1;transform:none;}}
-  .modal-head{display:flex;align-items:center;gap:9px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2;}
-  .modal-head h2{font-size:15px;font-weight:650;}
-  .modal-head .x{margin-left:auto;border:none;background:#f4f7f8;color:var(--ink-3);width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:15px;line-height:1;}
-  .modal-head .x:hover{background:#e9eef0;color:var(--ink);}
-  .modal-body{padding:16px 18px;max-height:calc(100vh - 180px);overflow:auto;}
-  .modal-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line);background:#fbfcfc;position:sticky;bottom:0;flex-wrap:wrap;}
+  .modal-panel{background:#fff;border-radius:18px;width:100%;max-width:920px;margin:auto;box-shadow:var(--shadow-lg);overflow:hidden;
+    animation:pop .22s cubic-bezier(.16,1,.3,1);}
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.99);}to{opacity:1;transform:none;}}
+  .modal-head{display:flex;align-items:center;gap:9px;padding:15px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;
+    background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:2;}
+  .modal-head h2{font-size:15px;font-weight:650;letter-spacing:.1px;}
+  .modal-head .x{margin-left:auto;border:none;background:#f4f7f8;color:var(--ink-3);width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:15px;line-height:1;transition:.15s;}
+  .modal-head .x:hover{background:#e9eef0;color:var(--ink);transform:rotate(90deg);}
+  .modal-body{padding:18px 20px;max-height:calc(100vh - 190px);overflow:auto;}
+  .modal-foot{display:flex;gap:8px;justify-content:flex-end;padding:13px 20px;border-top:1px solid var(--line);background:#fcfdfd;position:sticky;bottom:0;flex-wrap:wrap;}
 
   /* ---------- 详情 ---------- */
   .dhead{display:flex;align-items:flex-start;gap:13px;padding-bottom:14px;}
@@ -243,10 +308,13 @@
 
   .fu-row{display:grid;grid-template-columns:34px 1fr 1fr 90px auto;gap:9px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:12.5px;}
   .fu-row:first-child{border-top:none;}
+  .fu-head{display:grid;grid-template-columns:34px 1fr 1fr 90px auto;gap:9px;
+    font-size:11px;color:var(--ink-3);padding:2px 0 7px;border-bottom:1px solid var(--line);}
   .fu-no{width:26px;height:26px;border-radius:8px;background:#eef2f4;color:var(--ink-3);display:grid;place-items:center;font-weight:700;font-size:11.5px;}
   .fu-no.done{background:var(--brand);color:#fff;}
   .fu-no.due{background:var(--amber-bg);color:var(--amber);}
   .fu-no.over{background:var(--red-bg);color:var(--red);}
+  .fu-no.re{background:var(--purple-bg);color:var(--purple);}
 
   /* 时间轴 */
   .tl{position:relative;padding-left:18px;}
@@ -326,17 +394,67 @@
 
   #printSheet{display:none;}
 
+  /* ============ 新增组件：分段筛选 / 分页 / 星标 / 迷你指标 / 趋势图 ============ */
+  .segmented{display:inline-flex;background:#eef3f4;border-radius:10px;padding:3px;gap:2px;}
+  .segmented button{border:none;background:transparent;padding:5px 11px;border-radius:8px;font-size:12.5px;color:var(--ink-2);cursor:pointer;font-weight:500;white-space:nowrap;transition:.15s;}
+  .segmented button:hover{color:var(--ink);}
+  .segmented button.on{background:#fff;color:var(--brand-dark);font-weight:650;box-shadow:var(--shadow-xs);}
+
+  .pager{display:flex;align-items:center;gap:6px;padding:11px 15px;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--ink-3);flex-wrap:wrap;background:#fcfdfd;}
+  .pager .pages{display:flex;gap:4px;margin-left:auto;align-items:center;}
+  .pager button{min-width:30px;height:28px;padding:0 8px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:12.5px;color:var(--ink-2);cursor:pointer;transition:.15s;}
+  .pager button:hover:not([disabled]){border-color:#cfdadd;background:#f6faf9;}
+  .pager button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+  .pager button[disabled]{opacity:.4;cursor:not-allowed;}
+
+  .star-btn{border:none;background:transparent;color:#c6d2d5;cursor:pointer;padding:2px;line-height:1;font-size:14px;transition:.15s;border-radius:6px;}
+  .star-btn:hover{color:#e8a33d;transform:scale(1.12);}
+  .star-btn.on{color:#e8a33d;}
+
+  .mini-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;}
+  .mini-kpi{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 14px;box-shadow:var(--shadow-xs);}
+  .mini-kpi .mi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);flex:none;}
+  .mini-kpi .ms{font-size:10.5px;color:var(--ink-3);line-height:1.35;margin-top:1px;}
+  .mini-kpi .mv{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:-.2px;}
+  /* 工作台 5 张指标卡：今日 / 逾期 / 待复查 / 7 天 / 在跟 */
+  .stats.five{grid-template-columns:repeat(5,1fr);}
+  .mini-kpi .ml{font-size:11.5px;color:var(--ink-3);}
+
+  .mchart{display:flex;align-items:flex-end;gap:9px;height:168px;padding:8px 2px 0;}
+  .mbar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0;}
+  .mbar .col{width:100%;max-width:34px;min-height:4px;border-radius:7px 7px 4px 4px;
+    background:linear-gradient(180deg,#19b3a1,#0b6a61);transition:height .45s ease;}
+  .mbar .col:hover{filter:brightness(1.08);}
+  .mbar .cv{font-size:11.5px;color:var(--ink-2);font-weight:600;font-variant-numeric:tabular-nums;}
+  .mbar .cl{font-size:10.5px;color:var(--ink-3);white-space:nowrap;}
+
+  .kpi-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-xs);}
+  .kpi-panel .kt{font-size:12px;color:var(--ink-3);}
+  .kpi-panel .kn{font-size:24px;font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums;line-height:1.25;}
+  .kpi-panel .ks{font-size:11.5px;color:var(--ink-3);margin-top:2px;}
+
+  .kbd{display:inline-block;font-size:10.5px;padding:1px 5px;border-radius:5px;border:1px solid var(--line);
+    background:#f7fafb;color:var(--ink-3);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.5;}
+  .hint-chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-3);}
+  .star-line{display:inline-flex;align-items:center;gap:2px;}
+  .form-dirty .modal-head h2:after{content:" · 未保存";color:var(--amber);font-size:11.5px;font-weight:500;}
+
   @media (max-width:1200px){
-    .task-cols,.task{grid-template-columns:94px 42px 94px 72px minmax(0,.8fr) minmax(0,1.25fr) 78px 50px;gap:8px;}
+    .task-cols,.task{grid-template-columns:94px 42px 94px 72px minmax(0,.8fr) minmax(0,1.25fr) 78px 72px;gap:8px;}
+    .stats.five{grid-template-columns:repeat(3,1fr);}
   }
   @media (max-width:980px){
     .stats{grid-template-columns:repeat(2,1fr);}
+    .stats.five{grid-template-columns:repeat(2,1fr);}
+    .mini-kpis{grid-template-columns:repeat(2,1fr);}
     .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));}
     .setgrid{grid-template-columns:1fr;}
     .funnel{grid-template-columns:repeat(2,1fr);}
   }
   @media (max-width:640px){
     .container{padding:10px 11px 34px;}
+    .table-wrap{max-height:none;}
+    .pager{padding:10px 12px;}
     .topbar .inner{padding:9px 11px;gap:9px;}
     .brand h1{font-size:13.5px;}
     .brand p{display:none;}
@@ -354,6 +472,7 @@
     .fgrid{grid-template-columns:1fr;}
     .dgrid{grid-template-columns:1fr;}
     .fu-row{grid-template-columns:30px 1fr auto;}
+    .fu-head{display:none;}
     .fu-row .hide-sm{display:none;}
     .track-row{grid-template-columns:1fr 1fr;gap:6px;}
     .track-row .tk-note{grid-column:1/-1;}
@@ -426,6 +545,9 @@
     #printSheet table.two td{width:33%;}
     #printSheet table.two td.fw{width:83%;}
     #printSheet table.two tr{page-break-inside:avoid;}
+    #printSheet td.cb{white-space:nowrap;font-size:9.5pt;color:#333;}
+    #printSheet tr.grp td{background:#f7f3ff;color:#5b3aa8;font-weight:600;font-size:10pt;}
+    #printSheet tbody tr{page-break-inside:avoid;}
   }
 </style>
 </head>
@@ -502,25 +624,68 @@
 
   <!-- 工作台 -->
   <section class="view" id="view-desk">
-    <div class="stats">
-      <div class="stat alert"><div class="lb">今日待办</div><div class="vl" id="stToday">0</div></div>
-      <div class="stat alert"><div class="lb">逾期未办</div><div class="vl" id="stOver">0</div></div>
-      <div class="stat"><div class="lb">未来 7 天</div><div class="vl" id="stWeek">0</div></div>
-      <div class="stat"><div class="lb">在跟个案</div><div class="vl" id="stCase">0</div></div>
+    <div class="stats five">
+      <div class="stat alert">
+        <div class="lb">今日待办</div><div class="vl" id="stToday">0</div><div class="sub" id="stTodaySub">到期应回访</div>
+        <span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+      </div>
+      <div class="stat alert">
+        <div class="lb">逾期未办</div><div class="vl" id="stOver">0</div><div class="sub" id="stOverSub">需优先处理</div>
+        <span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg></span>
+      </div>
+      <div class="stat warn">
+        <div class="lb">待复查</div><div class="vl" id="stRecheck">0</div><div class="sub" id="stRecheckSub">已回访，尚未到院复查</div>
+        <span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span>
+      </div>
+      <div class="stat warn">
+        <div class="lb">未来 7 天</div><div class="vl" id="stWeek">0</div><div class="sub" id="stWeekSub">即将到期</div>
+        <span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17l5-6 4 4 7-8"/></svg></span>
+      </div>
+      <div class="stat">
+        <div class="lb">在跟个案</div><div class="vl" id="stCase">0</div><div class="sub" id="stCaseSub">未结案 / 未失访</div>
+        <span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.7-3.6 3.5-5.4 7-5.4s6.3 1.8 7 5.4"/></svg></span>
+      </div>
+    </div>
+
+    <div class="mini-kpis">
+      <div class="mini-kpi">
+        <span class="mi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        <div><div class="mv" id="kNew">0</div><div class="ml">本月新建客户</div></div>
+      </div>
+      <div class="mini-kpi">
+        <span class="mi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div><div class="mv" id="kDone">0</div><div class="ml">本月回访完成</div></div>
+      </div>
+      <div class="mini-kpi">
+        <span class="mi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span>
+        <div><div class="mv" id="kRecheck">0</div><div class="ml">本月到院复查</div></div>
+      </div>
+      <div class="mini-kpi">
+        <span class="mi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+        <div><div class="mv" id="kRate">—</div><div class="ml">随访闭环率</div><div class="ms" id="kRateSub">回访 — · 复查 —</div></div>
+      </div>
     </div>
 
     <div class="panel">
       <div class="panel-head">
         <span class="bar"></span><h2>待办清单</h2>
         <div class="right">
+          <div class="segmented" id="deskSeg">
+            <button type="button" data-level="all" class="on">全部</button>
+            <button type="button" data-level="overdue">逾期</button>
+            <button type="button" data-level="today">今日</button>
+            <button type="button" data-level="soon">7 天内</button>
+            <button type="button" data-level="recheck">待复查</button>
+          </div>
           <select id="deskOwner" title="按责任人筛选"><option value="all">全部责任人</option></select>
           <button class="btn sm" id="btnPrint2">打印</button>
         </div>
       </div>
       <div id="taskList"></div>
     </div>
-    <p class="mininote" style="text-align:center;font-size:11.5px;color:#9aa8ae;margin-top:14px;line-height:1.8;">
-      任务来自随访节点，按应付日期自动排序；配镜客户的节点由取镜时间推算，其他客户的跟踪时间由工作人员手动录入。
+    <p class="mininote" style="text-align:center;font-size:11.5px;color:#9aa8ae;margin-top:14px;line-height:1.9;">
+      任务来自随访节点，按应付日期自动排序；配镜客户的节点由取镜时间推算，其他客户的跟踪时间由工作人员手动录入。<br>
+      快捷键：<span class="kbd">/</span> 搜索客户 · <span class="kbd">N</span> 新建客户 · <span class="kbd">Esc</span> 关闭弹窗
     </p>
   </section>
 
@@ -530,7 +695,7 @@
       <div class="toolbar">
         <div class="search">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="q" type="search" placeholder="搜索姓名 / 电话 / 档案号 / 诊断 / 医院 / 备注">
+          <input id="q" type="search" placeholder="搜索姓名 / 电话 / 档案号 / 诊断 / 医院 / 备注（按 / 快速定位）">
         </div>
         <select id="fSvc"><option value="all">全部类型</option></select>
         <select id="fLens"><option value="all">全部镜片类型</option></select>
@@ -542,7 +707,10 @@
           <option value="next">下次随访 ↑</option>
           <option value="name">姓名</option>
         </select>
+        <button class="btn sm" id="btnStarFilter" title="只看已标星的客户">☆ 只看重点</button>
         <button class="btn sm" id="btnReset">重置</button>
+        <button class="btn sm" id="btnExportList" title="按当前筛选结果导出 Excel 可读的 CSV">导出</button>
+        <span class="hint-chip" id="listCount"></span>
       </div>
       <div class="table-wrap">
         <table>
@@ -558,6 +726,7 @@
           <tbody id="tbody"></tbody>
         </table>
       </div>
+      <div id="pager" class="pager" hidden></div>
       <div id="emptyBox"></div>
     </div>
   </section>
@@ -601,20 +770,30 @@
 
   <!-- 转化统计 -->
   <section class="view" id="view-stats" hidden>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px;">
+      <div class="kpi-panel"><div class="kt">在册客户</div><div class="kn" id="kpClients">0</div><div class="ks" id="kpClientsSub">—</div></div>
+      <div class="kpi-panel"><div class="kt">回访完成率</div><div class="kn" id="kpVisitRate">—</div><div class="ks" id="kpVisitRateSub">已回访 / 已到期</div></div>
+      <div class="kpi-panel"><div class="kt">复查闭环率</div><div class="kn" id="kpRate">—</div><div class="ks" id="kpRateSub">回访+复查 / 已到期</div></div>
+      <div class="kpi-panel"><div class="kt">逾期未办</div><div class="kn" id="kpOver">0</div><div class="ks" id="kpOverSub">—</div></div>
+    </div>
+    <div class="panel" style="margin-bottom:12px;">
+      <div class="panel-head"><span class="bar"></span><h2>近 6 个月新增客户</h2><div class="right mini" id="trendTip"></div></div>
+      <div style="padding:16px 18px 12px;"><div class="mchart" id="mChart"></div></div>
+    </div>
     <div class="panel" style="margin-bottom:12px;">
       <div class="panel-head"><span class="bar"></span><h2>转诊转化漏斗</h2><div class="right mini" id="funnelTip"></div></div>
-      <div style="padding:14px 15px;">
+      <div style="padding:14px 16px;">
         <div class="funnel" id="funnel"></div>
       </div>
     </div>
     <div class="setgrid">
       <div class="panel">
         <div class="panel-head"><span class="bar"></span><h2>服务类型分布</h2></div>
-        <div style="padding:14px 15px;" id="svcBars"></div>
+        <div style="padding:14px 16px;" id="svcBars"></div>
       </div>
       <div class="panel">
         <div class="panel-head"><span class="bar"></span><h2>责任人待办负荷</h2></div>
-        <div style="padding:14px 15px;" id="ownerBars"></div>
+        <div style="padding:14px 16px;" id="ownerBars"></div>
       </div>
     </div>
   </section>
@@ -753,6 +932,8 @@
     <div class="modal-foot">
       <button class="btn danger admin-only" id="btnDetailDel">删除</button>
       <div style="flex:1"></div>
+      <button class="btn" id="btnDetailStar">☆ 标为重点</button>
+      <button class="btn" id="btnDetailCopy">复制摘要</button>
       <button class="btn" id="btnDetailPrint">打印个案单</button>
       <button class="btn" data-close="detailModal">关闭</button>
       <button class="btn primary" id="btnDetailEdit">编辑</button>
@@ -833,7 +1014,7 @@
 (function(){
 'use strict';
 
-const VERSION = '2.4.4';
+const VERSION = '3.1.0';
 const K = {
   clients:'ayc2_clients',
   lensTypes:'ayc2_lensTypes',
@@ -950,9 +1131,12 @@ let holidaySet = {};
 const state = {
   view:'desk', q:'', svc:'all', status:'all', sort:'updated',
   privacy:false, deskOwner:'all', rfStatus:'all', hyYear:'',
-  lens:'all'
+  lens:'all',
+  /* v3 新增：工作台分组、档案分页与星标筛选 */
+  deskLevel:'all', page:1, pageSize:50, starOnly:false
 };
 let editingId = null, detailId = null, nodeCtx = null;
+let formDirty = false;
 
 /* ==================== 工具 ==================== */
 function pad(n){ return n<10 ? '0'+n : ''+n; }
@@ -1098,6 +1282,26 @@ function loadAll(){
   });
   // 旧「镜架库」下线：把仍在本机的镜架记录并入对应客户的验配信息（一次性）
   if(migrateLegacyFrames()) changed = true;
+
+  // v3 一次性迁移：升级前只记「已回访」的历史节点，默认视为「已复查」，
+  // 避免升级后历史客户全部涌入「待复查」清单。升级后新登记的节点不再享受此兜底。
+  if(!DB.settings.recheckInitV3){
+    DB.clients.forEach(function(c){
+      if(c.svc === '配镜'){
+        NODE_DAYS_GLASSES.forEach(function(days, idx){
+          const i = idx + 1;
+          const doneAt = c[i+'次回访时间'];
+          if(doneAt && !c[i+'次复查时间']){ c[i+'次复查时间'] = doneAt; changed = true; }
+        });
+      }else if(Array.isArray(c.fu)){
+        c.fu.forEach(function(f){
+          if(f && f.done && !f.rechecked){ f.rechecked = f.done; changed = true; }
+        });
+      }
+    });
+    DB.settings.recheckInitV3 = true;
+    saveSettings();
+  }
   if(changed) writeJSON(K.clients, DB.clients);
 }
 
@@ -1218,7 +1422,11 @@ function addLog(act, target, detail){
 
 /* ==================== 客户数据访问 ==================== */
 function allClients(){ return DB.clients.filter(function(c){ return !c.deleted; }); }
-function findClient(id){ return DB.clients.find(function(c){ return c.id === id; }); }
+function findClient(id){
+  /* 兼容导入数据里可能出现数字 id 或字符串 id 的情况，统一按字符串比较 */
+  const key = String(id == null ? '' : id);
+  return DB.clients.find(function(c){ return String(c.id) === key; });
+}
 function isGlasses(c){ return c && c.svc === '配镜'; }
 function svcShort(k){
   const s = svcDef(k);
@@ -1298,6 +1506,7 @@ function getFollowUps(c){
         no: i, days: days, src: 'glasses', manual: false,
         base: base, due: computeDue(base, days),
         done: c[i+'次回访时间'] || '',
+        rechecked: c[i+'次复查时间'] || '',
         owner: owner, feedback: c[i+'次复查反馈'] || '',
         optom: c[i+'次复查验光师'] || '',
         note: '',
@@ -1311,14 +1520,18 @@ function getFollowUps(c){
     return {
       no: idx + 1, days: null, src: 'case', manual: true,
       base: '', due: f.due || '', done: f.done || '',
+      rechecked: f.rechecked || '',
       owner: f.owner || '', feedback: f.feedback || '',
       optom: '', note: f.note || '', fid: f.id || '',
       retBy: f.retBy || f.owner || '', retResult: f.retResult || '', retAt: f.retAt || ''
     };
   });
 }
+/* 闭环判定：回访完成 + 到院复查完成，两者齐备才算真正结束一个节点 */
+function isClosed(f){ return !!(f && f.done && f.rechecked); }
 function nodeState(f, today){
-  if(f.done) return 'done';
+  if(isClosed(f)) return 'done';
+  if(f.done) return 'recheck';            /* 已回访、还没到院复查 */
   if(!f.due) return 'none';
   if(f.due < today) return 'overdue';
   if(f.due === today) return 'today';
@@ -1327,9 +1540,15 @@ function nodeState(f, today){
 function doneCount(c){
   return getFollowUps(c).filter(function(f){ return f.done; }).length;
 }
+function closedCount(c){
+  return getFollowUps(c).filter(function(f){ return isClosed(f); }).length;
+}
+function recheckPending(c){
+  return getFollowUps(c).filter(function(f){ return f.done && !f.rechecked; }).length;
+}
 function nextNode(c){
   const fus = getFollowUps(c);
-  const pending = fus.filter(function(f){ return !f.done; });
+  const pending = fus.filter(function(f){ return !isClosed(f); });
   pending.sort(function(a,b){
     if(!a.due) return 1; if(!b.due) return -1;
     return a.due < b.due ? -1 : 1;
@@ -1348,7 +1567,27 @@ function buildTasks(){
   const seen = {};
   allClients().forEach(function(c){
     getFollowUps(c).forEach(function(f){
-      if(f.done || !f.due) return;
+      if(!f.due) return;
+      if(isClosed(f)) return;                 /* 回访 + 复查都完成，闭环，不再产生待办 */
+      const baseTitle = (isGlasses(c) ? '第 ' + f.no + ' 次回访复查'
+          : (f.note ? (f.note.length > 22 ? f.note.slice(0,22) + '…' : f.note) : ('第 ' + f.no + ' 次跟踪')));
+      const suffix = f.manual ? '' : '（+' + f.days + ' 天）';
+
+      /* 已回访、未到院复查：进入「待复查」清单，直到勾选复查才闭环 */
+      if(f.done){
+        const key = c.id + '|' + f.no + '|re';
+        if(seen[key]) return;
+        seen[key] = 1;
+        list.push({
+          cid: c.id, name: c['姓名'], fileNo: c['档案号'], svc: c.svc,
+          no: f.no, due: f.done, visitDue: f.due, level: 'recheck', kind: 'recheck',
+          owner: f.owner || c.owner || '',
+          retBy: f.retBy || '', retResult: f.retResult || '',
+          title: baseTitle + suffix
+        });
+        return;
+      }
+
       let level = null;
       if(f.due < today) level = 'overdue';
       else if(f.due === today) level = 'today';
@@ -1359,16 +1598,14 @@ function buildTasks(){
       seen[key] = 1;
       list.push({
         cid: c.id, name: c['姓名'], fileNo: c['档案号'], svc: c.svc,
-        no: f.no, due: f.due, level: level,
+        no: f.no, due: f.due, level: level, kind: 'visit',
         owner: f.owner || c.owner || '',
         retBy: f.retBy || '', retResult: f.retResult || '',
-        title: (isGlasses(c) ? '第 ' + f.no + ' 次回访复查'
-          : (f.note ? (f.note.length > 22 ? f.note.slice(0,22) + '…' : f.note) : ('第 ' + f.no + ' 次跟踪')))
-          + (f.manual ? '' : '（+' + f.days + ' 天）')
+        title: baseTitle + suffix
       });
     });
   });
-  const rank = {overdue:0, today:1, soon:2};
+  const rank = {overdue:0, today:1, soon:2, recheck:3};
   list.sort(function(a,b){
     if(rank[a.level] !== rank[b.level]) return rank[a.level] - rank[b.level];
     if(a.due !== b.due) return a.due < b.due ? -1 : 1;
@@ -1381,12 +1618,20 @@ function el(id){ return document.getElementById(id); }
 function setText(id, v){ const e = el(id); if(e) e.textContent = v; }
 
 function statusOf(c){
-  if(isGlasses(c)) return doneCount(c) >= 4 ? '已完成' : '随访中';
+  const fus = getFollowUps(c);
+  const anyPendingRecheck = fus.some(function(f){ return f.done && !f.rechecked; });
+  if(isGlasses(c)){
+    if(fus.length && fus.every(isClosed)) return '已完成';
+    if(anyPendingRecheck) return '待复查';
+    return '随访中';
+  }
   const s = (c.cs && c.cs.status) || '';
-  return s || '随访中';
+  if(!s || s === '随访中') return anyPendingRecheck ? '待复查' : '随访中';
+  return s;
 }
 function statusTone(s){
   if(s === '随访中') return 'b';
+  if(s === '待复查') return 'p';
   if(s === '已完成') return 'g';
   return STATUS_TONE[s] || 'n';
 }
@@ -1394,12 +1639,71 @@ function tag(text, tone){
   return '<span class="tag ' + (tone||'n') + '">' + esc(text) + '</span>';
 }
 
+/* ==================== 指标与统计辅助（v3 新增） ==================== */
+function ymNow(){
+  const d = new Date();
+  return d.getFullYear() + '-' + pad(d.getMonth()+1);
+}
+/* 近 n 个月的年月序列，用于月度趋势 */
+function recentMonths(n){
+  const out = [];
+  const base = new Date();
+  base.setDate(1);
+  for(let i = n-1; i >= 0; i--){
+    const d = new Date(base.getFullYear(), base.getMonth()-i, 1);
+    out.push({ ym: d.getFullYear()+'-'+pad(d.getMonth()+1), label:(d.getMonth()+1)+'月' });
+  }
+  return out;
+}
+/* 一次性汇总全局指标，避免各视图重复遍历 */
+function overviewStats(){
+  const today = todayStr();
+  const ym = ymNow();
+  const list = allClients();
+  const out = { total:list.length, newMonth:0, doneMonth:0, recheckMonth:0, star:0,
+                dueTotal:0, visited:0, closed:0, pendingRecheck:0,
+                rate:null, visitRate:null, recheckRate:null };
+  list.forEach(function(c){
+    if(c.star) out.star++;
+    const created = c.createdAt ? fmtDate(new Date(c.createdAt)) : '';
+    if(created.slice(0,7) === ym) out.newMonth++;
+    getFollowUps(c).forEach(function(f){
+      if(f.done && f.done.slice(0,7) === ym) out.doneMonth++;
+      if(f.rechecked && f.rechecked.slice(0,7) === ym) out.recheckMonth++;
+      if(f.done && !f.rechecked) out.pendingRecheck++;
+      if(f.due && f.due <= today){
+        out.dueTotal++;
+        if(f.done) out.visited++;
+        if(isClosed(f)) out.closed++;
+      }
+    });
+  });
+  /* 回访完成率：已回访 / 已到期；复查闭环率：回访+复查都完成 / 已到期 */
+  out.rate = out.dueTotal ? Math.round(out.closed / out.dueTotal * 100) : null;
+  out.visitRate = out.dueTotal ? Math.round(out.visited / out.dueTotal * 100) : null;
+  out.recheckRate = out.visited ? Math.round(out.closed / out.visited * 100) : null;
+  return out;
+}
+/* 近 6 个月新建客户数 */
+function monthlyTrend(){
+  const months = recentMonths(6);
+  const map = {};
+  months.forEach(function(m){ map[m.ym] = 0; });
+  allClients().forEach(function(c){
+    if(!c.createdAt) return;
+    const ym = fmtDate(new Date(c.createdAt)).slice(0, 7);
+    if(map[ym] !== undefined) map[ym]++;
+  });
+  return months.map(function(m){ return { label:m.label, n:map[m.ym] || 0 }; });
+}
+
 /* ==================== 渲染：工作台 ==================== */
 function renderDesk(){
   const tasks = buildTasks();
-  const over = tasks.filter(function(t){ return t.level==='overdue'; });
-  const td = tasks.filter(function(t){ return t.level==='today'; });
-  const soon = tasks.filter(function(t){ return t.level==='soon'; });
+  const over = tasks.filter(function(t){ return t.kind==='visit' && t.level==='overdue'; });
+  const td = tasks.filter(function(t){ return t.kind==='visit' && t.level==='today'; });
+  const soon = tasks.filter(function(t){ return t.kind==='visit' && t.level==='soon'; });
+  const rec = tasks.filter(function(t){ return t.kind==='recheck'; });
 
   const cases = allClients().filter(function(c){
     if(c.svc === '配镜') return false;
@@ -1411,6 +1715,30 @@ function renderDesk(){
   setText('stOver', over.length);
   setText('stWeek', soon.length);
   setText('stCase', cases);
+  setText('stRecheck', rec.length);
+  setText('stTodaySub', td.length ? '需今日联系' : '今日无到期');
+  setText('stOverSub', over.length ? '需优先处理' : '没有逾期，保持得住');
+  setText('stWeekSub', soon.length ? '提前安排时间' : '未来 7 天无任务');
+  setText('stRecheckSub', rec.length ? '已回访，尚未到院复查' : '回访都已闭环');
+  setText('stCaseSub', '未结案 / 未失访');
+
+  // 有任务才用红色/橙色强调，清零后恢复常态，避免每天看着都像报警
+  const boxOf = function(id){ const e = el(id); return e ? e.parentElement : null; };
+  const b1 = boxOf('stToday'), b2 = boxOf('stOver'), b3 = boxOf('stWeek'), b4 = boxOf('stRecheck');
+  if(b1) b1.classList.toggle('alert', td.length > 0);
+  if(b2) b2.classList.toggle('alert', over.length > 0);
+  if(b3) b3.classList.toggle('warn', soon.length > 0);
+  if(b4) b4.classList.toggle('warn', rec.length > 0);
+
+  // 顶部指标条
+  const ov = overviewStats();
+  setText('kNew', ov.newMonth);
+  setText('kDone', ov.doneMonth);
+  setText('kRecheck', ov.recheckMonth);
+  setText('kRate', ov.rate === null ? '—' : ov.rate + '%');
+  setText('kRateSub', ov.dueTotal ? ('回访 ' + ov.visited + ' · 闭环 ' + ov.closed + ' / 到期 ' + ov.dueTotal)
+    : '暂无到期节点');
+  setText('kStar', ov.star);
 
   // 责任人下拉
   const sel = el('deskOwner');
@@ -1433,17 +1761,31 @@ function renderDesk(){
   function keep(list){
     return owner === 'all' ? list : list.filter(function(t){ return t.owner === owner; });
   }
+  const lv = state.deskLevel || 'all';
+  function byLevel(list){
+    return lv === 'all' ? list : list.filter(function(t){ return t.level === lv; });
+  }
   const groups = [
-    {level:'overdue', title:'逾期未办', color:'var(--red)', list:keep(over)},
-    {level:'today', title:'今日到期', color:'#c2410c', list:keep(td)},
-    {level:'soon', title:'未来 7 天', color:'#8b9aa0', list:keep(soon)}
+    {level:'overdue', title:'逾期未办', color:'var(--red)', list:byLevel(keep(over))},
+    {level:'today', title:'今日到期', color:'#c2410c', list:byLevel(keep(td))},
+    {level:'soon', title:'未来 7 天', color:'#8b9aa0', list:byLevel(keep(soon))},
+    {level:'recheck', title:'已回访 · 待复查', color:'var(--purple)', list:byLevel(keep(rec))}
   ];
+
+  // 只看某一分类时，仅渲染该分组
+  const shownGroups = lv === 'all' ? groups : groups.filter(function(g){ return g.level === lv; });
+  const seg = el('deskSeg');
+  if(seg){
+    [].forEach.call(seg.querySelectorAll('button'), function(b){
+      b.classList.toggle('on', b.dataset.level === lv);
+    });
+  }
 
   let html = '<div class="task-cols">' +
     '<span>客户</span><span>年龄</span><span>电话</span><span>回访形式</span><span>镜片明细</span><span>任务项目</span><span>应付日期</span><span class="r">操作</span>' +
     '</div>';
   let total = 0;
-  groups.forEach(function(g){
+  shownGroups.forEach(function(g){
     total += g.list.length;
     html += '<div class="taskgroup">' +
       '<div class="tg-head"><span class="dot" style="background:'+g.color+'"></span>' + g.title +
@@ -1454,7 +1796,9 @@ function renderDesk(){
     g.list.forEach(function(t){
       const c = findClient(t.cid);
       if(!c) return;
-      const late = t.level === 'overdue' ? ('逾期 ' + daysBetween(t.due, todayStr()) + ' 天') : weekdayOf(t.due);
+      const isRe = t.kind === 'recheck';
+      const late = isRe ? ('待复查 · 原定 ' + String(t.visitDue || '').slice(5))
+        : (t.level === 'overdue' ? ('逾期 ' + daysBetween(t.due, todayStr()) + ' 天') : weekdayOf(t.due));
       // 电话号码在工作台完整显示，方便直接联系客户（隐私模式下仍打码）
       const phoneRaw = String(c['电话'] || '').trim();
       const phoneKey = phoneRaw.replace(/[\s\-()（）]/g, '');
@@ -1490,10 +1834,11 @@ function renderDesk(){
         lensHtml +
         '<div class="what"><div class="t1">' + esc(t.title) + ' · ' + esc(svcShort(t.svc)) +
           (t.owner ? ' · <span class="muted">' + esc(t.owner) + '</span>' : '') + '</div>' +
-          (t.retResult && t.retResult !== '待回访' ? '<div class="t2"><span class="k">上次</span><span>' + esc(t.retResult) + '</span></div>' : '') +
+          (!isRe && t.retResult && t.retResult !== '待回访'
+            ? '<div class="t2"><span class="k">上次</span><span>' + esc(t.retResult) + '</span></div>' : '') +
         '</div>' +
-        '<div class="when">' + esc(t.due) + '<div class="sub">' + esc(late) + '</div></div>' +
-        '<div class="go"><button class="btn sm primary" data-act="node" data-cid="' + t.cid + '" data-no="' + t.no + '">登记</button></div>' +
+        '<div class="when">' + esc(t.due) + '<div class="sub"' + (isRe?' style="color:var(--purple);font-weight:600;"':'') + '>' + esc(isRe ? ('待复查 · 原定 ' + String(t.visitDue || '').slice(5)) : late) + '</div></div>' +
+        '<div class="go"><button class="btn sm ' + (isRe ? '' : 'primary') + '" data-act="node" data-cid="' + t.cid + '" data-no="' + t.no + '"' + (isRe?' style="color:var(--purple);border-color:#ddd0f7;background:#f7f3ff;"':'') + '>' + (isRe ? '登记复查' : '登记') + '</button></div>' +
       '</div>';
     });
     html += '</div>';
@@ -1501,13 +1846,16 @@ function renderDesk(){
 
   el('taskList').innerHTML = total ? html :
     '<div class="empty"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>' +
-    '<h3>今天没有待办任务</h3><p>未来 7 天内没有到期的随访节点，可以安心接诊。</p></div>';
+    '<h3>' + (lv === 'all' ? '今天没有待办任务' : '该分类下暂无任务') + '</h3>' +
+    '<p>' + (lv === 'all' ? '未来 7 天内没有到期的随访节点，可以安心接诊。'
+      : '切换到「全部」可以查看其他时间段的待办。') + '</p></div>';
 }
 
 /* ==================== 渲染：客户档案 ==================== */
 function filterClients(){
   const q = state.q.trim().toLowerCase();
   let list = allClients().filter(function(c){
+    if(state.starOnly && !c.star) return false;
     if(state.svc !== 'all' && c.svc !== state.svc) return false;
     if(state.status !== 'all' && statusOf(c) !== state.status) return false;
     if(state.lens !== 'all' && (c['镜片类型'] || '') !== state.lens) return false;
@@ -1542,27 +1890,39 @@ function filterClients(){
 }
 
 function renderClients(){
-  const all = allClients();
   const list = filterClients();
   const tbody = el('tbody');
   const empty = el('emptyBox');
   const wrap = document.querySelector('#view-clients .table-wrap');
+  const pager = el('pager');
+  const cnt = el('listCount');
+
+  const size = state.pageSize || 50;
+  const pages = Math.max(1, Math.ceil(list.length / size));
+  if(state.page > pages) state.page = pages;
+  if(state.page < 1) state.page = 1;
+  const start = (state.page - 1) * size;
+  const pageList = list.slice(start, start + size);
+
+  if(cnt) cnt.textContent = list.length ? ('共 ' + list.length + ' 位') : '';
 
   tbody.innerHTML = '';
   if(!list.length){
     wrap.style.display = 'none';
-    const hasFilter = state.q || state.svc !== 'all' || state.status !== 'all' || state.lens !== 'all';
+    if(pager){ pager.hidden = true; pager.innerHTML = ''; }
+    const hasFilter = state.q || state.svc !== 'all' || state.status !== 'all' || state.lens !== 'all' || state.starOnly;
     empty.innerHTML = '<div class="empty"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h4l2 5 4-11 2 6h6"/></svg></div>' +
       '<h3>' + (hasFilter ? '没有符合条件的客户' : '还没有客户档案') + '</h3><p>' +
-      (hasFilter ? '换个关键词或条件试试。' : '点击右上角「新建客户」，选择服务类型后开始建档。') + '</p></div>';
+      (hasFilter ? '换个关键词或条件试试，或点「重置」恢复全部。' : '点击右上角「新建客户」，选择服务类型后开始建档。') + '</p></div>';
     return;
   }
   wrap.style.display = '';
   empty.innerHTML = '';
 
-  tbody.innerHTML = list.map(function(c){
+  tbody.innerHTML = pageList.map(function(c){
     const fus = getFollowUps(c);
     const full = fus.filter(function(f){ return f.done; }).length;
+    const closed = fus.filter(function(f){ return isClosed(f); }).length;
     const nn = nextNode(c);
     let prog;
     if(isGlasses(c)){
@@ -1570,28 +1930,36 @@ function renderClients(){
       for(let i=1;i<=4;i++){
         const f = fus[i-1] || {due:''};
         const st = nodeState(f, todayStr());
-        const cls = st==='done' ? 'on' : (st==='overdue' ? 'part' : '');
-        pills += '<span class="pill ' + cls + '">' + i + '</span>';
+        const cls = st==='done' ? 'on' : (st==='recheck' ? 're' : (st==='overdue' ? 'part' : ''));
+        pills += '<span class="pill ' + cls + '" title="第 ' + i + ' 次' + (st==='recheck' ? '：已回访待复查' : '') + '">' + i + '</span>';
       }
-      prog = '<div class="pills">' + pills + '</div><div class="sub">已回访 ' + full + '/4' +
-        (nn ? ' · 待第 ' + nn.no + ' 次' : ' · 已完成') + '</div>';
+      const nextTxt = nn ? (nn.done ? ' · 待复查' : '') : ' · 已闭环';
+      prog = '<div class="pills">' + pills + '</div><div class="sub">回访 ' + full + '/4 · 复查 ' + closed + '/4' + nextTxt + '</div>';
     }else{
       const s = statusOf(c);
       prog = fus.length
         ? tag(s, statusTone(s)) +
-          '<div class="sub">' + (nn ? (nn.due ? '下次 ' + nn.due : '待定日期') : '暂无节点') + '</div>'
+          '<div class="sub">' + (nn ? (nn.due ? (nn.done ? '待复查 ' + nn.due : '下次 ' + nn.due) : '待定日期') : '暂无节点') + '</div>'
         : tag(s, statusTone(s)) + ' ' + tag('未设跟踪','r') +
           '<div class="sub" style="color:var(--red);">跟踪时间为空，请补录</div>';
     }
     const kd = keyDateOf(c);
+    const phone = phoneText(c);
+    const tel = phone
+      ? (state.privacy
+          ? '<span>' + esc(phone) + '</span>'
+          : '<span class="copy-tel" data-tel="' + esc(String(c['电话']).replace(/[\s\-()（）]/g, '')) + '" title="点击复制电话">' + esc(phone) + '</span>')
+      : '<span class="muted">—</span>';
     return '<tr data-cid="' + c.id + '">' +
       '<td><div class="cell-user"><div class="avatar' + (isGlasses(c)?'':' gray') + '">' + esc((c['姓名']||'?').slice(0,1)) + '</div>' +
-        '<div><div class="nm">' + esc(dispName(c)) + '</div><div class="sub">' + (c['档案号'] ? esc(c['档案号']) : '无档案号') + '</div></div></div></td>' +
+        '<div style="min-width:0;"><div class="nm">' + esc(dispName(c)) +
+          ' <button class="star-btn' + (c.star ? ' on' : '') + '" data-star="' + c.id + '" title="' + (c.star ? '取消重点' : '标为重点客户') + '">' + (c.star ? '★' : '☆') + '</button>' +
+        '</div><div class="sub">' + (c['档案号'] ? esc(c['档案号']) : '无档案号') + '</div></div></div></td>' +
       '<td>' + tag(svcShort(c.svc), isGlasses(c)?'line':'p') +
         (isGlasses(c) && c['镜片类型'] ? '<div class="sub">镜片 ' + esc(c['镜片类型']) + '</div>' : '') +
         (isGlasses(c) && frameTitle(frameOf(c)) ? '<div class="sub">镜架 ' + esc(frameTitle(frameOf(c))) + '</div>' : '') +
       '</td>' +
-      '<td class="mono">' + (phoneText(c) || '<span class="muted">—</span>') +
+      '<td class="mono nowrap">' + tel +
         (c['电话所属'] ? '<div class="sub">' + esc(c['电话所属']) + '</div>' : '') + '</td>' +
       '<td class="mono nowrap">' + (kd ? esc(kd) : '<span class="muted">—</span>') +
         '<div class="sub">' + esc(keyDateLabel(c)) + '</div></td>' +
@@ -1604,6 +1972,37 @@ function renderClients(){
         '<button class="btn link red admin-only" data-act="del" data-cid="' + c.id + '">删除</button>' +
       '</div></td></tr>';
   }).join('');
+
+  renderPager(list.length, pages);
+}
+
+/* 分页条：页码过多时用省略号收敛 */
+function renderPager(total, pages){
+  const box = el('pager');
+  if(!box) return;
+  if(pages <= 1){ box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  const cur = state.page;
+  const size = state.pageSize || 50;
+  const nums = [1];
+  for(let i = cur - 1; i <= cur + 1; i++){
+    if(i > 1 && i < pages && nums.indexOf(i) === -1) nums.push(i);
+  }
+  if(pages > 1) nums.push(pages);
+  nums.sort(function(a,b){ return a - b; });
+
+  let seq = '';
+  nums.forEach(function(n, i){
+    if(i && n - nums[i-1] > 1) seq += '<span class="muted" style="padding:0 2px;">…</span>';
+    seq += '<button type="button" data-page="' + n + '"' + (n === cur ? ' class="on"' : '') + '>' + n + '</button>';
+  });
+
+  box.innerHTML = '<span>显示第 ' + ((cur-1)*size + 1) + '–' + Math.min(cur*size, total) + ' 位，共 ' + total + ' 位</span>' +
+    '<div class="pages">' +
+      '<button type="button" data-page="' + (cur-1) + '"' + (cur === 1 ? ' disabled' : '') + '>上一页</button>' +
+      seq +
+      '<button type="button" data-page="' + (cur+1) + '"' + (cur === pages ? ' disabled' : '') + '>下一页</button>' +
+    '</div>';
 }
 
 /* ==================== 渲染：转诊跟踪 ==================== */
@@ -1681,6 +2080,34 @@ function renderStats(){
   const c3 = list.filter(function(c){ return c.cs && c.cs.arriveDate; }).length;
   const c4 = list.filter(function(c){ return c.cs && c.cs.converted === '已转化'; }).length;
   const rate = function(n, d){ return d ? Math.round(n / d * 100) + '%' : '—'; };
+
+  // 顶部指标
+  const ov = overviewStats();
+  setText('kpClients', ov.total);
+  setText('kpClientsSub', '本月新增 ' + ov.newMonth + ' 位 · 重点客户 ' + ov.star + ' 位');
+  setText('kpVisitRate', ov.visitRate === null ? '—' : ov.visitRate + '%');
+  setText('kpVisitRateSub', '已回访 ' + ov.visited + ' / 已到期 ' + ov.dueTotal);
+  setText('kpRate', ov.rate === null ? '—' : ov.rate + '%');
+  setText('kpRateSub', '已闭环 ' + ov.closed + ' / 已到期 ' + ov.dueTotal +
+    (ov.recheckRate === null ? '' : ' · 回访后复查 ' + ov.recheckRate + '%'));
+  const overN = buildTasks().filter(function(t){ return t.kind === 'visit' && t.level === 'overdue'; }).length;
+  const reN = buildTasks().filter(function(t){ return t.kind === 'recheck'; }).length;
+  setText('kpOver', overN);
+  setText('kpOverSub', overN ? '建议今天优先处理' : '暂无逾期，节奏正常') ;
+  if(reN) setText('kpOverSub', (overN ? '建议今天优先处理 · ' : '暂无逾期 · ') + '待复查 ' + reN + ' 项');
+
+  // 近 6 个月新增趋势
+  const trend = monthlyTrend();
+  const maxT = Math.max.apply(null, [1].concat(trend.map(function(x){ return x.n; })));
+  const maxH = 112;
+  el('mChart').innerHTML = trend.map(function(x){
+    const h = Math.max(4, Math.round(x.n / maxT * maxH));
+    return '<div class="mbar" title="' + esc(x.label + '：' + x.n + ' 位') + '">' +
+      '<div class="cv">' + x.n + '</div>' +
+      '<div class="col" style="height:' + h + 'px"></div>' +
+      '<div class="cl">' + esc(x.label) + '</div></div>';
+  }).join('');
+  setText('trendTip', '合计 ' + trend.reduce(function(s, x){ return s + x.n; }, 0) + ' 位');
 
   el('funnel').innerHTML = [
     {n:c1, l:'已转出', r:'基数'},
@@ -1822,6 +2249,26 @@ function openModal(id){
 function closeModal(id){
   el(id).classList.remove('open');
   if(!document.querySelector('.modal.open')) document.body.style.overflow = '';
+}
+/* 关闭前统一拦截：表单有未保存改动时先确认 */
+function requestClose(id){
+  if(id === 'formModal' && formDirty){
+    confirmBox({
+      title:'放弃未保存的修改？',
+      message:'表单里有尚未保存的内容，关闭后本次输入会丢失。',
+      warn:'建议点「继续编辑」核对后再保存。',
+      okText:'放弃修改', danger:true, extraText:'继续编辑',
+      onOk:function(){
+        closeModal('confirmModal');
+        formDirty = false;
+        el('formModal').classList.remove('form-dirty');
+        closeModal('formModal');
+      },
+      onExtra:function(){ closeModal('confirmModal'); }
+    });
+    return;
+  }
+  closeModal(id);
 }
 
 let cfCb = null, cfExtra = null;
@@ -2073,6 +2520,8 @@ function collectTrackRows(existing){
 
 function openForm(c, defaultSvc){
   editingId = c ? c.id : null;
+  formDirty = false;
+  el('formModal').classList.remove('form-dirty');
   const svc = c ? c.svc : (defaultSvc || '配镜');
   const cs = (c && c.cs) ? c.cs : {};
   setText('formTitle', c ? ('编辑客户 · ' + (c['姓名']||'')) : '新建客户');
@@ -2191,26 +2640,78 @@ function collectForm(){
   return out;
 }
 
+/* 保存前的软校验：只提醒、不拦截，避免录入被莫名卡住 */
+function formWarnings(d){
+  const out = [];
+  const phone = String(d['电话'] || '').replace(/[\s\-()（）]/g, '');
+  if(phone && !/^1[3-9]\d{9}$/.test(phone) && !/^0\d{9,11}$/.test(phone)){
+    out.push('· 电话「' + esc(d['电话']) + '」不是常见的手机号 / 座机格式，请核对是否漏位。');
+  }
+  const name = String(d['姓名'] || '').trim();
+  const fileNo = String(d['档案号'] || '').trim();
+  const dup = DB.clients.filter(function(c){
+    if(c.deleted || c.id === editingId) return false;
+    if(String(c['姓名'] || '').trim() !== name) return false;
+    const cp = String(c['电话'] || '').replace(/[\s\-()（）]/g, '');
+    return (!!phone && cp === phone) || (!!fileNo && String(c['档案号'] || '').trim() === fileNo);
+  });
+  if(dup.length){
+    out.push('· 已存在同名且同电话 / 同档案号的客户「' + esc(dup[0]['姓名'] || '') + '」。若确为不同客户，请修改档案号后再保存。');
+  }
+  const cs = d.cs || {};
+  if(cs.referDate && cs.apptDate && cs.apptDate < cs.referDate) out.push('· 上级医院预约复查日早于转诊日期。');
+  if(cs.referDate && cs.resultDate && cs.resultDate < cs.referDate) out.push('· 结果回收日期早于转诊日期。');
+  if(cs.referDate && cs.arriveDate && cs.arriveDate < cs.referDate) out.push('· 实际到院日期早于转诊日期。');
+  if(d.svc === '配镜' && d['取镜时间'] && d['取镜时间'] > addDaysStr(todayStr(), 1)){
+    out.push('· 取镜时间在未来，回访节点会从该日期起算，请确认是否已实际取镜。');
+  }
+  return out;
+}
+
 function saveForm(){
   const d = collectForm();
   const err = el('formErr');
-  if(!d['姓名']){ err.textContent = '请填写客户姓名。'; err.classList.add('show'); return; }
+  if(!d['姓名']){
+    err.textContent = '请填写客户姓名。';
+    err.classList.add('show');
+    const nameEl = document.querySelector('#formBody [data-k="姓名"]');
+    if(nameEl) nameEl.focus();
+    return;
+  }
   err.classList.remove('show');
 
   // 非配镜客户跟踪时间为空：先红字确认，避免建档后无人跟进
-  if(d.svc !== '配镜' && validTrackDates().length === 0){
-    const box = el('trackList');
-    if(box && box.scrollIntoView) box.scrollIntoView({block:'center'});
+  const proceed = function(){
+    if(d.svc !== '配镜' && validTrackDates().length === 0){
+      const box = el('trackList');
+      if(box && box.scrollIntoView) box.scrollIntoView({block:'center'});
+      confirmBox({
+        title:'跟踪时间为空',
+        message:'<span class="err-line">该客户还没有填写任何 <b>跟踪时间</b>。</span><br>' +
+          '保存后它不会出现在工作台待办，也不会产生任何回访提醒；补录跟踪时间后才会开始提醒。',
+        okText:'仍要保存',
+        extraText:'返回补录',
+        onOk:function(){ closeModal('confirmModal'); applyForm(d); },
+        onExtra:function(){ closeModal('confirmModal'); }
+      });
+      return;
+    }
+    applyForm(d);
+  };
+
+  const warns = formWarnings(d);
+  if(warns.length){
     confirmBox({
-      title:'跟踪时间为空',
-      message:'<span class="err-line">该客户还没有填写任何 <b>跟踪时间</b>。</span><br>' +
-        '保存后它不会出现在工作台待办，也不会产生任何回访提醒；补录跟踪时间后才会开始提醒。',
-      okText:'仍要保存',
-      onOk:function(){ closeModal('confirmModal'); applyForm(d); }
+      title:'保存前请确认',
+      message:'检查到以下可能影响后续跟进的情况：<br>' + warns.join('<br>'),
+      okText:'确认无误，保存',
+      extraText:'返回修改',
+      onOk:function(){ closeModal('confirmModal'); proceed(); },
+      onExtra:function(){ closeModal('confirmModal'); }
     });
     return;
   }
-  applyForm(d);
+  proceed();
 }
 
 function applyForm(d){
@@ -2255,6 +2756,8 @@ function applyForm(d){
     addLog('编辑', c['姓名'], oldSvc !== c.svc ? (oldSvc + ' → ' + c.svc) : svcShort(c.svc));
   }
   saveClients();
+  formDirty = false;
+  el('formModal').classList.remove('form-dirty');
   closeModal('formModal');
   renderAll();
   toast(isNew ? ('已新建客户：' + c['姓名']) : '已保存修改');
@@ -2284,6 +2787,10 @@ function openNode(cid, no, fid, pre){
         (isGlasses(c) ? '<span class="tip">按取镜时间 +90/180/270/365 天并顺延自动计算</span>' : '') + '</div>' +
       '<div class="field"><label>实际完成日期</label><input id="ndDone" type="date" value="' + esc(f.done||'') + '">' +
         '<span class="tip">' + (isGlasses(c) ? '回访情况为「已回访 / 短信回访 / 微信回访」时生成完成日期，留空取今天' : '未完成可留空') + '</span></div>' +
+      '<div class="field"><label>到院复查 <span class="muted" style="font-weight:400;">（闭环第二步）</span></label>' +
+        '<label class="chk purple' + (f.rechecked ? ' on' : '') + '"><input type="checkbox" id="ndRe"' + (f.rechecked ? ' checked' : '') + '> 客户已到院复查</label>' +
+        '<input id="ndReDate" type="date" value="' + esc(f.rechecked||'') + '"' + (f.rechecked ? '' : ' disabled') + '>' +
+        '<span class="tip">「已回访」+「已复查」都完成才算闭环；只回访未复查会留在「待复查」清单</span></div>' +
       (isGlasses(c)
         ? '<div class="field"><label>回访人</label><input id="ndOwner" list="dlStaff2" value="' + esc(by) + '">' +
             '<span class="tip">同时写入「' + visitOwnerKey(no) + '」</span><datalist id="dlStaff2">' + staffOptions() + '</datalist></div>' +
@@ -2348,13 +2855,19 @@ function saveNode(){
   const optom = optomEl ? optomEl.value.trim() : '';
   const resEl = el('ndResult');
   const result = resEl ? resEl.value : '';
+  /* 复查勾选：没勾就清空，勾了则用填写的日期（默认今天） */
+  const reEl = el('ndRe');
+  const reOn = !!(reEl && reEl.checked);
+  const reDateEl = el('ndReDate');
+  const reDate = reOn ? ((reDateEl && reDateEl.value) || todayStr()) : '';
   const i = nodeCtx.no;
 
   if(nodeCtx.mode === 'new'){
     c.fu = c.fu || [];
-    c.fu.push({ id:uid('fu'), due:due, note:note, done:done, owner:owner, feedback:fb, retBy:'', retResult:'', retAt:'' });
+    c.fu.push({ id:uid('fu'), due:due, note:note, done:done, owner:owner, feedback:fb,
+      rechecked:(done ? reDate : ''), retBy:'', retResult:'', retAt:'' });
     c.fu = sortFu(c.fu);
-    finishNode(c, '新增跟踪 ' + due);
+    finishNode(c, '新增跟踪 ' + due + (done && reDate ? ' · 回访+复查闭环' : ''));
     return;
   }
 
@@ -2365,13 +2878,18 @@ function saveNode(){
     c[visitOwnerKey(i)] = owner;
     c[i+'次复查反馈'] = fb;
     c[i+'次复查验光师'] = optom;
+    c[i+'次复查时间'] = doneVal ? reDate : '';   /* 未回访则不可能复查 */
     setRet(c, i, owner, result, done || todayStr());
-    finishNode(c, '第 ' + i + ' 次 · ' + (result || '未选回访情况') + (doneVal ? ' · ' + doneVal : '（未完成）'));
+    const tail = !doneVal ? '（未完成回访）' : (reDate ? ' · 复查 ' + reDate + ' · 已闭环' : ' · 待复查');
+    finishNode(c, '第 ' + i + ' 次 · ' + (result || '未选回访情况') + (doneVal ? ' · ' + doneVal : '') + tail);
   }else{
     const f = rawFu(c, nodeCtx.fid);
-    if(f){ f.due = due; f.done = done; f.owner = owner; f.feedback = fb; f.note = note; }
+    if(f){
+      f.due = due; f.done = done; f.owner = owner; f.feedback = fb; f.note = note;
+      f.rechecked = done ? reDate : '';
+    }
     c.fu = sortFu(c.fu || []);
-    finishNode(c, '跟踪 ' + due + (done ? ' · 已完成' : ' · 未完成'));
+    finishNode(c, '跟踪 ' + due + (done ? (reDate ? ' · 回访+复查闭环' : ' · 待复查') : ' · 未完成'));
   }
 }
 
@@ -2382,12 +2900,22 @@ function openDetail(id){
   const s = statusOf(c);
   const fus = getFollowUps(c);
   const doneN = fus.filter(function(f){ return f.done; }).length;
+  const closedN = fus.filter(function(f){ return isClosed(f); }).length;
+
+  const starBtn = el('btnDetailStar');
+  if(starBtn){
+    starBtn.textContent = c.star ? '★ 已标重点' : '☆ 标为重点';
+    starBtn.style.color = c.star ? '#b45309' : '';
+    starBtn.style.borderColor = c.star ? 'var(--amber-line)' : '';
+    starBtn.style.background = c.star ? 'var(--amber-bg)' : '';
+  }
 
   let html = '<div class="dhead"><div class="avatar-lg">' + esc((c['姓名']||'?').slice(0,1)) + '</div><div style="min-width:0;">' +
     '<h2>' + esc(dispName(c)) +
       tag(svcShort(c.svc), isGlasses(c)?'line':'p') +
       tag(s, statusTone(s)) +
-      (doneN ? '<span class="badge" style="font-size:11px;color:var(--ink-3);">随访 ' + doneN + '/' + fus.length + '</span>' : '') +
+      (c.star ? '<span style="color:#e8a33d;font-size:14px;" title="重点客户">★</span>' : '') +
+      (doneN ? '<span class="badge" style="font-size:11px;color:var(--ink-3);">回访 ' + doneN + '/' + fus.length + ' · 复查 ' + closedN + '/' + fus.length + '</span>' : '') +
     '</h2>' +
     '<div class="meta">' + [
       c['档案号'] ? '档案号 ' + c['档案号'] : '无档案号',
@@ -2476,11 +3004,13 @@ function openDetail(id){
       : '<p class="err-line">⚠️ 跟踪时间为空：该客户不会出现在工作台待办，也不会收到任何提醒。' +
         '请点右上角「＋ 新增跟踪」，按与客户约定的日期补录。</p>';
   }else{
+    html += '<div class="fu-head"><span>节点</span><span>应付日期</span><span>回访 / 复查</span><span>状态</span><span></span></div>';
     html += fus.map(function(f){
       const st = nodeState(f, todayStr());
-      const cls = st==='done'?'done':(st==='overdue'?'over':'');
+      const cls = st==='done'?'done':(st==='recheck'?'re':(st==='overdue'?'over':''));
       const orig = (isGlasses(c) && isDateStr(c['取镜时间'])) ? addDaysStr(c['取镜时间'], f.days) : '';
-      const stTag = st==='done' ? tag('已完成','g')
+      const stTag = st==='done' ? tag('已闭环','g')
+        : st==='recheck' ? tag('待复查','p')
         : (f.retResult && f.retResult !== '待回访' && !isCallDone(f.retResult)) ? tag(f.retResult,'a')
         : st==='overdue' ? tag('逾期 ' + daysBetween(f.due, todayStr()) + ' 天','r')
         : st==='today' ? tag('今日','a') : st==='none' ? tag('待定','n') : tag('待回访','n');
@@ -2490,17 +3020,23 @@ function openDetail(id){
       if(f.manual && f.note) sub.push(f.note);
       const retTip = (isGlasses(c) && f.retResult && f.retResult !== '待回访')
         ? '<div class="sub">回访：<b>' + esc(f.retResult) + '</b>' + (f.retAt ? ' · ' + esc(f.retAt) : '') + '</div>' : '';
+      const line1 = f.done
+        ? '回访 <b>' + esc(f.done) + '</b>'
+        : '<span class="muted">未回访</span>';
+      const line2 = f.rechecked
+        ? '复查 <b style="color:var(--green);">' + esc(f.rechecked) + '</b>'
+        : (f.done ? '<span style="color:var(--purple);">复查 待登记</span>' : '');
       return '<div class="fu-row">' +
         '<div class="fu-no ' + cls + '">' + f.no + '</div>' +
         '<div><b>' + esc(f.due || '未定日期') + '</b>' + (f.due?' <span class="muted">' + weekdayOf(f.due) + '</span>':'') +
           (sub.length ? '<div class="sub">' + esc(sub.join(' · ').slice(0,52)) + '</div>' : '') + '</div>' +
-        '<div>' + (f.done ? esc(f.done) : '<span class="muted">未完成</span>') +
-          (f.owner ? '<div class="sub">' + esc(f.owner) + (f.optom?' / 复查 '+esc(f.optom):'') + '</div>' : '') +
+        '<div>' + line1 + (line2 ? ' <span class="muted">/</span> ' + line2 : '') +
+          (f.owner ? '<div class="sub">' + esc(f.owner) + (f.optom?' / 复查验光 '+esc(f.optom):'') + '</div>' : '') +
           retTip +
           (f.feedback ? '<div class="sub">' + esc(String(f.feedback).slice(0,42)) + (String(f.feedback).length>42?'…':'') + '</div>' : '') +
         '</div>' +
         '<div>' + stTag + '</div>' +
-        '<div><button class="btn sm" data-node="' + c.id + '" data-no="' + f.no + '"' + (f.fid?' data-fid="'+esc(f.fid)+'"':'') + '>' + (f.done?'修改':'登记') + '</button></div>' +
+        '<div><button class="btn sm" data-node="' + c.id + '" data-no="' + f.no + '"' + (f.fid?' data-fid="'+esc(f.fid)+'"':'') + '>' + (f.done ? (f.rechecked?'修改':'登记复查') : '登记') + '</button></div>' +
       '</div>';
     }).join('');
   }
@@ -2533,6 +3069,62 @@ function openDetail(id){
 
   el('detailBody').innerHTML = html;
   openModal('detailModal');
+}
+
+/* ==================== 星标 / 复制摘要（v3 新增） ==================== */
+function copyAny(text, okMsg){
+  const v = String(text || '');
+  if(!v){ toast('没有可复制的内容'); return; }
+  const done = function(ok){ toast(ok ? (okMsg || '已复制到剪贴板') : '复制失败，请手动选中文本'); };
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(v).then(function(){ done(true); }, function(){ done(fallbackCopy(v)); });
+      return;
+    }
+  }catch(e){}
+  done(fallbackCopy(v));
+}
+function toggleStar(id){
+  const c = findClient(id); if(!c) return;
+  c.star = c.star ? 0 : 1;
+  c.updatedAt = Date.now();
+  saveClients();
+  addLog(c.star ? '标为重点' : '取消重点', c['姓名'] || '', svcShort(c.svc));
+  renderAll();
+  if(el('detailModal').classList.contains('open') && detailId === id) openDetail(id);
+  toast(c.star ? '已标为重点客户' : '已取消重点标记');
+}
+/* 生成一段可直接粘贴到微信 / 短信的客户摘要 */
+function summaryText(c){
+  const cs = c.cs || {};
+  const nn = nextNode(c);
+  const lines = [];
+  lines.push('【' + (DB.settings.store || '爱眼城眼科门诊') + '】客户摘要');
+  lines.push('姓名：' + (c['姓名'] || '') + '　性别：' + (c.sex || '—') + '　年龄：' + (c['年龄'] || '—'));
+  lines.push('电话：' + (c['电话'] || '—') + (c['电话所属'] ? '（' + c['电话所属'] + '）' : ''));
+  lines.push('档案号：' + (c['档案号'] || '—') + '　类型：' + (c.svc || '—') + '　状态：' + statusOf(c));
+  if(keyDateOf(c)) lines.push(keyDateLabel(c) + '：' + keyDateOf(c));
+  if(c.owner) lines.push('主责人：' + c.owner);
+  if(isGlasses(c)){
+    if(c['镜片类型']) lines.push('镜片：' + c['镜片类型'] + (c['镜片明细'] ? '（' + c['镜片明细'] + '）' : ''));
+    const fd = frameOf(c);
+    if(frameTitle(fd)) lines.push('镜架：' + frameTitle(fd));
+  }else{
+    if(cs.impression) lines.push('诊断：' + cs.impression);
+    if(cs.referHospital) lines.push('转诊：' + cs.referHospital + (cs.referDept ? ' ' + cs.referDept : ''));
+  }
+  const fusAll = getFollowUps(c);
+  const doneN2 = fusAll.filter(function(f){ return f.done; }).length;
+  const closedN2 = fusAll.filter(function(f){ return isClosed(f); }).length;
+  if(fusAll.length) lines.push('随访进度：已回访 ' + doneN2 + '/' + fusAll.length + ' · 已复查 ' + closedN2 + '/' + fusAll.length);
+  if(nn){
+    const tail = nn.done ? '（第 ' + nn.no + ' 次 · 已回访待复查）' : '（第 ' + nn.no + ' 次' + (nn.note ? ' · ' + nn.note : '') + '）';
+    lines.push('下次随访：' + (nn.due || '待定') + tail);
+  }else{
+    lines.push('下次随访：全部节点已闭环');
+  }
+  if(c['备注']) lines.push('备注：' + String(c['备注']).replace(/\s+/g, ' ').slice(0, 120));
+  return lines.join('\n');
 }
 
 /* ==================== 删除 / 回收站 ==================== */
@@ -2604,34 +3196,48 @@ function openReminder(auto, silent){
     else toast('今日没有到期或逾期的随访任务，可以放心');
     return;
   }
-  const over = tasks.filter(function(t){ return t.level==='overdue'; });
-  const today = tasks.filter(function(t){ return t.level==='today'; });
+  const over = tasks.filter(function(t){ return t.kind==='visit' && t.level==='overdue'; });
+  const today = tasks.filter(function(t){ return t.kind==='visit' && t.level==='today'; });
+  const rec = tasks.filter(function(t){ return t.kind==='recheck'; });
   setText('reminderTitle', '今日待办 · ' + todayStr() + ' ' + weekdayOf(todayStr()));
 
   const row = function(t){
     const c = findClient(t.cid);
     if(!c) return '';
     const cur = t.retResult || '';
+    const isRe = t.kind === 'recheck';
     const showTel = !state.privacy ? String(c['电话'] || '').trim() : phoneText(c);
     const formTxt = String(c['回访形式'] || '').trim();
-    return '<tr data-cid="' + t.cid + '" data-no="' + t.no + '">' +
+    const reCell = '<td class="nowrap">' +
+      '<label class="chk purple" style="padding:4px 8px;font-size:11.5px;white-space:nowrap;">' +
+        '<input type="checkbox" data-re="1"> 已复查</label>' +
+      '<input type="date" class="mini-in" data-redate="1" value="" disabled style="margin-top:4px;width:128px;display:block;">' +
+      '</td>';
+    const resultCell = isRe
+      ? '<td><span class="tag g">' + esc(cur || '已回访') + '</span><div class="sub">回访于 ' + esc(t.due) + '</div></td>'
+      : '<td><select class="mini-sel" data-res="1">' + CALL_RESULTS.map(function(x){
+          return '<option value="' + esc(x) + '"' + (x===(cur||'待回访')?' selected':'') + '>' + esc(x) + '</option>';
+        }).join('') + '</select></td>';
+    const byCell = isRe
+      ? '<td class="nowrap">' + esc(t.retBy || t.owner || '—') + '</td>'
+      : '<td><input class="mini-in" data-by="1" list="dlStaffR" value="' + esc(t.retBy || t.owner || '') + '"></td>';
+    return '<tr data-cid="' + t.cid + '" data-no="' + t.no + '" data-kind="' + t.kind + '">' +
       '<td><div class="nm">' + esc(dispName(c)) + '</div><div class="sub">' + esc(t.fileNo||'无档案号') + '</div></td>' +
       '<td>' + esc(t.title) + '<div class="sub">' + esc(svcShort(t.svc)) + (formTxt ? ' · ' + esc(formTxt) : '') + '</div></td>' +
-      '<td class="mono nowrap">' + esc(t.due) + '<div class="sub">' + (t.level==='overdue' ? ('逾期 '+daysBetween(t.due,todayStr())+' 天') : '今日') + '</div></td>' +
+      '<td class="mono nowrap">' + esc(isRe ? (t.visitDue || t.due) : t.due) + '<div class="sub">' +
+        (isRe ? '待复查' : (t.level==='overdue' ? ('逾期 '+daysBetween(t.due,todayStr())+' 天') : '今日')) + '</div></td>' +
       '<td class="mono nowrap">' + (showTel ? esc(showTel) : '—') + '</td>' +
-      '<td><input class="mini-in" data-by="1" list="dlStaffR" value="' + esc(t.retBy || t.owner || '') + '"></td>' +
-      '<td><select class="mini-sel" data-res="1">' + CALL_RESULTS.map(function(x){
-        return '<option value="' + esc(x) + '"' + (x===(cur||'待回访')?' selected':'') + '>' + esc(x) + '</option>';
-      }).join('') + '</select></td>' +
+      byCell + resultCell + reCell +
       '<td><div class="ops"><button class="btn sm primary" data-quick="' + t.cid + '" data-no="' + t.no + '">保存</button>' +
         '<button class="btn sm" data-rem="' + t.cid + '" data-no="' + t.no + '">登记</button></div></td></tr>';
   };
 
   let html = '<datalist id="dlStaffR">' + staffOptions() + '</datalist>' +
-    '<div class="rem-head">今日到期 <b>' + today.length + '</b> 项，逾期未办 <b>' + over.length + '</b> 项。' +
-    '填好「回访人」和「回访情况」后点「保存」即可记录；选「未接听」等结果不会关闭节点，仍会留在待办。</div>';
+    '<div class="rem-head">今日到期 <b>' + today.length + '</b> 项，逾期未办 <b>' + over.length + '</b> 项，待复查 <b>' + rec.length + '</b> 项。' +
+    '一次回访要「已回访」+「已复查」两步才算闭环：选好回访情况后，客户到院复查时再勾选「已复查」，节点才会从待办里消失。' +
+    '选「未接听」等结果不会关闭节点。</div>';
 
-  const thead = '<thead><tr><th>客户</th><th>事项</th><th>应付</th><th>电话</th><th>回访人</th><th>回访情况</th><th style="text-align:right;">处理</th></tr></thead>';
+  const thead = '<thead><tr><th>客户</th><th>事项</th><th>应付</th><th>电话</th><th>回访人</th><th>回访情况</th><th>到院复查</th><th style="text-align:right;">处理</th></tr></thead>';
   if(over.length){
     html += '<div class="tg-head" style="background:var(--red-bg);color:#8a2118;border-radius:8px;margin-bottom:6px;"><span class="dot" style="background:var(--red)"></span>逾期未办<span class="cnt">' + over.length + ' 项</span></div>' +
       '<div class="table-wrap" style="border:1px solid var(--line);border-radius:10px;overflow:auto;margin-bottom:12px;">' +
@@ -2640,59 +3246,116 @@ function openReminder(auto, silent){
   }
   if(today.length){
     html += '<div class="tg-head" style="background:var(--amber-bg);color:#9a4a0e;border-radius:8px;margin-bottom:6px;"><span class="dot" style="background:#c2410c"></span>今日到期<span class="cnt">' + today.length + ' 项</span></div>' +
-      '<div class="table-wrap" style="border:1px solid var(--line);border-radius:10px;overflow:auto;">' +
+      '<div class="table-wrap" style="border:1px solid var(--line);border-radius:10px;overflow:auto;' + (rec.length ? 'margin-bottom:12px;' : '') + '">' +
       '<table class="rem-table">' + thead + '<tbody>' +
       today.map(row).join('') + '</tbody></table></div>';
+  }
+  if(rec.length){
+    html += '<div class="tg-head" style="background:var(--purple-bg);color:#5b21b6;border-radius:8px;margin-bottom:6px;"><span class="dot" style="background:var(--purple)"></span>已回访 · 待复查<span class="cnt">' + rec.length + ' 项</span></div>' +
+      '<div class="table-wrap" style="border:1px solid var(--line);border-radius:10px;overflow:auto;">' +
+      '<table class="rem-table">' + thead + '<tbody>' +
+      rec.map(row).join('') + '</tbody></table></div>';
   }
   el('reminderBody').innerHTML = html;
   openModal('reminderModal');
   if(auto) markReminded();
 }
 
-/* 在「当日回访」列表里直接记录回访人 + 回访情况 */
+/* 当日回访：记录回访人 / 回访情况 / 到院复查，两步齐备即闭环 */
 function quickRecord(cid, no, tr){
   const c = findClient(cid); if(!c || !tr) return;
+  const kind = tr.getAttribute('data-kind') || 'visit';
   const byEl = tr.querySelector('[data-by]');
   const resEl = tr.querySelector('[data-res]');
   const by = byEl ? byEl.value.trim() : '';
   const result = resEl ? resEl.value : '';
+  const reEl = tr.querySelector('[data-re]');
+  const reOn = !!(reEl && reEl.checked);
+  const reDateEl = tr.querySelector('[data-redate]');
+  const reDate = reOn ? ((reDateEl && reDateEl.value) || todayStr()) : '';
+
+  /* 待复查：只需登记到院复查，回访结果保持原样 */
+  if(kind === 'recheck'){
+    if(!reOn){ toast('请先勾选「已复查」，并确认到院日期'); if(reEl) reEl.focus(); return; }
+    if(isGlasses(c)){
+      c[no+'次复查时间'] = reDate;
+    }else{
+      const f = getFollowUps(c).find(function(x){ return x.no === no; });
+      const raw = f ? rawFu(c, f.fid) : null;
+      if(!raw){ toast('该跟踪节点已不存在，请重新打开'); return; }
+      raw.rechecked = reDate;
+    }
+    c.updatedAt = Date.now();
+    saveClients();
+    addLog('复查登记', c['姓名'], '第 ' + no + ' 次 · ' + reDate + ' · 闭环');
+    renderAll();
+    openReminder(false, true);
+    toast('已登记复查 ' + reDate + '，该节点闭环完成');
+    return;
+  }
+
   if(result === '待回访'){ toast('请先选择回访情况'); if(resEl) resEl.focus(); return; }
   const done = isCallDone(result) ? todayStr() : '';
+  if(reOn && !done){ toast('到院复查需要先完成回访，请选择「已回访 / 微信回访」等结果'); return; }
+  const rechecked = done ? reDate : '';
 
   if(isGlasses(c)){
     c[no+'次回访时间'] = done;
     c[visitOwnerKey(no)] = by;
+    c[no+'次复查时间'] = rechecked;
     setRet(c, no, by, result, todayStr());
   }else{
     const f = getFollowUps(c).find(function(x){ return x.no === no; });
     const raw = f ? rawFu(c, f.fid) : null;
     if(!raw){ toast('该跟踪节点已不存在，请重新打开'); return; }
     raw.done = done;
+    raw.rechecked = rechecked;
     if(by) raw.owner = by;
     raw.retBy = by; raw.retResult = result; raw.retAt = todayStr();
   }
   c.updatedAt = Date.now();
   saveClients();
-  addLog('回访记录', c['姓名'], '第 ' + no + ' 次 · ' + result + (by ? (' · ' + by) : ''));
+  addLog('回访记录', c['姓名'], '第 ' + no + ' 次 · ' + result + (by ? (' · ' + by) : '') + (rechecked ? (' · 复查 ' + rechecked + ' · 闭环') : ''));
   renderAll();
   openReminder(false, true);
-  toast(done ? ('已记录「' + result + '」') : ('已记录「' + result + '」，该节点仍待跟进'));
+  toast(!done ? ('已记录「' + result + '」，该节点仍待跟进')
+    : (rechecked ? ('已记录回访，并登记复查 ' + rechecked + '，闭环完成')
+      : ('已记录「' + result + '」，还差到院复查')));
 }
 
 /* ==================== 打印 ==================== */
 function printDay(){
-  const tasks = buildTasks().filter(function(t){ return t.level !== 'soon'; });
+  /* 打印当日工作表：待回访（今日/逾期）+ 待复查（已回访未闭环），两类都要留手写勾选位 */
+  const all = buildTasks().filter(function(t){ return t.level !== 'soon'; });
+  const visits = all.filter(function(t){ return t.kind !== 'recheck'; });
+  const recs = all.filter(function(t){ return t.kind === 'recheck'; });
   const store = DB.settings.store || '爱眼城眼科门诊';
-  let html = '<h1>' + esc(store) + ' · 今日回访工作表</h1>' +
-    '<div class="meta">' + todayStr() + ' ' + weekdayOf(todayStr()) + ' · 共 ' + tasks.length + ' 项 · 打印时间 ' + nowStamp() + '</div>' +
-    '<table><thead><tr><th style="width:13%">客户</th><th style="width:11%">档案号</th><th style="width:11%">电话</th><th style="width:21%">事项</th><th style="width:9%">应付</th><th style="width:12%">回访人</th><th style="width:12%">回访情况</th><th style="width:11%">备注</th></tr></thead><tbody>';
-  tasks.forEach(function(t){
-    const c = findClient(t.cid); if(!c) return;
-    html += '<tr><td>' + esc(dispName(c)) + '</td><td>' + esc(t.fileNo||'') + '</td><td>' + esc(state.privacy ? '****' : (c['电话']||'')) + '</td>' +
-      '<td>' + esc(t.title) + (t.level==='overdue'?'（逾期）':'') +
-        (c['回访形式'] ? '·' + esc(c['回访形式']) : '') + '</td><td>' + esc(t.due) + '</td>' +
-      '<td>' + esc(t.retBy || t.owner || '') + '</td><td>' + esc(t.retResult || '') + '</td><td></td></tr>';
-  });
+  let html = '<h1>' + esc(store) + ' · 今日随访工作表</h1>' +
+    '<div class="meta">' + todayStr() + ' ' + weekdayOf(todayStr()) +
+      ' · 待回访 ' + visits.length + ' 项 · 待复查 ' + recs.length + ' 项 · 打印时间 ' + nowStamp() + '</div>' +
+    '<table><thead><tr><th style="width:12%">客户</th><th style="width:10%">档案号</th><th style="width:11%">电话</th>' +
+    '<th style="width:22%">事项</th><th style="width:11%">应付日期</th><th style="width:9%">回访人</th>' +
+    '<th style="width:11%">回访情况</th><th style="width:14%">到院复查</th></tr></thead><tbody>';
+  const row = function(t){
+    const c = findClient(t.cid); if(!c) return '';
+    const isRe = t.kind === 'recheck';
+    return '<tr>' +
+      '<td>' + esc(dispName(c)) + '</td>' +
+      '<td>' + esc(t.fileNo || '') + '</td>' +
+      '<td>' + esc(state.privacy ? '****' : (c['电话'] || '')) + '</td>' +
+      '<td>' + esc(t.title) + (isRe ? '' : (t.level === 'overdue' ? '（逾期）' : '')) +
+        (c['回访形式'] ? '·' + esc(c['回访形式']) : '') + '</td>' +
+      '<td>' + esc(isRe ? (t.visitDue || t.due) : t.due) + '</td>' +
+      '<td>' + esc(t.retBy || t.owner || '') + '</td>' +
+      '<td>' + esc(isRe ? (t.retResult && t.retResult !== '待回访' ? t.retResult : '已回访') : (t.retResult || '')) + '</td>' +
+      '<td class="cb">' + (isRe ? '□ 已到院　日期 ______' : '□ 已到院　日期 ______') + '</td>' +
+    '</tr>';
+  };
+  visits.forEach(function(t){ html += row(t); });
+  if(recs.length){
+    html += '<tr class="grp"><td colspan="8">已回访 · 待复查（勾选复查并登记后闭环）</td></tr>';
+    recs.forEach(function(t){ html += row(t); });
+  }
   html += '</tbody></table><div class="meta" style="margin-top:6px;">登记人：__________　复核：__________</div>';
   el('printSheet').innerHTML = html;
   window.print();
@@ -2916,12 +3579,21 @@ function exportCsv(){
   const list = filterClients();
   if(!list.length){ toast('当前没有可导出的客户'); return; }
   const head = ['服务类型','跟踪状态','姓名','性别','年龄','电话','电话所属','档案号','主责人','协作人',
-                '取镜时间','镜片类型','镜片明细','转诊医院','转诊日期','上级预约复查','结果回收日','结果摘要','约定回院','实际到院','是否转化','金额','备注'];
+                '取镜时间','镜片类型','镜片明细','转诊医院','转诊日期','上级预约复查','结果回收日','结果摘要','约定回院','实际到院','是否转化','金额','备注',
+                '回访进度','复查进度','下次应付日','下次复查状态'];
   const rows = list.map(function(c){
     const cs = c.cs || {};
+    const fus = getFollowUps(c);
+    const doneN = fus.filter(function(f){ return f.done; }).length;
+    const closedN = fus.filter(function(f){ return isClosed(f); }).length;
+    const nn = nextNode(c);
     const v = [c.svc, statusOf(c), c['姓名'], c.sex||'', c['年龄'], c['电话'], c['电话所属'], c['档案号'], c.owner, c.helper,
       c['取镜时间'], c['镜片类型'], c['镜片明细'], cs.referHospital, cs.referDate, cs.apptDate, cs.resultDate, cs.resultSummary,
-      cs.backPlanDate, cs.arriveDate, cs.converted, cs.amount, c['备注']];
+      cs.backPlanDate, cs.arriveDate, cs.converted, cs.amount, c['备注'],
+      fus.length ? (doneN + '/' + fus.length) : '',
+      fus.length ? (closedN + '/' + fus.length) : '',
+      nn ? (nn.due || '待定') : '',
+      nn ? (nn.done ? '已回访待复查' : '待回访') : '已闭环'];
     return v.map(function(x){ return '"' + String(x==null?'':x).replace(/"/g,'""') + '"'; }).join(',');
   });
   const ok = download('\uFEFF' + [head.join(',')].concat(rows).join('\r\n'), '客户档案_' + todayStr() + '.csv', 'text/csv');
@@ -3446,6 +4118,12 @@ function bind(){
   });
 
   // 工作台
+  el('deskSeg').addEventListener('click', function(e){
+    const b = e.target.closest('button[data-level]');
+    if(!b) return;
+    state.deskLevel = b.dataset.level;
+    renderDesk();
+  });
   el('deskOwner').addEventListener('change', function(e){
     state.deskOwner = e.target.value;
     renderDesk();
@@ -3465,24 +4143,51 @@ function bind(){
   q.addEventListener('input', function(){
     clearTimeout(qTimer);
     const v = q.value;
-    qTimer = setTimeout(function(){ state.q = v; renderClients(); }, 130);
+    qTimer = setTimeout(function(){ state.q = v; state.page = 1; renderClients(); }, 130);
   });
   refreshSvcFilter();
   el('fStatus').innerHTML = '<option value="all">全部状态</option>' +
-    ['随访中','已完成'].concat(STATUSES).map(function(s){ return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('');
+    ['随访中','待复查','已完成'].concat(STATUSES).map(function(s){ return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('');
   refreshLensFilter();
-  el('fSvc').addEventListener('change', function(e){ state.svc = e.target.value; renderClients(); });
-  el('fLens').addEventListener('change', function(e){ state.lens = e.target.value; renderClients(); });
-  el('fStatus').addEventListener('change', function(e){ state.status = e.target.value; renderClients(); });
-  el('fSort').addEventListener('change', function(e){ state.sort = e.target.value; renderClients(); });
+  el('fSvc').addEventListener('change', function(e){ state.svc = e.target.value; state.page = 1; renderClients(); });
+  el('fLens').addEventListener('change', function(e){ state.lens = e.target.value; state.page = 1; renderClients(); });
+  el('fStatus').addEventListener('change', function(e){ state.status = e.target.value; state.page = 1; renderClients(); });
+  el('fSort').addEventListener('change', function(e){ state.sort = e.target.value; state.page = 1; renderClients(); });
+  el('btnStarFilter').addEventListener('click', function(){
+    state.starOnly = !state.starOnly;
+    state.page = 1;
+    this.classList.toggle('primary', state.starOnly);
+    this.textContent = state.starOnly ? '★ 只看重点' : '☆ 只看重点';
+    renderClients();
+  });
   el('btnReset').addEventListener('click', function(){
     state.q = ''; state.svc = 'all'; state.status = 'all'; state.sort = 'updated'; state.lens = 'all';
+    state.starOnly = false; state.page = 1;
     q.value = ''; el('fSvc').value = 'all'; el('fStatus').value = 'all'; el('fSort').value = 'updated'; el('fLens').value = 'all';
+    const sf = el('btnStarFilter');
+    sf.classList.remove('primary'); sf.textContent = '☆ 只看重点';
     renderClients();
+  });
+  el('btnExportList').addEventListener('click', exportCsv);
+
+  // 分页
+  el('pager').addEventListener('click', function(e){
+    const b = e.target.closest('button[data-page]');
+    if(!b || b.disabled) return;
+    const p = Number(b.dataset.page);
+    if(!p || p < 1) return;
+    state.page = p;
+    renderClients();
+    const wrap = document.querySelector('#view-clients .table-wrap');
+    if(wrap && wrap.scrollIntoView) wrap.scrollIntoView({block:'start', behavior:'smooth'});
   });
 
   // 档案表格
   el('tbody').addEventListener('click', function(e){
+    const star = e.target.closest('button[data-star]');
+    if(star){ e.stopPropagation(); toggleStar(star.dataset.star); return; }
+    const tel = e.target.closest('.copy-tel');
+    if(tel){ e.stopPropagation(); copyText(tel.dataset.tel); return; }
     const b = e.target.closest('button[data-act]');
     if(b){
       const id = b.dataset.cid;
@@ -3512,6 +4217,8 @@ function bind(){
   // 表单
   el('btnSaveForm').addEventListener('click', saveForm);
   el('formBody').addEventListener('change', function(e){
+    formDirty = true;
+    el('formModal').classList.add('form-dirty');
     if(e.target.getAttribute('data-k') === 'svc') toggleSvcSections(e.target.value);
   });
   el('formBody').addEventListener('click', function(e){
@@ -3541,6 +4248,8 @@ function bind(){
   });
   // 跟踪日期输入即时反馈红字提醒
   el('formBody').addEventListener('input', function(e){
+    formDirty = true;
+    el('formModal').classList.add('form-dirty');
     if(e.target.classList && e.target.classList.contains('tk-date')) refreshTrackWarn();
   });
 
@@ -3550,6 +4259,11 @@ function bind(){
   });
   el('btnDetailDel').addEventListener('click', function(){ if(detailId) askDelete(detailId); });
   el('btnDetailPrint').addEventListener('click', function(){ if(detailId) printCustomer(detailId); });
+  el('btnDetailStar').addEventListener('click', function(){ if(detailId) toggleStar(detailId); });
+  el('btnDetailCopy').addEventListener('click', function(){
+    const c = findClient(detailId); if(!c) return;
+    copyAny(summaryText(c), '已复制客户摘要，可直接粘贴到微信');
+  });
   el('detailBody').addEventListener('click', function(e){
     const nt = e.target.closest('button[data-newtrack]');
     if(nt){ openNewNode(nt.dataset.newtrack); return; }
@@ -3572,6 +4286,18 @@ function bind(){
 
   // 节点
   el('btnSaveNode').addEventListener('click', saveNode);
+  // 勾选「已到院复查」后自动启用日期并默认今天
+  el('nodeBody').addEventListener('change', function(e){
+    if(!e.target || e.target.id !== 'ndRe') return;
+    const on = e.target.checked;
+    const lab = e.target.closest('.chk');
+    if(lab) lab.classList.toggle('on', on);
+    const d = el('ndReDate');
+    if(d){
+      d.disabled = !on;
+      if(on){ if(!d.value) d.value = todayStr(); d.focus(); }
+    }
+  });
   el('btnDelNode').addEventListener('click', function(){
     if(!nodeCtx || nodeCtx.mode === 'new' || !nodeCtx.fid) return;
     const ctx = { cid:nodeCtx.cid, fid:nodeCtx.fid };
@@ -3597,6 +4323,18 @@ function bind(){
   });
 
   // 提醒
+  // 勾选「已复查」后启用日期，默认今天
+  el('reminderBody').addEventListener('change', function(e){
+    if(!e.target || !e.target.hasAttribute || !e.target.hasAttribute('data-re')) return;
+    const tr = e.target.closest('tr');
+    const d = tr ? tr.querySelector('[data-redate]') : null;
+    if(!d) return;
+    d.disabled = !e.target.checked;
+    if(e.target.checked && !d.value) d.value = todayStr();
+    const lab = e.target.closest('.chk');
+    if(lab) lab.classList.toggle('on', e.target.checked);
+  });
+
   el('reminderBody').addEventListener('click', function(e){
     const qk = e.target.closest('button[data-quick]');
     if(qk){ quickRecord(qk.dataset.quick, Number(qk.dataset.no), qk.closest('tr')); return; }
@@ -3622,7 +4360,7 @@ function bind(){
 
   // 关闭
   document.querySelectorAll('[data-close]').forEach(function(b){
-    b.addEventListener('click', function(){ closeModal(b.dataset.close); });
+    b.addEventListener('click', function(){ requestClose(b.dataset.close); });
   });
   document.querySelectorAll('.modal').forEach(function(m){
     m.addEventListener('mousedown', function(e){
@@ -3630,9 +4368,29 @@ function bind(){
     });
   });
   document.addEventListener('keydown', function(e){
+    const tag = ((e.target && e.target.tagName) || '').toLowerCase();
+    const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || !!(e.target && e.target.isContentEditable);
+
     if(e.key === 'Escape'){
       const open = document.querySelector('.modal.open');
-      if(open && open.id !== 'formModal') closeModal(open.id);
+      if(!open) return;
+      if(open.id === 'formModal'){ requestClose('formModal'); return; }
+      closeModal(open.id);
+      return;
+    }
+    if(typing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if(!authed) return;
+    if(e.key === '/'){
+      e.preventDefault();
+      switchView('clients');
+      const box = el('q');
+      if(box){ box.focus(); box.select(); }
+      return;
+    }
+    if(e.key === 'n' || e.key === 'N'){
+      if(document.querySelector('.modal.open')) return;
+      e.preventDefault();
+      openForm(null, '配镜');
     }
   });
 
